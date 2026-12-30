@@ -21,9 +21,10 @@ h1 { color: #F5C518; text-align: center; }
   background: none;
   border: none;
   color: white;
-  font-size: 14px;
+  font-size: 12px;
+  flex: 1;
 }
-.bottom-nav button:first-child {
+.bottom-nav button.active {
   color: #F5C518;
   font-weight: bold;
 }

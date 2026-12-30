@@ -42,6 +42,22 @@
 
 <script src="acordes.js"></script>
 <script src="piano.js"></script>
-<script src="main.js"></script>
+<script>
+const botones = document.querySelectorAll('.bottom-nav button');
+const secciones = document.querySelectorAll('.seccion');
+botones.forEach(boton => {
+  boton.addEventListener('click', () => {
+    botones.forEach(b => { b.style.color = 'white'; b.style.fontWeight = 'normal'; });
+    boton.style.color = '#F5C518'; boton.style.fontWeight = 'bold';
+    secciones.forEach(s => s.style.display = 'none');
+    let id = boton.innerText.trim().toLowerCase();
+    id = id.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (id === 'configuracion') id = 'config';
+    if (id === 'piano') id = 'piano-sec';
+    const seccion = document.getElementById(id);
+    if (seccion) seccion.style.display = 'block';
+  });
+});
+</script>
 </body>
 </html>

@@ -32,6 +32,8 @@ body{padding-bottom:160px}
 .tecla-negra{position:absolute;top:0;width:4.4%;height:62%;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:2}
 .tecla-blanca.tocada{background:#F5C518!important}
 .tecla-negra.tocada{background:#F5C518!important}
+.tecla-blanca.esperada{box-shadow:inset 0 0 0 4px #F5C518;background:#FFF3C4}
+.tecla-negra.esperada{box-shadow:0 0 0 3px #F5C518, 0 0 15px #F5C518}
 .btn-escuchar{background:#F5C518;color:black;border:none;padding:13px 24px;border-radius:25px;font-weight:bold}
 .btn-limpiar{background:#333;color:white;border:none;padding:13px 24px;border-radius:25px}
 .practica-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center;display:none}
@@ -236,7 +238,6 @@ function notasDeAcorde(tono, sufijo){
   const pasos = mapa[sufijo] || [0,4,7];
   return pasos.map(p=>n(p));
 }
-// --- MODO PRACTICA ---
 let practica = null;
 function empezarPractica(tono, sufijo){
   const notas = notasDeAcorde(tono, sufijo);
@@ -249,12 +250,18 @@ function empezarPractica(tono, sufijo){
   tocarAcordeSonido(notas);
 }
 function empezarPracticaAzar(){
-  const tipo = tipos[Math.floor(Math.random()*tipos.length)];
-  const tono = tonos[Math.floor(Math.random()*tonos.length)];
-  // Solo acordes de 3 o 4 notas para practicar, para que no sea tan largo
   const faciles = tipos.filter(t=>["","m","dim","aug","sus2","sus4","7","maj7","m7","m7b5"].includes(t.sufijo));
   const t2 = faciles[Math.floor(Math.random()*faciles.length)];
+  const tono = tonos[Math.floor(Math.random()*tonos.length)];
   empezarPractica(tono, t2.sufijo);
+}
+function marcarEsperada(){
+  document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("esperada"));
+  if(!practica || practica.terminado) return;
+  const esperada = practica.notas[practica.indice];
+  document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>{
+    if(e.dataset.nota === esperada) e.classList.add("esperada");
+  });
 }
 function actualizarPracticaUI(mensaje){
   if(!practica) return;
@@ -270,10 +277,12 @@ function actualizarPracticaUI(mensaje){
     document.getElementById("practica-barra").style.width = (practica.indice / practica.notas.length * 100) + "%";
   }
   document.getElementById("practica-mensaje").innerText = mensaje;
+  marcarEsperada();
 }
 function salirPractica(){
   practica = null;
   document.getElementById("practica-box").style.display = "none";
+  document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("esperada"));
   limpiarTeclas();
 }
 function siguientePractica(){ empezarPracticaAzar(); }
@@ -334,23 +343,25 @@ const blancas = [
 ];
 const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
 const pianoDiv = document.getElementById("piano-detector");
-pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
+pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b.nota}" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
 blancas.forEach((b,i)=>{
   if(negras[b.nota]){
     const left = ((i+1)/blancas.length*100);
     const div = document.createElement("div");
     div.className = "tecla-negra";
     div.style.left = `calc(${left}% - 2.2%)`;
+    div.dataset.nota = negras[b.nota];
     div.onpointerdown = ()=> tocarTecla(div, b.id+"#", negras[b.nota], b.oct);
     pianoDiv.appendChild(div);
   }
 });
 function tocarTecla(el,id,nota,oct){
   tocarSonido(nota, oct, 1);
-  // MODO PRACTICA: nota por nota
   if(practica && !practica.terminado){
     const esperada = practica.notas[practica.indice];
     if(nota === esperada){
+      el.classList.add("tocada");
+      el.classList.remove("esperada");
       practica.indice++;
       if(practica.indice >= practica.notas.length){
         practica.terminado = true;
@@ -361,9 +372,7 @@ function tocarTecla(el,id,nota,oct){
       }
     } else {
       actualizarPracticaUI("Esa no, toca: " + esperada + " 🙏");
-      // No avanzamos, sigue en la misma nota
     }
-    // En practica no usamos el modo prende/apaga, solo mostramos la nota tocada
     document.getElementById("titulo-teclas").innerHTML = practica.notas.slice(0, practica.indice).join(" - ") || "Toca 3 teclas";
     document.getElementById("teclas-linea").innerText = "Teclas: " + (practica.notas.slice(0, practica.indice).join(" - ") || "ninguna");
     document.getElementById("nombre-acorde").innerText = practica.terminado ? practica.nombre : "Toca: " + esperada;

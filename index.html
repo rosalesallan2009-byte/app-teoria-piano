@@ -3,54 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Teoría Piano</title>
-<style>
-body { background:#121212; color:white; font-family:sans-serif; margin:0; padding:0 16px 120px 16px; }
-h1 { color:#F5C518; text-align:center; }
-.acordes-titulo { font-size:36px; font-weight:900; margin:10px 0 0 0; color:white; }
-.acordes-sub { color:#AAAAAA; font-size:18px; margin:6px 0 16px 0; }
-.card-acorde { display:flex; border-radius:18px; overflow:hidden; border:2px solid #F5C518; }
-.card-left { background:#F5C518; color:black; padding:16px; flex:1; }
-.card-left p { margin:0; font-weight:bold; }
-.card-left h3 { margin:6px 0; font-size:28px; line-height:1.1; }
-.card-right { background:#1E1E1E; color:white; padding:16px; flex:1; }
-.teclas-linea { color:#AAAAAA; margin:14px 0; font-size:16px; }
-.piano { position:relative; display:flex; height:210px; background:white; border:4px solid black; border-radius:20px; overflow:hidden; }
-.tecla-blanca { flex:1; background:white; border-right:1px solid black; }
-.tecla-blanca:last-child { border-right:none; }
-.tecla-negra { position:absolute; top:0; width:6%; height:55%; background:black; border-radius:0 0 10px 10px; }
-.hint { text-align:center; color:#AAAAAA; margin:12px 0; }
-.botones { display:flex; gap:12px; }
-.btn-escuchar { flex:1; background:#F5C518; color:black; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
-.btn-limpiar { flex:1; background:#444444; color:white; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
-.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; }
-.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; }
-.bottom-nav button.active { color:#F5C518; font-weight:bold; }
-</style>
+<title>Biblioteca de Acordes</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>App Teoría Piano</h1>
+<h1>Biblioteca de Acordes</h1>
 
-<div id="inicio" class="seccion"><p>Bienvenido a tu app de teoría.</p></div>
+<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p></div>
 <div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
-  <h2>Acordes</h2>
-  <p>Aquí después ponemos lo de Acordes.</p>
+  <h2 class="bib-titulo">Biblioteca de acordes</h2>
+  <p class="bib-sub">13 tipos en los 12 tonos. Toca un acorde para ver notas, dedos e inversiones.</p>
+  <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
+  <input id="buscador" class="buscador" placeholder="🔍 Busca: C, Am, G7, F#m, Bb">
+  <div class="filtros" id="filtros-tipo"></div>
+  <div class="filtros" id="filtros-tono" style="margin-top:8px"></div>
+  <p class="total" id="total">180 acordes</p>
+  <h3 class="titulo-grupo" id="titulo-grupo">Mayores</h3>
+  <div class="grid" id="lista-acordes"></div>
 </div>
 
 <div id="piano-sec" class="seccion" style="display:none">
-  <h2 class="acordes-titulo">acordes</h2>
-  <p class="acordes-sub">Presiona teclas y te digo qué acorde formaste.</p>
-  <div class="card-acorde">
-    <div class="card-left"><p>Toca</p><h3>Toca 3<br>teclas</h3></div>
-    <div class="card-right"></div>
-  </div>
+  <h2 class="piano-titulo">acordes</h2>
+  <p class="piano-sub">Presiona teclas y te digo qué acorde formaste.</p>
+  <div class="card-acorde"><div class="card-left"><p>Toca</p><h3>Toca 3<br>teclas</h3></div><div class="card-right"></div></div>
   <p class="teclas-linea">Teclas: ninguna</p>
-  <div class="piano">
-    <div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div>
-    <div class="tecla-negra" style="left:4%"></div><div class="tecla-negra" style="left:11%"></div><div class="tecla-negra" style="left:25%"></div><div class="tecla-negra" style="left:32%"></div><div class="tecla-negra" style="left:39%"></div><div class="tecla-negra" style="left:54%"></div><div class="tecla-negra" style="left:61%"></div><div class="tecla-negra" style="left:75%"></div><div class="tecla-negra" style="left:82%"></div><div class="tecla-negra" style="left:89%"></div>
-  </div>
+  <div class="piano" id="piano-detector"></div>
   <p class="hint">Toca para agregar al detector</p>
   <div class="botones"><button class="btn-escuchar">🔊 Escuchar</button><button class="btn-limpiar">◇ Limpiar</button></div>
 </div>
@@ -60,20 +39,9 @@ h1 { color:#F5C518; text-align:center; }
 <nav class="bottom-nav">
 <button class="active">Inicio</button><button>Teoría</button><button>Acordes</button><button>Piano</button><button>Configuración</button>
 </nav>
-<script>
-const botones = document.querySelectorAll('.bottom-nav button');
-const secciones = document.querySelectorAll('.seccion');
-botones.forEach(boton => {
-  boton.addEventListener('click', () => {
-    botones.forEach(b => { b.style.color = 'white'; b.style.fontWeight = 'normal'; });
-    boton.style.color = '#F5C518'; boton.style.fontWeight = 'bold';
-    secciones.forEach(s => s.style.display = 'none');
-    let id = boton.innerText.trim().toLowerCase();
-    if (id === 'configuración') id = 'config';
-    if (id === 'piano') id = 'piano-sec';
-    document.getElementById(id).style.display = 'block';
-  });
-});
-</script>
+
+<script src="acordes.js"></script>
+<script src="piano.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

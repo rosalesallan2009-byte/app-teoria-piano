@@ -8,21 +8,20 @@
 <style>
 body{padding-bottom:110px}
 #lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;padding-bottom:20px}
-.tarjeta{background:linear-gradient(145deg,#2b2b2b,#1a1a1a);border:1px solid #3a3a3a;border-radius:16px;padding:16px 8px;text-align:center;color:white;box-shadow:0 4px 10px rgba(0,0,0,.4)}
-.tarjeta b{font-size:24px;display:block}
-.tarjeta span{font-size:11px;color:#F5C518;display:block;margin-top:4px}
-.tarjeta small{font-size:11px;color:#aaa;display:block;margin-top:2px}
-.filtro{background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:9px 14px;border-radius:20px;margin:3px;font-size:13px}
+.tarjeta{background:linear-gradient(145deg,#2b2b2b,#1a1a1a);border:1px solid #3a3a3a;border-radius:16px;padding:14px 6px;text-align:center;color:white;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tarjeta b{font-size:21px;display:block}
+.tarjeta span{font-size:10px;color:#F5C518;display:block;margin-top:4px;line-height:1.3}
+.tarjeta small{font-size:10px;color:#aaa;display:block;margin-top:2px}
+.filtro{background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:9px 12px;border-radius:20px;margin:3px;font-size:12px}
 .filtro.activo{background:#F5C518;color:black;font-weight:bold;border-color:#F5C518}
-.card-acorde{display:flex;border:2px solid #F5C518;border-radius:16px;overflow:hidden;margin:12px 0}
-.card-left{background:#F5C518;color:black;padding:16px;width:45%}
+.card-acorde{display:flex;border:2px solid #F5C518;border-radius:16px;overflow:hidden;margin:12px 0;min-height:110px}
+.card-left{background:#F5C518;color:black;padding:14px;width:45%;overflow:hidden}
 .card-left p{margin:0;font-size:13px}
-.card-left h3{margin:4px 0 0;font-size:22px;line-height:1.1}
-.card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:20px;font-weight:bold;padding:10px;text-align:center}
-/* PIANO EXACTO DE TU FOTO - 14 BLANCAS + 10 NEGRAS */
+.card-left h3{margin:4px 0 0;font-size:18px;line-height:1.2;word-break:break-word}
+.card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:18px;font-weight:bold;padding:10px;text-align:center;word-break:break-word}
 .piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
 .piano-real{position:relative;display:flex;background:white;border:10px solid #111;border-radius:32px;overflow:hidden;height:230px}
-.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1}
+.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;position:relative;z-index:1}
 .tecla-blanca:last-child{border-right:none}
 .tecla-negra{position:absolute;top:0;width:4.4%;height:62%;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:2}
 .tecla-blanca.tocada{background:#F5C518!important}
@@ -39,12 +38,12 @@ body{padding-bottom:110px}
 
 <div id="acordes" class="seccion" style="display:none">
   <h2>Biblioteca de acordes</h2>
-  <p>13 tipos en los 12 tonos. Toca un acorde para ver notas, dedos e inversiones.</p>
+  <p>35 tipos en los 12 tonos. Toca un acorde para ver notas.</p>
   <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
-  <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Sol, Lam, La sus4" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
+  <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Cadd9, C7#9, C5" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
   <div id="filtros-tipo"></div>
   <div id="filtros-tono" style="margin-top:8px"></div>
-  <p id="total">156 acordes</p>
+  <p id="total">420 acordes</p>
   <h3 id="titulo-grupo">Mayores</h3>
   <div id="lista-acordes"></div>
 </div>
@@ -81,12 +80,72 @@ function mostrar(id){
   document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
   document.getElementById(id).style.display = 'block';
 }
+let audioCtx = null;
+let masterGain = null;
+function initAudio(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.9;
+  const convolver = audioCtx.createConvolver();
+  const len = audioCtx.sampleRate * 0.35;
+  const impulse = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+  for(let ch=0; ch<2; ch++){
+    const data = impulse.getChannelData(ch);
+    for(let i=0; i<len; i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.5) * 0.35;
+  }
+  convolver.buffer = impulse;
+  const wet = audioCtx.createGain(); wet.gain.value = 0.18;
+  const dry = audioCtx.createGain(); dry.gain.value = 0.9;
+  masterGain.connect(dry); dry.connect(audioCtx.destination);
+  masterGain.connect(convolver); convolver.connect(wet); wet.connect(audioCtx.destination);
+}
+const freqs = {"C":261.63,"C#":277.18,"D":293.66,"D#":311.13,"E":329.63,"F":349.23,"F#":369.99,"G":392.00,"G#":415.30,"A":440.00,"A#":466.16,"B":493.88};
+function tocarSonido(nota, octava=4, volumen=1){
+  initAudio();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  const base = freqs[nota] * (octava===5 ? 2 : 1);
+  const t = audioCtx.currentTime;
+  const armonicos = [
+    {mult:1, vol:0.55, tipo:"triangle"},
+    {mult:2, vol:0.28, tipo:"sine"},
+    {mult:3, vol:0.14, tipo:"sine"},
+    {mult:4, vol:0.07, tipo:"sine"}
+  ];
+  armonicos.forEach(h=>{
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = h.tipo;
+    osc.frequency.value = base * h.mult;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(h.vol * volumen, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t + 3);
+  });
+  const ruido = audioCtx.createBufferSource();
+  const buf = audioCtx.createBuffer(1, audioCtx.sampleRate*0.02, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * (1 - i/d.length);
+  ruido.buffer = buf;
+  const filtro = audioCtx.createBiquadFilter(); filtro.type = "highpass"; filtro.frequency.value = 2500;
+  const gRuido = audioCtx.createGain(); gRuido.gain.value = 0.06 * volumen;
+  ruido.connect(filtro); filtro.connect(gRuido); gRuido.connect(masterGain);
+  ruido.start(t);
+}
+function tocarAcordeSonido(notas){
+  initAudio();
+  notas.forEach((n,i)=>{
+    setTimeout(()=> tocarSonido(n, 4, 0.9), i*25);
+  });
+}
 const enEsp = {"DO":"C","DO#":"C#","RE":"D","RE#":"D#","MI":"E","FA":"F","FA#":"F#","SOL":"G","SOL#":"G#","LA":"A","LA#":"A#","SI":"B"};
 function traducir(texto){
   let t = texto.toUpperCase().trim();
   for(const esp in enEsp){
     if(t.startsWith(esp)){
-      let resto = t.slice(esp.length).trim().replace(/^MENOR$/,"M").replace(/^MAYOR$/,"").replace(/\s+/g,"");
+      let resto = t.slice(esp.length).trim().replace(/^MENOR$/,"m").replace(/^MAYOR$/,"").replace(/\s+/g,"");
+      resto = resto.replace(/^M$/,"m");
       return enEsp[esp] + resto;
     }
   }
@@ -94,38 +153,62 @@ function traducir(texto){
 }
 const tonos = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const tipos = [
-  {id:"mayor", nombre:"Mayores", sufijo:""},
-  {id:"menor", nombre:"Menores", sufijo:"m"},
+  {id:"mayor", nombre:"Mayor", sufijo:""},
+  {id:"menor", nombre:"Menor", sufijo:"m"},
+  {id:"dim", nombre:"Disminuido", sufijo:"dim"},
+  {id:"aug", nombre:"Aumentado", sufijo:"aug"},
+  {id:"sus2", nombre:"Sus2", sufijo:"sus2"},
+  {id:"sus4", nombre:"Sus4", sufijo:"sus4"},
+  {id:"5", nombre:"Power 5", sufijo:"5"},
+  {id:"6", nombre:"6", sufijo:"6"},
+  {id:"m6", nombre:"m6", sufijo:"m6"},
+  {id:"69", nombre:"6/9", sufijo:"6/9"},
   {id:"7", nombre:"7", sufijo:"7"},
   {id:"maj7", nombre:"Maj7", sufijo:"maj7"},
   {id:"m7", nombre:"m7", sufijo:"m7"},
-  {id:"sus2", nombre:"Sus2", sufijo:"sus2"},
-  {id:"sus4", nombre:"Sus4", sufijo:"sus4"},
-  {id:"dim", nombre:"Disminuido", sufijo:"dim"},
-  {id:"aug", nombre:"Aumentado", sufijo:"aug"},
-  {id:"6", nombre:"6", sufijo:"6"},
-  {id:"m6", nombre:"m6", sufijo:"m6"},
+  {id:"mMaj7", nombre:"mMaj7", sufijo:"mMaj7"},
+  {id:"dim7", nombre:"Dim7", sufijo:"dim7"},
+  {id:"m7b5", nombre:"m7b5", sufijo:"m7b5"},
+  {id:"7sus4", nombre:"7sus4", sufijo:"7sus4"},
+  {id:"7b5", nombre:"7b5", sufijo:"7b5"},
+  {id:"7#5", nombre:"7#5", sufijo:"7#5"},
+  {id:"7b9", nombre:"7b9", sufijo:"7b9"},
+  {id:"7#9", nombre:"7#9", sufijo:"7#9"},
   {id:"9", nombre:"9", sufijo:"9"},
-  {id:"maj9", nombre:"Maj9", sufijo:"maj9"}
+  {id:"maj9", nombre:"Maj9", sufijo:"maj9"},
+  {id:"m9", nombre:"m9", sufijo:"m9"},
+  {id:"11", nombre:"11", sufijo:"11"},
+  {id:"maj11", nombre:"Maj11", sufijo:"maj11"},
+  {id:"m11", nombre:"m11", sufijo:"m11"},
+  {id:"13", nombre:"13", sufijo:"13"},
+  {id:"maj13", nombre:"Maj13", sufijo:"maj13"},
+  {id:"m13", nombre:"m13", sufijo:"m13"},
+  {id:"maj7#11", nombre:"Maj7#11", sufijo:"maj7#11"},
+  {id:"add9", nombre:"Add9", sufijo:"add9"},
+  {id:"madd9", nombre:"mAdd9", sufijo:"madd9"},
+  {id:"add11", nombre:"Add11", sufijo:"add11"},
+  {id:"add13", nombre:"Add13", sufijo:"add13"}
 ];
 function notasDeAcorde(tono, sufijo){
   const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   const i = orden.indexOf(tono);
-  const n = (pasos)=> orden[(i+pasos)%12];
-  if(sufijo==="") return [tono,n(4),n(7)];
-  if(sufijo==="m") return [tono,n(3),n(7)];
-  if(sufijo==="7") return [tono,n(4),n(7),n(10)];
-  if(sufijo==="maj7") return [tono,n(4),n(7),n(11)];
-  if(sufijo==="m7") return [tono,n(3),n(7),n(10)];
-  if(sufijo==="sus2") return [tono,n(2),n(7)];
-  if(sufijo==="sus4") return [tono,n(5),n(7)];
-  if(sufijo==="dim") return [tono,n(3),n(6)];
-  if(sufijo==="aug") return [tono,n(4),n(8)];
-  if(sufijo==="6") return [tono,n(4),n(7),n(9)];
-  if(sufijo==="m6") return [tono,n(3),n(7),n(9)];
-  if(sufijo==="9") return [tono,n(4),n(7),n(10),n(2)];
-  if(sufijo==="maj9") return [tono,n(4),n(7),n(11),n(2)];
-  return [tono,n(4),n(7)];
+  const n = (pasos)=> orden[(i+pasos+12)%12];
+  const mapa = {
+    "":[0,4,7], "m":[0,3,7], "dim":[0,3,6], "aug":[0,4,8],
+    "sus2":[0,2,7], "sus4":[0,5,7], "5":[0,7],
+    "6":[0,4,7,9], "m6":[0,3,7,9], "6/9":[0,4,7,9,2],
+    "7":[0,4,7,10], "maj7":[0,4,7,11], "m7":[0,3,7,10],
+    "mMaj7":[0,3,7,11], "dim7":[0,3,6,9], "m7b5":[0,3,6,10],
+    "7sus4":[0,5,7,10], "7b5":[0,4,6,10], "7#5":[0,4,8,10],
+    "7b9":[0,4,7,10,1], "7#9":[0,4,7,10,3],
+    "9":[0,4,7,10,2], "maj9":[0,4,7,11,2], "m9":[0,3,7,10,2],
+    "11":[0,4,7,10,2,5], "maj11":[0,4,7,11,2,5], "m11":[0,3,7,10,2,5],
+    "13":[0,4,7,10,2,5,9], "maj13":[0,4,7,11,2,5,9], "m13":[0,3,7,10,2,5,9],
+    "maj7#11":[0,4,7,11,6], "add9":[0,4,7,2], "madd9":[0,3,7,2],
+    "add11":[0,4,7,5], "add13":[0,4,7,9]
+  };
+  const pasos = mapa[sufijo] || [0,4,7];
+  return pasos.map(p=>n(p));
 }
 let tipoActual = "mayor";
 let tonoActual = "Todos";
@@ -142,51 +225,69 @@ function dibujarAcordes(){
   document.getElementById("lista-acordes").innerHTML = filtrados.map(t => {
     const nombre = t+tipo.sufijo;
     const notas = notasDeAcorde(t, tipo.sufijo).join(" - ");
-    return `<div class="tarjeta"><b>${nombre}</b><span>${notas}</span><small>${tipo.nombre}</small></div>`;
+    return `<div class="tarjeta" onclick="tocarAcordeSonido(${JSON.stringify(notasDeAcorde(t, tipo.sufijo))})"><b>${nombre}</b><span>${notas}</span><small>${tipo.nombre} - Toca para escuchar 🔊</small></div>`;
   }).join("");
   document.getElementById("total").innerText = filtrados.length + " acordes";
 }
 function buscar(){
   const raw = document.getElementById("buscador").value.trim();
   if(!raw){ dibujarFiltros(); dibujarAcordes(); return; }
-  const v = traducir(raw);
+  const v = traducir(raw).toUpperCase();
+  let tonoBuscado = "";
+  let restoBuscado = "";
+  const tonosOrdenados = [...tonos].sort((a,b)=>b.length-a.length);
+  for(const t of tonosOrdenados){
+    if(v.startsWith(t)){ tonoBuscado = t; restoBuscado = v.slice(t.length); break; }
+  }
+  if(!tonoBuscado){ document.getElementById("lista-acordes").innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`; return; }
   let resultados = [];
-  tipos.forEach(tipo=>{
-    tonos.forEach(t=>{
-      const nombre = (t+tipo.sufijo).toUpperCase();
-      if(nombre === v || nombre.startsWith(v)) resultados.push({nombre, tipo:tipo.nombre, notas: notasDeAcorde(t, tipo.sufijo).join(" - ")});
+  if(restoBuscado===""){
+    tipos.forEach(tipo=>{
+      resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo)});
     });
-  });
+  } else {
+    tipos.forEach(tipo=>{
+      if(tipo.sufijo.toUpperCase()===restoBuscado){
+        resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo)});
+      }
+    });
+  }
   document.getElementById("titulo-grupo").innerText = "Resultados para " + raw;
   document.getElementById("total").innerText = resultados.length + " acordes";
-  document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => `<div class="tarjeta"><b>${r.nombre}</b><span>${r.notas}</span><small>${r.tipo}</small></div>`).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}. Prueba: C, Am, Re, Sol, Lam, Asus4</p>`;
+  document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => `<div class="tarjeta" onclick="tocarAcordeSonido(${JSON.stringify(r.notas)})"><b>${r.nombre}</b><span>${r.notas.join(" - ")}</span><small>${r.tipo} - Toca para escuchar 🔊</small></div>`).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`;
 }
 dibujarFiltros();
 dibujarAcordes();
-
-// PIANO DE TU FOTO - 14 BLANCAS + 10 NEGRAS
 let teclasTocadas = [];
-const blancas = ["C","D","E","F","G","A","B","C","D","E","F","G","A","B"];
+let notasTocadas = [];
+const blancas = [
+  {id:"C1", nota:"C", oct:4},{id:"D1", nota:"D", oct:4},{id:"E1", nota:"E", oct:4},{id:"F1", nota:"F", oct:4},{id:"G1", nota:"G", oct:4},{id:"A1", nota:"A", oct:4},{id:"B1", nota:"B", oct:4},
+  {id:"C2", nota:"C", oct:5},{id:"D2", nota:"D", oct:5},{id:"E2", nota:"E", oct:5},{id:"F2", nota:"F", oct:5},{id:"G2", nota:"G", oct:5},{id:"A2", nota:"A", oct:5},{id:"B2", nota:"B", oct:5}
+];
 const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
 const pianoDiv = document.getElementById("piano-detector");
-pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" onclick="tocarTecla(this,'${b}')"></div>`).join("");
+pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" onclick="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
 blancas.forEach((b,i)=>{
-  if(negras[b]){
+  if(negras[b.nota]){
     const left = ((i+1)/blancas.length*100);
     const div = document.createElement("div");
     div.className = "tecla-negra";
     div.style.left = `calc(${left}% - 2.2%)`;
-    div.onclick = ()=> tocarTecla(div, negras[b]);
+    div.onclick = ()=> tocarTecla(div, b.id+"#", negras[b.nota], b.oct);
     pianoDiv.appendChild(div);
   }
 });
-function tocarTecla(el,n){
-  if(teclasTocadas.includes(n)){
-    teclasTocadas = teclasTocadas.filter(t => t !== n);
+function tocarTecla(el,id,nota,oct){
+  if(teclasTocadas.includes(id)){
+    teclasTocadas = teclasTocadas.filter(t => t !== id);
+    const idx = notasTocadas.indexOf(nota);
+    if(idx>-1) notasTocadas.splice(idx,1);
     el.classList.remove("tocada");
   } else {
-    teclasTocadas.push(n);
+    teclasTocadas.push(id);
+    notasTocadas.push(nota);
     el.classList.add("tocada");
+    tocarSonido(nota, oct, 1);
   }
   if(teclasTocadas.length === 0){
     document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
@@ -195,30 +296,36 @@ function tocarTecla(el,n){
     document.getElementById("info-acorde").innerText = "";
     return;
   }
-  document.getElementById("teclas-linea").innerText = "Teclas: " + teclasTocadas.join(" - ");
-  document.getElementById("titulo-teclas").innerHTML = teclasTocadas.join("<br>");
-  document.getElementById("nombre-acorde").innerText = detectarAcorde();
-  document.getElementById("info-acorde").innerText = teclasTocadas.length>=3 ? "¡Formaste: " + detectarAcorde() + "!" : "";
+  const unicas = [...new Set(notasTocadas)];
+  document.getElementById("teclas-linea").innerText = "Teclas: " + unicas.join(" - ");
+  document.getElementById("titulo-teclas").innerHTML = unicas.join("<br>");
+  document.getElementById("nombre-acorde").innerText = detectarAcorde(unicas);
+  document.getElementById("info-acorde").innerText = unicas.length>=2 ? "¡Formaste: " + detectarAcorde(unicas) + "!" : "";
 }
-function detectarAcorde(){
-  if(teclasTocadas.length<2) return teclasTocadas.join(" + ") || "—";
+function detectarAcorde(unicas){
+  if(unicas.length<2) return unicas.join(" + ") || "—";
   for(const tipo of tipos){
     for(const tono of tonos){
       const notas = notasDeAcorde(tono, tipo.sufijo);
-      if(notas.length===teclasTocadas.length && notas.every(n=>teclasTocadas.includes(n))) return tono+tipo.sufijo;
+      if(notas.length===unicas.length && notas.every(n=>unicas.includes(n))) return tono+tipo.sufijo;
     }
   }
-  return teclasTocadas.join(" + ");
+  return unicas.join(" + ");
 }
 function limpiarTeclas(){
   teclasTocadas = [];
+  notasTocadas = [];
   document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("tocada"));
   document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
   document.getElementById("titulo-teclas").innerHTML = "Toca 3<br>teclas";
   document.getElementById("nombre-acorde").innerText = "—";
   document.getElementById("info-acorde").innerText = "";
 }
-function escuchar(){ alert("Tocaste: " + (teclasTocadas.join(" - ") || "ninguna")); }
+function escuchar(){
+  const unicas = [...new Set(notasTocadas)];
+  if(!unicas.length){ alert("Toca primero unas teclas"); return; }
+  tocarAcordeSonido(unicas);
+}
 </script>
 </body>
 </html>

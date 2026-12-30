@@ -15,9 +15,9 @@ body{padding-bottom:110px}
 .filtro{background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:9px 12px;border-radius:20px;margin:3px;font-size:12px}
 .filtro.activo{background:#F5C518;color:black;font-weight:bold;border-color:#F5C518}
 .card-acorde{display:flex;border:2px solid #F5C518;border-radius:16px;overflow:hidden;margin:12px 0;min-height:110px}
-.card-left{background:#F5C518;color:black;padding:14px;width:45%;overflow:hidden}
+.card-left{background:#F5C518;color:black;padding:14px;width:45%;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .card-left p{margin:0;font-size:13px}
-.card-left h3{margin:4px 0 0;font-size:18px;line-height:1.2;word-break:break-word}
+.card-left h3{margin:4px 0 0;font-size:17px;line-height:1.4;word-break:break-word}
 .card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:18px;font-weight:bold;padding:10px;text-align:center;word-break:break-word}
 .piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
 .piano-real{position:relative;display:flex;background:white;border:10px solid #111;border-radius:32px;overflow:hidden;height:230px}
@@ -52,7 +52,7 @@ body{padding-bottom:110px}
   <h2>acordes</h2>
   <p>Presiona teclas y te digo qué acorde formaste.</p>
   <div class="card-acorde">
-    <div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3<br>teclas</h3></div>
+    <div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div>
     <div class="card-right" id="nombre-acorde">—</div>
   </div>
   <p id="teclas-linea">Teclas: ninguna</p>
@@ -291,33 +291,33 @@ function tocarTecla(el,id,nota,oct){
   }
   if(teclasTocadas.length === 0){
     document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
-    document.getElementById("titulo-teclas").innerHTML = "Toca 3<br>teclas";
+    document.getElementById("titulo-teclas").innerHTML = "Toca 3 teclas";
     document.getElementById("nombre-acorde").innerText = "—";
     document.getElementById("info-acorde").innerText = "";
     return;
   }
   const unicas = [...new Set(notasTocadas)];
   document.getElementById("teclas-linea").innerText = "Teclas: " + unicas.join(" - ");
-  document.getElementById("titulo-teclas").innerHTML = unicas.join("<br>");
+  document.getElementById("titulo-teclas").innerHTML = unicas.join(" - ");
   document.getElementById("nombre-acorde").innerText = detectarAcorde(unicas);
   document.getElementById("info-acorde").innerText = unicas.length>=2 ? "¡Formaste: " + detectarAcorde(unicas) + "!" : "";
 }
 function detectarAcorde(unicas){
-  if(unicas.length<2) return unicas.join(" + ") || "—";
+  if(unicas.length<2) return unicas.join(" - ") || "—";
   for(const tipo of tipos){
     for(const tono of tonos){
       const notas = notasDeAcorde(tono, tipo.sufijo);
       if(notas.length===unicas.length && notas.every(n=>unicas.includes(n))) return tono+tipo.sufijo;
     }
   }
-  return unicas.join(" + ");
+  return unicas.join(" - ");
 }
 function limpiarTeclas(){
   teclasTocadas = [];
   notasTocadas = [];
   document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("tocada"));
   document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
-  document.getElementById("titulo-teclas").innerHTML = "Toca 3<br>teclas";
+  document.getElementById("titulo-teclas").innerHTML = "Toca 3 teclas";
   document.getElementById("nombre-acorde").innerText = "—";
   document.getElementById("info-acorde").innerText = "";
 }

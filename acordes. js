@@ -5,6 +5,14 @@ const tipos = [
   {id:"7", nombre:"7", sufijo:"7"},
   {id:"maj7", nombre:"Maj7", sufijo:"maj7"},
   {id:"m7", nombre:"m7", sufijo:"m7"},
+  {id:"sus4", nombre:"Sus4", sufijo:"sus4"},
+  {id:"dim", nombre:"Disminuido", sufijo:"dim"},
+  {id:"aug", nombre:"Aumentado", sufijo:"aug"},
+  {id:"6", nombre:"6", sufijo:"6"},
+  {id:"9", nombre:"9", sufijo:"9"},
+  {id:"m9", nombre:"m9", sufijo:"m9"},
+  {id:"maj9", nombre:"Maj9", sufijo:"maj9"},
+  {id:"sus2", nombre:"Sus2", sufijo:"sus2"}
 ];
 let tipoActual = "mayor";
 let tonoActual = "Todos";
@@ -13,30 +21,21 @@ function dibujarFiltros(){
   const ft = document.getElementById("filtros-tipo");
   const fto = document.getElementById("filtros-tono");
   if(!ft) return;
-  ft.innerHTML = tipos.map(t => `<button onclick="cambiarTipo('${t.id}')" style="background:${t.id===tipoActual?'#F5C518':'#333'};color:${t.id===tipoActual?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">${t.nombre}</button>`).join("");
-  fto.innerHTML = `<button onclick="cambiarTono('Todos')" style="background:${tonoActual==='Todos'?'#F5C518':'#333'};color:${tonoActual==='Todos'?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">Todos</button>` + tonos.map(t => `<button onclick="cambiarTono('${t}')" style="background:${tonoActual===t?'#F5C518':'#333'};color:${tonoActual===t?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">${t}</button>`).join("");
+  ft.innerHTML = tipos.map(t => `<button onclick="cambiarTipo('${t.id}')">${t.nombre}</button>`).join("");
+  fto.innerHTML = `<button onclick="cambiarTono('Todos')">Todos</button>` + tonos.map(t => `<button onclick="cambiarTono('${t}')">${t}</button>`).join("");
 }
-function cambiarTipo(id){ tipoActual=id; dibujarFiltros(); dibujarAcordes(); }
-function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTipo(id){ tipoActual = id; dibujarAcordes(); }
+function cambiarTono(t){ tonoActual = t; dibujarAcordes(); }
 function dibujarAcordes(){
   const lista = document.getElementById("lista-acordes");
   const titulo = document.getElementById("titulo-grupo");
   if(!lista) return;
-  const tipo = tipos.find(t=>t.id===tipoActual);
+  const tipo = tipos.find(t => t.id === tipoActual);
   if(titulo) titulo.innerText = tipo.nombre;
-  const filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
-  lista.innerHTML = filtrados.map(t => `<div style="background:#222;padding:16px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold">${t+tipo.sufijo}</div>`).join("");
+  const filtrados = tonos.filter(t => tonoActual === "Todos" || tonoActual === t);
+  lista.innerHTML = filtrados.map(t => `<div>${t + tipo.sufijo}</div>`).join("");
   const total = document.getElementById("total");
   if(total) total.innerText = filtrados.length + " acordes";
-}
-const buscador = document.getElementById("buscador");
-if(buscador){
-  buscador.addEventListener("input", ()=>{
-    const v = buscador.value.toUpperCase();
-    document.querySelectorAll("#lista-acordes div").forEach(d=>{
-      d.style.display = d.innerText.includes(v) ? "block" : "none";
-    });
-  });
 }
 dibujarFiltros();
 dibujarAcordes();

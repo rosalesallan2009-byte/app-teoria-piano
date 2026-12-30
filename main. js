@@ -6,8 +6,10 @@ botones.forEach(boton => {
     boton.style.color = '#F5C518'; boton.style.fontWeight = 'bold';
     secciones.forEach(s => s.style.display = 'none');
     let id = boton.innerText.trim().toLowerCase();
-    if (id === 'configuración') id = 'config';
+    id = id.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (id === 'configuracion') id = 'config';
     if (id === 'piano') id = 'piano-sec';
-    document.getElementById(id).style.display = 'block';
+    const seccion = document.getElementById(id);
+    if (seccion) seccion.style.display = 'block';
   });
 });

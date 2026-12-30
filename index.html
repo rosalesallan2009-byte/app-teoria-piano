@@ -39,18 +39,24 @@ body{padding-bottom:160px}
 .practica-box p{color:white;margin:4px 0;font-size:14px}
 .barra-progreso{background:#333;height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
 .barra-progreso div{background:#F5C518;height:100%;width:0%;transition:width .3s}
+.juego-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.juego-box h2{color:#F5C518;margin:6px 0}
+.juego-box p{color:white}
+.nivel-btn{background:#2a2a2a;color:white;border:2px solid #F5C518;padding:14px;border-radius:16px;width:100%;margin:6px 0;font-size:16px;font-weight:bold;text-align:left}
+.nivel-btn small{display:block;color:#aaa;font-weight:normal;font-size:12px}
+.input-respuesta{width:100%;padding:14px;border-radius:25px;border:2px solid #F5C518;background:#222;color:white;font-size:16px;text-align:center;margin:10px 0;box-sizing:border-box}
 </style>
 </head>
 <body>
 <h1>Biblioteca de Acordes</h1>
 
-<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p><button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar ahora</button></div>
+<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p><button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar ahora</button><button class="btn-practicar-grande" onclick="abrirJuego()">🎮 Juego: ¿Cómo se forma este acorde?</button></div>
 <div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
   <h2>Biblioteca de acordes</h2>
-  <p>35 tipos en los 12 tonos. Toca el botón 🔊 para escuchar.</p>
-  <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
+  <p>35 tipos en los 12 tonos. Toca un tono y suena solo 🔊</p>
+  <button class="btn-practicar-grande" onclick="abrirJuego()">🎮 Juego: ¿Cómo se forma este acorde?</button>
   <button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar acorde al azar</button>
   <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Cadd9, C7#9, C5" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
   <div id="filtros-tipo"></div>
@@ -58,6 +64,42 @@ body{padding-bottom:160px}
   <p id="total">420 acordes</p>
   <h3 id="titulo-grupo">Mayores</h3>
   <div id="lista-acordes"></div>
+</div>
+
+<div id="juego-sec" class="seccion" style="display:none">
+  <h2>🎮 Juego</h2>
+  <div id="juego-niveles">
+    <p>Elige tu nivel:</p>
+    <button class="nivel-btn" onclick="elegirNivel('facil')">🟢 FÁCIL<small>Mayores y Menores - Ej: C, Am, Re</small></button>
+    <button class="nivel-btn" onclick="elegirNivel('medio')">🟡 MEDIO<small>Con 7, Maj7, m7, Sus, 6, Dim, Aug</small></button>
+    <button class="nivel-btn" onclick="elegirNivel('dificil')">🔴 DIFÍCIL<small>Con 9, 11, 13, 7b9, 7#9, Add9 y más</small></button>
+    <button class="btn-limpiar" onclick="mostrar('acordes')">⬅️ Volver a Acordes</button>
+  </div>
+  <div id="juego-pregunta" style="display:none">
+    <div class="juego-box">
+      <p id="juego-progreso">Pregunta 1 de 10 - Puntos: 0 / 10</p>
+      <div class="barra-progreso"><div id="juego-barra"></div></div>
+      <p>¿Cómo se forma este acorde?</p>
+      <h2 id="juego-acorde">Re</h2>
+      <p style="font-size:12px;color:#aaa">Escribe las notas. Puedes escribir en cifrado americano: <b>C - E - G</b> o en español: <b>Do - Mi - Sol</b><br>No mezcles. El orden no importa.</p>
+      <input id="juego-input" class="input-respuesta" placeholder="Ej: Re - Fa# - La  o  D - F# - A" onkeydown="if(event.key==='Enter') comprobarRespuesta()">
+      <p id="juego-feedback" style="font-weight:bold;min-height:22px"></p>
+      <button class="btn-escuchar" onclick="comprobarRespuesta()">Comprobar ✅</button>
+      <button class="btn-limpiar" onclick="escucharJuego()">🔊 Escuchar acorde</button>
+      <button class="btn-limpiar" id="btn-juego-siguiente" style="display:none" onclick="siguientePregunta()">Siguiente ➡️</button>
+      <p id="juego-correcta" style="color:#aaa;font-size:13px"></p>
+    </div>
+    <button class="btn-limpiar" onclick="salirJuego()">Salir del juego</button>
+  </div>
+  <div id="juego-final" style="display:none">
+    <div class="juego-box">
+      <h2 id="juego-final-titulo">¡Terminaste!</h2>
+      <p id="juego-final-puntos" style="font-size:22px"></p>
+      <p id="juego-final-mensaje"></p>
+      <button class="btn-escuchar" onclick="abrirJuego()">🔄 Jugar otra vez</button>
+      <button class="btn-limpiar" onclick="mostrar('acordes')">Volver a Acordes</button>
+    </div>
+  </div>
 </div>
 
 <div id="piano-sec" class="seccion" style="display:none">
@@ -166,6 +208,8 @@ function tocarDesdeBoton(btn){
   tocarAcordeSonido(notas);
 }
 const enEsp = {"DO":"C","DO#":"C#","RE":"D","RE#":"D#","MI":"E","FA":"F","FA#":"F#","SOL":"G","SOL#":"G#","LA":"A","LA#":"A#","SI":"B"};
+const espNombre = {"C":"Do","C#":"Do#","D":"Re","D#":"Re#","E":"Mi","F":"Fa","F#":"Fa#","G":"Sol","G#":"Sol#","A":"La","A#":"La#","B":"Si"};
+const espSufijo = {"":"", "m":" menor", "dim":" disminuido", "aug":" aumentado", "sus2":" sus2", "sus4":" sus4", "5":" 5", "6":" 6", "m6":" m6", "6/9":" 6/9", "7":" 7", "maj7":" Maj7", "m7":" m7", "mMaj7":" mMaj7", "dim7":" dim7", "m7b5":" m7b5", "7sus4":" 7sus4", "7b5":" 7b5", "7#5":" 7#5", "7b9":" 7b9", "7#9":" 7#9", "9":" 9", "maj9":" Maj9", "m9":" m9", "11":" 11", "maj11":" Maj11", "m11":" m11", "13":" 13", "maj13":" Maj13", "m13":" m13", "maj7#11":" Maj7#11", "add9":" add9", "madd9":" mAdd9", "add11":" add11", "add13":" add13"};
 function traducir(texto){
   let t = texto.toUpperCase().trim();
   for(const esp in enEsp){
@@ -236,6 +280,131 @@ function notasDeAcorde(tono, sufijo){
   const pasos = mapa[sufijo] || [0,4,7];
   return pasos.map(p=>n(p));
 }
+// --- JUEGO ---
+let juego = null;
+function abrirJuego(){
+  mostrar('juego-sec');
+  document.getElementById("juego-niveles").style.display = "block";
+  document.getElementById("juego-pregunta").style.display = "none";
+  document.getElementById("juego-final").style.display = "none";
+}
+function elegirNivel(nivel){
+  // Armar lista de acordes según nivel, sin repetir
+  let tiposNivel = [];
+  if(nivel==="facil") tiposNivel = tipos.filter(t=>["","m"].includes(t.sufijo));
+  if(nivel==="medio") tiposNivel = tipos.filter(t=>["7","maj7","m7","sus2","sus4","dim","aug","6","m6","7sus4","m7b5","dim7","5"].includes(t.sufijo));
+  if(nivel==="dificil") tiposNivel = tipos.filter(t=>["9","maj9","m9","11","maj11","m11","13","maj13","m13","7b9","7#9","7b5","7#5","mMaj7","maj7#11","add9","madd9","add11","add13","6/9"].includes(t.sufijo));
+  let todos = [];
+  tonos.forEach(tono=>{
+    tiposNivel.forEach(t=> todos.push({tono: tono, sufijo: t.sufijo, nombreEsp: espNombre[tono] + (espSufijo[t.sufijo]||""), nombreAm: tono + t.sufijo, notas: notasDeAcorde(tono, t.sufijo)}));
+  });
+  // Mezclar y tomar 10 sin repetir
+  todos.sort(()=> Math.random() - 0.5);
+  const preguntas = todos.slice(0,10);
+  juego = {nivel: nivel, preguntas: preguntas, indice: 0, puntos: 0, respondido: false};
+  document.getElementById("juego-niveles").style.display = "none";
+  document.getElementById("juego-pregunta").style.display = "block";
+  document.getElementById("juego-final").style.display = "none";
+  mostrarPregunta();
+}
+function mostrarPregunta(){
+  const p = juego.preguntas[juego.indice];
+  juego.respondido = false;
+  document.getElementById("juego-acorde").innerText = p.nombreEsp + "  (" + p.nombreAm + ")";
+  document.getElementById("juego-progreso").innerText = "Pregunta " + (juego.indice+1) + " de 10 - Puntos: " + juego.puntos + " / 10";
+  document.getElementById("juego-barra").style.width = (juego.indice/10*100) + "%";
+  document.getElementById("juego-input").value = "";
+  document.getElementById("juego-feedback").innerText = "";
+  document.getElementById("juego-correcta").innerText = "";
+  document.getElementById("btn-juego-siguiente").style.display = "none";
+  setTimeout(()=> document.getElementById("juego-input").focus(), 100);
+}
+function parseRespuesta(texto){
+  // Devuelve {error, notas, sistema} - sistema: 'americano' o 'espanol'
+  let limpio = texto.toUpperCase().trim().replace(/,/g," ").replace(/-/g," ").replace(/\+/g," ").replace(/\//g," ").replace(/\s+/g," ").trim();
+  if(!limpio) return {error: "Escribe las notas primero 🙏"};
+  const tokens = limpio.split(" ");
+  const mapaEsp = {"DO":"C","DO#":"C#","DOB":"B","RE":"D","RE#":"D#","REB":"C#","MI":"E","MIB":"D#","FA":"F","FA#":"F#","FAB":"E","SOL":"G","SOL#":"G#","SOLB":"F#","LA":"A","LA#":"A#","LAB":"G#","SI":"B","SIB":"A#","DO#":"C#"};
+  const mapaAmFlat = {"DB":"C#","EB":"D#","GB":"F#","AB":"G#","BB":"A#","CB":"B","FB":"E"};
+  let sistema = null;
+  let notas = [];
+  for(let tok of tokens){
+    tok = tok.replace("SOSTENIDO","#").replace("BEMOL","B");
+    // Detectar sistema
+    let esEsp = ["DO","RE","MI","FA","SOL","LA","SI"].some(p=> tok.startsWith(p));
+    let esAm = /^[A-G](#|B)?$/.test(tok);
+    if(!esEsp && !esAm) return {error: "No entendí: " + tok + " - Usa Do Re Mi o C D E"};
+    let sys = esEsp ? "espanol" : "americano";
+    if(!sistema) sistema = sys;
+    if(sistema !== sys) return {error: "¡No mezcles! Todo en cifrado americano (C - E - G) o todo en español (Do - Mi - Sol)"};
+    let nota = null;
+    if(esEsp){
+      if(mapaEsp[tok]) nota = mapaEsp[tok];
+      else return {error: "No entendí: " + tok};
+    } else {
+      if(mapaAmFlat[tok]) nota = mapaAmFlat[tok];
+      else if(/^[A-G](#|B)?$/.test(tok)) nota = tok;
+      else return {error: "No entendí: " + tok};
+    }
+    notas.push(nota);
+  }
+  return {notas: notas, sistema: sistema};
+}
+function comprobarRespuesta(){
+  if(!juego || juego.respondido) return;
+  const texto = document.getElementById("juego-input").value;
+  const p = juego.preguntas[juego.indice];
+  const res = parseRespuesta(texto);
+  if(res.error){
+    document.getElementById("juego-feedback").innerText = res.error;
+    document.getElementById("juego-feedback").style.color = "#FF6B6B";
+    return;
+  }
+  // Comparar sin importar orden, y sin duplicados
+  const esperadas = [...new Set(p.notas)].sort();
+  const dadas = [...new Set(res.notas)].sort();
+  const correcta = esperadas.length === dadas.length && esperadas.every((n,i)=> n === dadas[i]);
+  juego.respondido = true;
+  if(correcta){
+    juego.puntos++;
+    document.getElementById("juego-feedback").innerText = "¡Correcto! +1 punto 🎉";
+    document.getElementById("juego-feedback").style.color = "#7CFC00";
+    document.getElementById("juego-correcta").innerText = "Correcta: " + p.notas.join(" - ") + "  /  " + p.notas.map(n=>espNombre[n]).join(" - ");
+    tocarAcordeSonido(p.notas);
+  } else {
+    document.getElementById("juego-feedback").innerText = "Esa no es 😅 - Era: " + p.notas.join(" - ");
+    document.getElementById("juego-feedback").style.color = "#FF6B6B";
+    document.getElementById("juego-correcta").innerText = "Tú pusiste: " + res.notas.join(" - ") + " | Correcta: " + p.notas.join(" - ") + " (" + p.notas.map(n=>espNombre[n]).join(" - ") + ")";
+  }
+  document.getElementById("juego-progreso").innerText = "Pregunta " + (juego.indice+1) + " de 10 - Puntos: " + juego.puntos + " / 10";
+  document.getElementById("btn-juego-siguiente").style.display = "inline-block";
+  if(juego.indice === 9) document.getElementById("btn-juego-siguiente").innerText = "Ver resultado 🏆";
+}
+function siguientePregunta(){
+  if(juego.indice < 9){
+    juego.indice++;
+    mostrarPregunta();
+  } else {
+    document.getElementById("juego-pregunta").style.display = "none";
+    document.getElementById("juego-final").style.display = "block";
+    document.getElementById("juego-final-puntos").innerText = "Puntos: " + juego.puntos + " / 10";
+    let msg = "";
+    if(juego.puntos === 10) msg = "¡PERFECTO! Eres un crack 🎉🎉🎉";
+    else if(juego.puntos >= 7) msg = "¡Muy bien! Casi perfecto 👏";
+    else if(juego.puntos >= 4) msg = "¡Bien! Sigue practicando 💪";
+    else msg = "No pasa nada, practica en Biblioteca y vuelve a intentar 🙏";
+    document.getElementById("juego-final-mensaje").innerText = msg;
+  }
+}
+function escucharJuego(){
+  if(!juego) return;
+  tocarAcordeSonido(juego.preguntas[juego.indice].notas);
+}
+function salirJuego(){
+  juego = null;
+  mostrar('acordes');
+}
+// --- PRACTICA ---
 let practica = null;
 function empezarPractica(tono, sufijo){
   const notas = notasDeAcorde(tono, sufijo);
@@ -280,8 +449,8 @@ function dibujarFiltros(){
   document.getElementById("filtros-tipo").innerHTML = tipos.map(t => `<button class="filtro ${t.id===tipoActual?'activo':''}" onclick="cambiarTipo('${t.id}')">${t.nombre}</button>`).join("");
   document.getElementById("filtros-tono").innerHTML = `<button class="filtro ${tonoActual==='Todos'?'activo':''}" onclick="cambiarTono('Todos')">Todos</button>` + tonos.map(t => `<button class="filtro ${tonoActual===t?'activo':''}" onclick="cambiarTono('${t}')">${t}</button>`).join("");
 }
-function cambiarTipo(id){ tipoActual=id; document.getElementById("buscador").value=""; dibujarFiltros(); dibujarAcordes(); }
-function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTipo(id){ tipoActual=id; document.getElementById("buscador").value=""; dibujarFiltros(); dibujarAcordes(); if(tonoActual!=="Todos"){ const tipo=tipos.find(t=>t.id===id); tocarAcordeSonido(notasDeAcorde(tonoActual, tipo.sufijo)); } }
+function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); if(t!=="Todos"){ const tipo=tipos.find(x=>x.id===tipoActual); tocarAcordeSonido(notasDeAcorde(t, tipo.sufijo)); } }
 function tarjetaHTML(nombre, tipoNombre, notasArr, tono, sufijo){
   const notasTexto = notasArr.join(" - ");
   const data = notasArr.join(",");
@@ -410,19 +579,15 @@ function limpiarTeclas(){
   document.getElementById("info-acorde").innerText = "";
 }
 function escuchar(){
-  // 1. Si estás en práctica, suena el acorde de práctica
   if(practica){
     tocarAcordeSonido(practica.notas);
     return;
   }
-  // 2. Si hay notas en memoria, suenan esas
   let unicas = [...new Set(notasTocadas)];
-  // 3. Si no hay en memoria pero hay teclas amarillas, usa esas teclas
   if(!unicas.length){
     const marcadas = document.querySelectorAll(".tecla-blanca.tocada,.tecla-negra.tocada");
     unicas = [...new Set([...marcadas].map(e=>e.dataset.nota).filter(Boolean))];
   }
-  // 4. Si todavía no hay nada, lee lo que dice el cuadro "Teclas:"
   if(!unicas.length){
     const texto = document.getElementById("teclas-linea").innerText.replace("Teclas: ","").trim();
     if(texto && texto !== "ninguna") unicas = texto.split(" - ").map(s=>s.trim()).filter(Boolean);

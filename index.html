@@ -4,48 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>App Teoría Piano</title>
-<link rel="stylesheet" href="style.css">
+<style>
+body { background:#121212; color:white; font-family:sans-serif; margin:0; padding:0 16px 120px 16px; }
+h1 { color:#F5C518; text-align:center; }
+.card-acorde { display:flex; border-radius:18px; overflow:hidden; background:white; color:black; border:2px solid black; }
+.card-left { background:#F5C518; padding:14px; flex:1; }
+.card-right { background:white; padding:14px; flex:1; }
+.piano { display:flex; height:180px; background:white; border-radius:18px; overflow:hidden; border:3px solid black; margin-top:10px; }
+.tecla-blanca { flex:1; background:white; border-right:1px solid black; }
+.tecla-blanca.activa { background:#F5C518; }
+.hint { text-align:center; color:#aaa; }
+.botones { display:flex; gap:10px; }
+.btn-escuchar { flex:1; background:#F5E98A; padding:14px; border-radius:16px; border:2px solid #F5C518; font-weight:bold; }
+.btn-limpiar { flex:1; background:#777; color:white; padding:14px; border-radius:16px; border:none; font-weight:bold; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; }
+.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; }
+.bottom-nav button.active { color:#F5C518; font-weight:bold; }
+</style>
 </head>
 <body>
 <h1>App Teoría Piano</h1>
 
-<div id="inicio" class="seccion">
-  <p>Bienvenido a tu app de teoría.</p>
-</div>
-
-<div id="teoria" class="seccion" style="display:none">
-  <h2>Teoría</h2><p>Aquí va la teoría.</p>
-</div>
+<div id="inicio" class="seccion"><p>Bienvenido a tu app de teoría.</p></div>
+<div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
   <h2>acordes</h2>
   <p>Presiona teclas y te digo qué acorde formaste.</p>
   <div class="card-acorde">
-    <div class="card-left">
-      <p>Toca</p><h3>Toca 3 teclas</h3><p>Prueba Do - Mi - Sol</p>
-    </div>
-    <div class="card-right">
-      <p>Estás tocando</p><h3 id="nombre-acorde">Ninguna</h3><p>Teclas: <span id="teclas-txt">ninguna</span></p>
-    </div>
+    <div class="card-left"><p>Toca</p><h3>Toca 3 teclas</h3><p>Prueba Do - Mi - Sol</p></div>
+    <div class="card-right"><p>Estás tocando</p><h3 id="nombre-acorde">Ninguna</h3><p>Teclas: <span id="teclas-txt">ninguna</span></p></div>
   </div>
-  <p>Teclas: <span class="teclas-txt2">ninguna</span></p>
+  <p>Teclas: <span id="teclas-txt2">ninguna</span></p>
   <div class="piano" id="piano-acordes"></div>
   <p class="hint">Toca para agregar al detector</p>
-  <div class="botones">
-    <button class="btn-escuchar" onclick="escuchar()">Escuchar</button>
-    <button class="btn-limpiar" onclick="limpiar()">Limpiar</button>
-  </div>
+  <div class="botones"><button class="btn-escuchar" onclick="escuchar()">Escuchar</button><button class="btn-limpiar" onclick="limpiar()">Limpiar</button></div>
 </div>
 
-<div id="piano-sec" class="seccion" style="display:none">
-  <h2>Piano</h2>
-  <p>Toca libre.</p>
-  <div class="piano" id="piano-libre"></div>
-</div>
-
-<div id="config" class="seccion" style="display:none">
-  <h2>Configuración</h2><p>Ajustes.</p>
-</div>
+<div id="piano-sec" class="seccion" style="display:none"><h2>Piano</h2><p>Toca libre.</p><div class="piano" id="piano-libre"></div></div>
+<div id="config" class="seccion" style="display:none"><h2>Configuración</h2><p>Ajustes.</p></div>
 
 <nav class="bottom-nav">
   <button class="active" onclick="mostrar('inicio',this)">Inicio</button>
@@ -54,6 +51,66 @@
   <button onclick="mostrar('piano-sec',this)">Piano</button>
   <button onclick="mostrar('config',this)">Configuración</button>
 </nav>
-<script src="script.js"></script>
+
+<script>
+let teclas = [];
+let audioCtx = null;
+function sonar(nota){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let o = audioCtx.createOscillator();
+  o.frequency.value = nota; o.type='sine';
+  o.connect(audioCtx.destination); o.start();
+  setTimeout(()=>o.stop(),500);
+}
+const notas = [
+  {n:'Do',f:261},{n:'Re',f:293},{n:'Mi',f:329},{n:'Fa',f:349},{n:'Sol',f:392},{n:'La',f:440},{n:'Si',f:493},
+  {n:'Do',f:523},{n:'Re',f:587},{n:'Mi',f:659},{n:'Fa',f:698},{n:'Sol',f:784},{n:'La',f:880},{n:'Si',f:987}
+];
+function crearPiano(id, detector){
+  let p = document.getElementById(id);
+  notas.forEach((nota)=>{
+    let t = document.createElement('div');
+    t.className='tecla-blanca';
+    t.onclick=()=>{
+      sonar(nota.f);
+      if(detector) agregar(nota.n, t);
+      else { t.classList.add('activa'); setTimeout(()=>t.classList.remove('activa'),300); }
+    };
+    p.appendChild(t);
+  });
+}
+crearPiano('piano-acordes', true);
+crearPiano('piano-libre', false);
+function agregar(n, el){
+  if(!teclas.includes(n)) teclas.push(n);
+  el.classList.add('activa');
+  document.getElementById('teclas-txt').innerText = teclas.join(' - ');
+  document.getElementById('teclas-txt2').innerText = teclas.join(' - ');
+  let nombre = 'Ninguna';
+  if(teclas.join(',')==='Do,Mi,Sol') nombre='Do Mayor';
+  if(teclas.join(',')==='Do,Fa,La') nombre='Fa Mayor';
+  if(teclas.join(',')==='Sol,Si,Re') nombre='Sol Mayor';
+  document.getElementById('nombre-acorde').innerText = nombre;
+}
+function limpiar(){
+  teclas=[];
+  document.getElementById('teclas-txt').innerText='ninguna';
+  document.getElementById('teclas-txt2').innerText='ninguna';
+  document.getElementById('nombre-acorde').innerText='Ninguna';
+  document.querySelectorAll('#piano-acordes .tecla-blanca').forEach(t=>t.classList.remove('activa'));
+}
+function escuchar(){
+  teclas.forEach((n,i)=>{
+    let nota = notas.find(x=>x.n===n);
+    if(nota) setTimeout(()=>sonar(nota.f), i*300);
+  });
+}
+function mostrar(id, btn){
+  document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
 </body>
 </html>

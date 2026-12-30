@@ -1,0 +1,29 @@
+body {
+  background: #121212;
+  color: white;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0 16px 120px 16px;
+}
+h1 { color: #F5C518; text-align: center; }
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1E1E1E;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #333;
+}
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 14px;
+}
+.bottom-nav button:first-child {
+  color: #F5C518;
+  font-weight: bold;
+}

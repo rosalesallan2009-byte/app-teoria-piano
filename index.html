@@ -19,12 +19,12 @@ body{padding-bottom:110px}
 .card-left p{margin:0;font-size:13px}
 .card-left h3{margin:4px 0 0;font-size:22px;line-height:1.1}
 .card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:20px;font-weight:bold;padding:10px;text-align:center}
-/* PIANO EXACTO DE LA FOTO */
+/* PIANO EXACTO DE TU FOTO - 14 BLANCAS + 10 NEGRAS */
 .piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
-.piano-real{position:relative;display:flex;background:white;border:9px solid #111;border-radius:28px;overflow:hidden;height:215px}
-.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;position:relative;z-index:1}
+.piano-real{position:relative;display:flex;background:white;border:10px solid #111;border-radius:32px;overflow:hidden;height:230px}
+.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1}
 .tecla-blanca:last-child{border-right:none}
-.tecla-negra{position:absolute;top:0;width:7%;height:62%;background:#111;border-radius:0 0 16px 16px;z-index:2}
+.tecla-negra{position:absolute;top:0;width:4.4%;height:62%;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:2}
 .tecla-blanca.tocada{background:#F5C518!important}
 .tecla-negra.tocada{background:#F5C518!important}
 .btn-escuchar{background:#F5C518;color:black;border:none;padding:13px 24px;border-radius:25px;font-weight:bold}
@@ -106,7 +106,7 @@ const tipos = [
   {id:"6", nombre:"6", sufijo:"6"},
   {id:"m6", nombre:"m6", sufijo:"m6"},
   {id:"9", nombre:"9", sufijo:"9"},
-  {id:"maj9", nombre:"Maj9", sufujo:"maj9"}
+  {id:"maj9", nombre:"Maj9", sufijo:"maj9"}
 ];
 function notasDeAcorde(tono, sufijo){
   const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
@@ -164,9 +164,9 @@ function buscar(){
 dibujarFiltros();
 dibujarAcordes();
 
-// PIANO DE LA FOTO - 10 BLANCAS, 7 NEGRAS, PRENDE Y APAGA
+// PIANO DE TU FOTO - 14 BLANCAS + 10 NEGRAS
 let teclasTocadas = [];
-const blancas = ["C","D","E","F","G","A","B","C","D","E"];
+const blancas = ["C","D","E","F","G","A","B","C","D","E","F","G","A","B"];
 const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
 const pianoDiv = document.getElementById("piano-detector");
 pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" onclick="tocarTecla(this,'${b}')"></div>`).join("");
@@ -175,7 +175,7 @@ blancas.forEach((b,i)=>{
     const left = ((i+1)/blancas.length*100);
     const div = document.createElement("div");
     div.className = "tecla-negra";
-    div.style.left = `calc(${left}% - 3.5%)`;
+    div.style.left = `calc(${left}% - 2.2%)`;
     div.onclick = ()=> tocarTecla(div, negras[b]);
     pianoDiv.appendChild(div);
   }

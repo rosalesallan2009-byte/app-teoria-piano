@@ -37,27 +37,20 @@
 <div id="config" class="seccion" style="display:none"><h2>Configuración</h2><p>Ajustes.</p></div>
 
 <nav class="bottom-nav">
-<button class="active">Inicio</button><button>Teoría</button><button>Acordes</button><button>Piano</button><button>Configuración</button>
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('teoria')">Teoría</button>
+<button onclick="mostrar('acordes')">Acordes</button>
+<button onclick="mostrar('piano-sec')">Piano</button>
+<button onclick="mostrar('config')">Configuración</button>
 </nav>
 
-<script src="acordes.js"></script>
-<script src="piano.js"></script>
+<script src="acordes.js?v=8"></script>
+<script src="piano.js?v=8"></script>
 <script>
-const botones = document.querySelectorAll('.bottom-nav button');
-const secciones = document.querySelectorAll('.seccion');
-botones.forEach(boton => {
-  boton.addEventListener('click', () => {
-    botones.forEach(b => { b.style.color = 'white'; b.style.fontWeight = 'normal'; });
-    boton.style.color = '#F5C518'; boton.style.fontWeight = 'bold';
-    secciones.forEach(s => s.style.display = 'none');
-    let id = boton.innerText.trim().toLowerCase();
-    id = id.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (id === 'configuracion') id = 'config';
-    if (id === 'piano') id = 'piano-sec';
-    const seccion = document.getElementById(id);
-    if (seccion) seccion.style.display = 'block';
-  });
-});
+function mostrar(id){
+  document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
 </script>
 </body>
 </html>

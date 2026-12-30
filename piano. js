@@ -1,14 +1,26 @@
-const piano = document.getElementById("piano-detector");
-if(piano){
-  for(let i=0;i<14;i++){
-    const b = document.createElement("div");
-    b.className = "tecla-blanca";
-    piano.appendChild(b);
-  }
-  [4,11,25,32,39,54,61,75,82,89].forEach(pos=>{
-    const n = document.createElement("div");
-    n.className = "tecla-negra";
-    n.style.left = pos + "%";
-    piano.appendChild(n);
-  });
+const pianoDiv = document.getElementById("piano-detector");
+let teclasTocadas = [];
+if(pianoDiv){
+  const notas = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C","C#","D","D#","E"];
+  pianoDiv.style.display = "flex";
+  pianoDiv.style.background = "white";
+  pianoDiv.style.borderRadius = "12px";
+  pianoDiv.style.overflow = "hidden";
+  pianoDiv.innerHTML = notas.map(n => {
+    const esNegra = n.includes("#");
+    return `<div onclick="tocarTecla('${n}')" style="flex:1;height:140px;background:${esNegra?'black':'white'};color:${esNegra?'white':'black'};border:1px solid #999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;cursor:pointer">${n}</div>`;
+  }).join("");
 }
+function tocarTecla(n){
+  if(!teclasTocadas.includes(n)) teclasTocadas.push(n);
+  const linea = document.querySelector(".teclas-linea");
+  if(linea) linea.innerText = "Teclas: " + teclasTocadas.join(" - ");
+  const titulo = document.querySelector(".card-left h3");
+  if(titulo) titulo.innerHTML = teclasTocadas.join("<br>");
+}
+const btnLimpiar = document.querySelector(".btn-limpiar");
+if(btnLimpiar) btnLimpiar.onclick = ()=>{
+  teclasTocadas = [];
+  const linea = document.querySelector(".teclas-linea");
+  if(linea) linea.innerText = "Teclas: ninguna";
+};

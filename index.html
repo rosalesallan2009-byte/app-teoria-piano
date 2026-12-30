@@ -141,8 +141,8 @@ function tocarSonido(nota, octava=4, volumen=1){
 function tocarAcordeSonido(notas){
   initAudio();
   if(audioCtx.state === 'suspended') audioCtx.resume();
-  notas.forEach((n,i)=>{
-    setTimeout(()=> tocarSonido(n, 4, 0.9), i*25);
+  notas.forEach((n)=>{
+    tocarSonido(n, 4, 0.55);
   });
 }
 function tocarDesdeBoton(btn){

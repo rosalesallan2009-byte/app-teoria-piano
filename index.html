@@ -16,6 +16,8 @@ body{padding-bottom:160px}
 .tarjeta span{font-size:10px;color:#F5C518;display:block;margin-top:4px;line-height:1.3}
 .tarjeta small{font-size:10px;color:#aaa;display:block;margin-top:2px}
 .btn-sonido{background:#F5C518;color:black;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;margin-top:8px;width:90%}
+.btn-practicar{background:#111;color:#F5C518;border:1px solid #F5C518;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;margin-top:6px;width:90%}
+.btn-practicar-grande{background:#F5C518;color:black;border:none;padding:14px 20px;border-radius:25px;font-weight:bold;font-size:15px;width:100%;margin:10px 0}
 .filtro{background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:9px 12px;border-radius:20px;margin:3px;font-size:12px}
 .filtro.activo{background:#F5C518;color:black;font-weight:bold;border-color:#F5C518}
 .card-acorde{display:flex;border:2px solid #F5C518;border-radius:16px;overflow:hidden;margin:12px 0;min-height:110px}
@@ -32,18 +34,24 @@ body{padding-bottom:160px}
 .tecla-negra.tocada{background:#F5C518!important}
 .btn-escuchar{background:#F5C518;color:black;border:none;padding:13px 24px;border-radius:25px;font-weight:bold}
 .btn-limpiar{background:#333;color:white;border:none;padding:13px 24px;border-radius:25px}
+.practica-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center;display:none}
+.practica-box h3{color:#F5C518;margin:4px 0}
+.practica-box p{color:white;margin:4px 0;font-size:14px}
+.barra-progreso{background:#333;height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
+.barra-progreso div{background:#F5C518;height:100%;width:0%;transition:width .3s}
 </style>
 </head>
 <body>
 <h1>Biblioteca de Acordes</h1>
 
-<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p></div>
+<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p><button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar ahora</button></div>
 <div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
   <h2>Biblioteca de acordes</h2>
   <p>35 tipos en los 12 tonos. Toca el botón 🔊 para escuchar.</p>
   <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
+  <button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar acorde al azar</button>
   <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Cadd9, C7#9, C5" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
   <div id="filtros-tipo"></div>
   <div id="filtros-tono" style="margin-top:8px"></div>
@@ -55,6 +63,16 @@ body{padding-bottom:160px}
 <div id="piano-sec" class="seccion" style="display:none">
   <h2>acordes</h2>
   <p>Presiona teclas y te digo qué acorde formaste.</p>
+  <button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar acorde al azar</button>
+  <div id="practica-box" class="practica-box">
+    <p id="practica-titulo">🎯 Practica: C</p>
+    <h3 id="practica-siguiente">Toca: C</h3>
+    <p id="practica-progreso-texto">Nota 1 de 3</p>
+    <div class="barra-progreso"><div id="practica-barra"></div></div>
+    <p id="practica-mensaje" style="color:#F5C518;font-weight:bold"></p>
+    <button class="btn-limpiar" onclick="salirPractica()">Salir de práctica</button>
+    <button class="btn-escuchar" onclick="siguientePractica()" id="btn-siguiente" style="display:none">Siguiente ➡️</button>
+  </div>
   <div class="card-acorde">
     <div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div>
     <div class="card-right" id="nombre-acorde">—</div>
@@ -141,9 +159,7 @@ function tocarSonido(nota, octava=4, volumen=1){
 function tocarAcordeSonido(notas){
   initAudio();
   if(audioCtx.state === 'suspended') audioCtx.resume();
-  notas.forEach((n)=>{
-    tocarSonido(n, 4, 0.55);
-  });
+  notas.forEach((n)=>{ tocarSonido(n, 4, 0.55); });
 }
 function tocarDesdeBoton(btn){
   const notas = btn.getAttribute("data-notas").split(",");
@@ -220,6 +236,47 @@ function notasDeAcorde(tono, sufijo){
   const pasos = mapa[sufijo] || [0,4,7];
   return pasos.map(p=>n(p));
 }
+// --- MODO PRACTICA ---
+let practica = null;
+function empezarPractica(tono, sufijo){
+  const notas = notasDeAcorde(tono, sufijo);
+  practica = {nombre: tono+sufijo, notas: notas, indice: 0, terminado: false};
+  limpiarTeclas();
+  mostrar('piano-sec');
+  document.getElementById("practica-box").style.display = "block";
+  document.getElementById("btn-siguiente").style.display = "none";
+  actualizarPracticaUI("");
+  tocarAcordeSonido(notas);
+}
+function empezarPracticaAzar(){
+  const tipo = tipos[Math.floor(Math.random()*tipos.length)];
+  const tono = tonos[Math.floor(Math.random()*tonos.length)];
+  // Solo acordes de 3 o 4 notas para practicar, para que no sea tan largo
+  const faciles = tipos.filter(t=>["","m","dim","aug","sus2","sus4","7","maj7","m7","m7b5"].includes(t.sufijo));
+  const t2 = faciles[Math.floor(Math.random()*faciles.length)];
+  empezarPractica(tono, t2.sufijo);
+}
+function actualizarPracticaUI(mensaje){
+  if(!practica) return;
+  document.getElementById("practica-titulo").innerText = "🎯 Practica: " + practica.nombre + "  (" + practica.notas.join(" - ") + ")";
+  if(practica.terminado){
+    document.getElementById("practica-siguiente").innerText = "¡Excelente! 🎉🎉";
+    document.getElementById("practica-progreso-texto").innerText = "¡Lo lograste!";
+    document.getElementById("practica-barra").style.width = "100%";
+    document.getElementById("btn-siguiente").style.display = "inline-block";
+  } else {
+    document.getElementById("practica-siguiente").innerText = "Toca: " + practica.notas[practica.indice];
+    document.getElementById("practica-progreso-texto").innerText = "Nota " + (practica.indice+1) + " de " + practica.notas.length;
+    document.getElementById("practica-barra").style.width = (practica.indice / practica.notas.length * 100) + "%";
+  }
+  document.getElementById("practica-mensaje").innerText = mensaje;
+}
+function salirPractica(){
+  practica = null;
+  document.getElementById("practica-box").style.display = "none";
+  limpiarTeclas();
+}
+function siguientePractica(){ empezarPracticaAzar(); }
 let tipoActual = "mayor";
 let tonoActual = "Todos";
 function dibujarFiltros(){
@@ -228,16 +285,16 @@ function dibujarFiltros(){
 }
 function cambiarTipo(id){ tipoActual=id; document.getElementById("buscador").value=""; dibujarFiltros(); dibujarAcordes(); }
 function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
-function tarjetaHTML(nombre, tipoNombre, notasArr){
+function tarjetaHTML(nombre, tipoNombre, notasArr, tono, sufijo){
   const notasTexto = notasArr.join(" - ");
   const data = notasArr.join(",");
-  return `<div class="tarjeta"><b>${nombre}</b><span>${notasTexto}</span><small>${tipoNombre}</small><br><button class="btn-sonido" data-notas="${data}" onclick="tocarDesdeBoton(this)">🔊 Escuchar</button></div>`;
+  return `<div class="tarjeta"><b>${nombre}</b><span>${notasTexto}</span><small>${tipoNombre}</small><br><button class="btn-sonido" data-notas="${data}" onclick="tocarDesdeBoton(this)">🔊 Escuchar</button><button class="btn-practicar" onclick="empezarPractica('${tono}','${sufijo}')">🎯 Practicar</button></div>`;
 }
 function dibujarAcordes(){
   const tipo = tipos.find(t=>t.id===tipoActual);
   document.getElementById("titulo-grupo").innerText = tipo.nombre;
   const filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
-  document.getElementById("lista-acordes").innerHTML = filtrados.map(t => tarjetaHTML(t+tipo.sufijo, tipo.nombre, notasDeAcorde(t, tipo.sufijo))).join("");
+  document.getElementById("lista-acordes").innerHTML = filtrados.map(t => tarjetaHTML(t+tipo.sufijo, tipo.nombre, notasDeAcorde(t, tipo.sufijo), t, tipo.sufijo)).join("");
   document.getElementById("total").innerText = filtrados.length + " acordes";
 }
 function buscar(){
@@ -254,18 +311,18 @@ function buscar(){
   let resultados = [];
   if(restoBuscado===""){
     tipos.forEach(tipo=>{
-      resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo)});
+      resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo});
     });
   } else {
     tipos.forEach(tipo=>{
       if(tipo.sufijo.toUpperCase()===restoBuscado){
-        resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo)});
+        resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo});
       }
     });
   }
   document.getElementById("titulo-grupo").innerText = "Resultados para " + raw;
   document.getElementById("total").innerText = resultados.length + " acordes";
-  document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => tarjetaHTML(r.nombre, r.tipo, r.notas)).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`;
+  document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => tarjetaHTML(r.nombre, r.tipo, r.notas, r.tono, r.sufijo)).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`;
 }
 dibujarFiltros();
 dibujarAcordes();
@@ -290,6 +347,28 @@ blancas.forEach((b,i)=>{
 });
 function tocarTecla(el,id,nota,oct){
   tocarSonido(nota, oct, 1);
+  // MODO PRACTICA: nota por nota
+  if(practica && !practica.terminado){
+    const esperada = practica.notas[practica.indice];
+    if(nota === esperada){
+      practica.indice++;
+      if(practica.indice >= practica.notas.length){
+        practica.terminado = true;
+        actualizarPracticaUI("¡Excelente! Lo hiciste completo 🎉");
+        setTimeout(()=> tocarAcordeSonido(practica.notas), 300);
+      } else {
+        actualizarPracticaUI("¡Bien! Sigue 👏");
+      }
+    } else {
+      actualizarPracticaUI("Esa no, toca: " + esperada + " 🙏");
+      // No avanzamos, sigue en la misma nota
+    }
+    // En practica no usamos el modo prende/apaga, solo mostramos la nota tocada
+    document.getElementById("titulo-teclas").innerHTML = practica.notas.slice(0, practica.indice).join(" - ") || "Toca 3 teclas";
+    document.getElementById("teclas-linea").innerText = "Teclas: " + (practica.notas.slice(0, practica.indice).join(" - ") || "ninguna");
+    document.getElementById("nombre-acorde").innerText = practica.terminado ? practica.nombre : "Toca: " + esperada;
+    return;
+  }
   if(teclasTocadas.includes(id)){
     teclasTocadas = teclasTocadas.filter(t => t !== id);
     const idx = notasTocadas.indexOf(nota);
@@ -333,6 +412,10 @@ function limpiarTeclas(){
   document.getElementById("info-acorde").innerText = "";
 }
 function escuchar(){
+  if(practica && !practica.terminado){
+    tocarAcordeSonido(practica.notas);
+    return;
+  }
   const unicas = [...new Set(notasTocadas)];
   if(!unicas.length){ alert("Toca primero unas teclas"); return; }
   tocarAcordeSonido(unicas);

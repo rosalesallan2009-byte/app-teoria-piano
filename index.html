@@ -6,25 +6,23 @@
 <title>Biblioteca de Acordes</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* 3 - BANDEJAS DE ACORDES BONITAS */
-#lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+body{padding-bottom:110px}
+#lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;padding-bottom:20px}
 .tarjeta{background:linear-gradient(145deg,#2b2b2b,#1a1a1a);border:1px solid #3a3a3a;border-radius:16px;padding:16px 8px;text-align:center;color:white;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .tarjeta b{font-size:24px;display:block}
 .tarjeta span{font-size:11px;color:#F5C518;display:block;margin-top:4px}
 .tarjeta small{font-size:11px;color:#aaa;display:block;margin-top:2px}
 .filtro{background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:9px 14px;border-radius:20px;margin:3px;font-size:13px}
 .filtro.activo{background:#F5C518;color:black;font-weight:bold;border-color:#F5C518}
-/* 5 - PIANO COMO ANTES */
 .card-acorde{display:flex;border:2px solid #F5C518;border-radius:16px;overflow:hidden;margin:12px 0}
 .card-left{background:#F5C518;color:black;padding:16px;width:45%}
 .card-left p{margin:0;font-size:13px}
 .card-left h3{margin:4px 0 0;font-size:22px;line-height:1.1}
 .card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:20px;font-weight:bold;padding:10px;text-align:center}
-#piano-detector{display:flex;background:white;border-radius:16px;overflow:hidden;margin-top:12px;border:2px solid #ddd}
-.tecla{flex:1;height:150px;border-right:1px solid #ccc;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:11px;font-weight:bold}
-.tecla.blanca{background:white;color:#333}
-.tecla.negra{background:#111;color:white}
-.tecla.tocada{background:#F5C518!important;color:black!important}
+.piano-wrap{position:relative;display:flex;background:white;border-radius:16px;overflow:hidden;margin-top:12px;height:150px}
+.tecla-blanca{flex:1;border-right:1px solid #ccc;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:11px;font-weight:bold;background:white;color:#333;position:relative;z-index:1}
+.tecla-negra{position:absolute;top:0;width:36px;height:90px;background:#111;color:white;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px;border-radius:0 0 6px 6px;z-index:2}
+.tecla-blanca.tocada,.tecla-negra.tocada{background:#F5C518!important;color:black!important}
 .btn-escuchar{background:#F5C518;color:black;border:none;padding:13px 24px;border-radius:25px;font-weight:bold}
 .btn-limpiar{background:#333;color:white;border:none;padding:13px 24px;border-radius:25px}
 </style>
@@ -39,7 +37,7 @@
   <h2>Biblioteca de acordes</h2>
   <p>13 tipos en los 12 tonos. Toca un acorde para ver notas, dedos e inversiones.</p>
   <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
-  <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, G7, F#m, Bb" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
+  <input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Sol, Lam, La sus4" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none">
   <div id="filtros-tipo"></div>
   <div id="filtros-tono" style="margin-top:8px"></div>
   <p id="total">156 acordes</p>
@@ -55,7 +53,7 @@
     <div class="card-right" id="nombre-acorde">—</div>
   </div>
   <p id="teclas-linea">Teclas: ninguna</p>
-  <div id="piano-detector"></div>
+  <div class="piano-wrap" id="piano-detector"></div>
   <p style="text-align:center;color:#aaa">Toca para agregar al detector</p>
   <div style="display:flex;gap:10px;justify-content:center">
     <button class="btn-escuchar" onclick="escuchar()">🔊 Escuchar</button>
@@ -79,14 +77,22 @@ function mostrar(id){
   document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
   document.getElementById(id).style.display = 'block';
 }
-
-// 2 - TODOS LOS TIPOS, 13 TIPOS
+// TRADUCTOR ESPAÑOL -> CIFRADO
+const enEsp = {"DO":"C","DO#":"C#","RE":"D","RE#":"D#","MI":"E","FA":"F","FA#":"F#","SOL":"G","SOL#":"G#","LA":"A","LA#":"A#","SI":"B","SIb":"A#","MIb":"D#","FAb":"E","SOLb":"F#","LAb":"G#","SIb":"A#","REb":"C#","DO♯":"C#","RE♯":"D#","FA♯":"F#","SOL♯":"G#","LA♯":"A#"};
+function traducir(texto){
+  let t = texto.toUpperCase().trim();
+  // "LA SUS4" -> "ASUS4", "LAM" -> "AM", "REM" -> "DM"
+  for(const esp in enEsp){
+    if(t.startsWith(esp)){
+      let resto = t.slice(esp.length).trim();
+      resto = resto.replace(/^MENOR$/,"M").replace(/^MAYOR$/,"").replace(/^M$/,"M");
+      resto = resto.replace(/\s+/g,"");
+      return enEsp[esp] + resto;
+    }
+  }
+  return t;
+}
 const tonos = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-const notasDe = {
-  "C":["C","E","G"],"C#":["C#","F","G#"],"D":["D","F#","A"],"D#":["D#","G","A#"],
-  "E":["E","G#","B"],"F":["F","A","C"],"F#":["F#","A#","C#"],"G":["G","B","D"],
-  "G#":["G#","C","D#"],"A":["A","C#","E"],"A#":["A#","D","F"],"B":["B","D#","F#"]
-};
 const tipos = [
   {id:"mayor", nombre:"Mayores", sufijo:""},
   {id:"menor", nombre:"Menores", sufijo:"m"},
@@ -102,81 +108,104 @@ const tipos = [
   {id:"9", nombre:"9", sufijo:"9"},
   {id:"maj9", nombre:"Maj9", sufijo:"maj9"}
 ];
+// NOTAS REALES POR ACORDE
+function notasDeAcorde(tono, sufijo){
+  const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const i = orden.indexOf(tono);
+  const n = (pasos)=> orden[(i+pasos)%12];
+  if(sufijo==="") return [tono,n(4),n(7)];
+  if(sufijo==="m") return [tono,n(3),n(7)];
+  if(sufijo==="7") return [tono,n(4),n(7),n(10)];
+  if(sufijo==="maj7") return [tono,n(4),n(7),n(11)];
+  if(sufijo==="m7") return [tono,n(3),n(7),n(10)];
+  if(sufijo==="sus2") return [tono,n(2),n(7)];
+  if(sufijo==="sus4") return [tono,n(5),n(7)];
+  if(sufijo==="dim") return [tono,n(3),n(6)];
+  if(sufijo==="aug") return [tono,n(4),n(8)];
+  if(sufijo==="6") return [tono,n(4),n(7),n(9)];
+  if(sufijo==="m6") return [tono,n(3),n(7),n(9)];
+  if(sufijo==="9") return [tono,n(4),n(7),n(10),n(2)];
+  if(sufijo==="maj9") return [tono,n(4),n(7),n(11),n(2)];
+  return [tono,n(4),n(7)];
+}
 let tipoActual = "mayor";
 let tonoActual = "Todos";
-let buscando = "";
 function dibujarFiltros(){
   document.getElementById("filtros-tipo").innerHTML = tipos.map(t => `<button class="filtro ${t.id===tipoActual?'activo':''}" onclick="cambiarTipo('${t.id}')">${t.nombre}</button>`).join("");
   document.getElementById("filtros-tono").innerHTML = `<button class="filtro ${tonoActual==='Todos'?'activo':''}" onclick="cambiarTono('Todos')">Todos</button>` + tonos.map(t => `<button class="filtro ${tonoActual===t?'activo':''}" onclick="cambiarTono('${t}')">${t}</button>`).join("");
 }
-function cambiarTipo(id){ tipoActual=id; buscando=""; document.getElementById("buscador").value=""; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTipo(id){ tipoActual=id; document.getElementById("buscador").value=""; dibujarFiltros(); dibujarAcordes(); }
 function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
 function dibujarAcordes(){
   const tipo = tipos.find(t=>t.id===tipoActual);
   document.getElementById("titulo-grupo").innerText = tipo.nombre;
-  let filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
-  if(buscando){
-    filtrados = filtrados.filter(t => (t+tipo.sufijo).toUpperCase().includes(buscando));
-  }
+  const filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
   document.getElementById("lista-acordes").innerHTML = filtrados.map(t => {
     const nombre = t+tipo.sufijo;
-    const notas = notasDe[t] ? notasDe[t].join(" - ") : "";
-    return `<div class="tarjeta" onclick="alert('${nombre} : ${notas}')"><b>${nombre}</b><span>${notas}</span><small>Toca para ver notas</small></div>`;
+    const notas = notasDeAcorde(t, tipo.sufijo).join(" - ");
+    return `<div class="tarjeta"><b>${nombre}</b><span>${notas}</span><small>${tipo.nombre}</small></div>`;
   }).join("");
   document.getElementById("total").innerText = filtrados.length + " acordes";
 }
-// 4 - BUSCADOR QUE SÍ BUSCA EN TODO
 function buscar(){
-  const v = document.getElementById("buscador").value.trim().toUpperCase();
-  buscando = v;
-  if(!v){ dibujarAcordes(); return; }
-  // Si escribes Am, te cambia al tipo Menores y al tono A
-  const tipoEncontrado = tipos.find(t => v.endsWith(t.sufijo.toUpperCase()) && t.sufijo!=="");
-  if(tipoEncontrado){ tipoActual = tipoEncontrado.id; }
-  const tonoEncontrado = tonos.find(t => v.startsWith(t));
-  if(tonoEncontrado){ tonoActual = tonoEncontrado; }
-  // Si escribes solo C, Am, G7, etc. busca en todos
+  const raw = document.getElementById("buscador").value.trim();
+  if(!raw){ dibujarFiltros(); dibujarAcordes(); return; }
+  const v = traducir(raw);
   let resultados = [];
   tipos.forEach(tipo=>{
     tonos.forEach(t=>{
       const nombre = (t+tipo.sufijo).toUpperCase();
-      if(nombre.includes(v)) resultados.push({nombre, tipo:tipo.nombre, notas: notasDe[t] ? notasDe[t].join(" - ") : ""});
+      if(nombre === v || nombre.startsWith(v)) resultados.push({nombre, tipo:tipo.nombre, notas: notasDeAcorde(t, tipo.sufijo).join(" - ")});
     });
   });
-  document.getElementById("titulo-grupo").innerText = "Resultados para " + v;
+  document.getElementById("titulo-grupo").innerText = "Resultados para " + raw;
   document.getElementById("total").innerText = resultados.length + " acordes";
-  document.getElementById("lista-acordes").innerHTML = resultados.map(r => `<div class="tarjeta"><b>${r.nombre}</b><span>${r.notas}</span><small>${r.tipo}</small></div>`).join("");
-  dibujarFiltros();
+  document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => `<div class="tarjeta"><b>${r.nombre}</b><span>${r.notas}</span><small>${r.tipo}</small></div>`).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}. Prueba: C, Am, Re, Sol, Lam, Asus4</p>`;
 }
 dibujarFiltros();
 dibujarAcordes();
 
-// 1 y 5 - PIANO ORIGINAL, CON TECLAS QUE SUENAN Y DETECTAN
+// PIANO BIEN DIBUJADO - BLANCAS ABAJO, NEGRAS ENCIMA
 let teclasTocadas = [];
-const notasPiano = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C","C#","D","D#","E"];
-document.getElementById("piano-detector").innerHTML = notasPiano.map(n => {
-  const esNegra = n.includes("#");
-  return `<div class="tecla ${esNegra?'negra':'blanca'}" onclick="tocarTecla(this,'${n}')">${n}</div>`;
-}).join("");
-function tocarTecla(el,n){
-  if(!teclasTocadas.includes(n)){
-    teclasTocadas.push(n);
-    el.classList.add("tocada");
+const blancas = ["C","D","E","F","G","A","B","C","D","E"];
+const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
+const pianoDiv = document.getElementById("piano-detector");
+pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b}" onclick="tocarTecla(this,'${b}')">${b}</div>`).join("");
+// Negras posicionadas entre blancas
+let idxBlanca = 0;
+blancas.forEach((b,i)=>{
+  if(negras[b]){
+    const left = ((i+1)/blancas.length*100);
+    const div = document.createElement("div");
+    div.className = "tecla-negra";
+    div.innerText = negras[b];
+    div.style.left = `calc(${left}% - 18px)`;
+    div.onclick = ()=> tocarTecla(div, negras[b]);
+    div.setAttribute("data-nota", negras[b]);
+    pianoDiv.appendChild(div);
   }
+});
+function tocarTecla(el,n){
+  if(!teclasTocadas.includes(n)){ teclasTocadas.push(n); el.classList.add("tocada"); }
   document.getElementById("teclas-linea").innerText = "Teclas: " + teclasTocadas.join(" - ");
   document.getElementById("titulo-teclas").innerHTML = teclasTocadas.join("<br>");
-  // Detecta acorde simple
-  let nombre = teclasTocadas.join(" + ");
-  if(teclasTocadas.length===3){
-    const t = teclasTocadas[0];
-    if(notasDe[t] && teclasTocadas.join(",")===notasDe[t].join(",")) nombre = t + " Mayor";
+  document.getElementById("nombre-acorde").innerText = detectarAcorde();
+  document.getElementById("info-acorde").innerText = teclasTocadas.length>=3 ? "¡Formaste: " + detectarAcorde() + "!" : "";
+}
+function detectarAcorde(){
+  if(teclasTocadas.length<2) return teclasTocadas.join(" + ") || "—";
+  // Busca qué acorde coincide con esas notas
+  for(const tipo of tipos){
+    for(const tono of tonos){
+      const notas = notasDeAcorde(tono, tipo.sufijo);
+      if(notas.length===teclasTocadas.length && notas.every(n=>teclasTocadas.includes(n))) return tono+tipo.sufijo;
+    }
   }
-  document.getElementById("nombre-acorde").innerText = nombre;
-  document.getElementById("info-acorde").innerText = teclasTocadas.length>=3 ? "¡Formaste: " + nombre + "!" : "";
+  return teclasTocadas.join(" + ");
 }
 function limpiarTeclas(){
   teclasTocadas = [];
-  document.querySelectorAll(".tecla").forEach(e=>e.classList.remove("tocada"));
+  document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("tocada"));
   document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
   document.getElementById("titulo-teclas").innerHTML = "Toca 3<br>teclas";
   document.getElementById("nombre-acorde").innerText = "—";

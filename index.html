@@ -8,6 +8,9 @@
 <style>
 body{padding-bottom:160px}
 .seccion{padding-bottom:140px}
+.top-pills{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.top-pills button{flex:1;background:#2a2a2a;color:white;border:1px solid #3a3a3a;padding:11px 8px;border-radius:25px;font-size:13px;font-weight:bold}
+.top-pills button.activo{background:#F5C518;color:black}
 .bottom-nav{position:fixed!important;bottom:0;left:0;right:0;z-index:9999!important;background:#111!important;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #333}
 .bottom-nav button{background:none;border:none;color:white;font-size:12px;padding:8px}
 #lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;padding-bottom:160px}
@@ -27,11 +30,14 @@ body{padding-bottom:160px}
 .card-right{background:#111;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:18px;font-weight:bold;padding:10px;text-align:center;word-break:break-word}
 .piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
 .piano-real{position:relative;display:flex;background:white;border:10px solid #111;border-radius:32px;overflow:hidden;height:230px;touch-action:none}
-.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;position:relative;z-index:1}
+.tecla-blanca{flex:1;background:white;border-right:1.5px solid #111;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;font-weight:bold}
 .tecla-blanca:last-child{border-right:none}
-.tecla-negra{position:absolute;top:0;width:4.4%;height:62%;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:2}
+.tecla-negra{position:absolute;top:0;width:4.4%;height:62%;background:#1a1a1a;border-radius:0 0 16px 16px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
 .tecla-blanca.tocada{background:#F5C518!important}
 .tecla-negra.tocada{background:#F5C518!important}
+.tecla-blanca.punto::after{content:"●";color:#F5C518;font-size:22px;position:absolute;bottom:28px}
+.tecla-negra.punto::after{content:"●";color:#F5C518;font-size:18px;position:absolute;bottom:18px}
+.tecla-blanca.punto-inicio::after{content:"●";color:#111;font-size:26px;position:absolute;bottom:28px}
 .btn-escuchar{background:#F5C518;color:black;border:none;padding:13px 24px;border-radius:25px;font-weight:bold}
 .btn-limpiar{background:#333;color:white;border:none;padding:13px 24px;border-radius:25px}
 .practica-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center;display:none}
@@ -45,12 +51,22 @@ body{padding-bottom:160px}
 .nivel-btn{background:#2a2a2a;color:white;border:2px solid #F5C518;padding:14px;border-radius:16px;width:100%;margin:6px 0;font-size:16px;font-weight:bold;text-align:left}
 .nivel-btn small{display:block;color:#aaa;font-weight:normal;font-size:12px}
 .input-respuesta{width:100%;padding:14px;border-radius:25px;border:2px solid #F5C518;background:#222;color:white;font-size:16px;text-align:center;margin:10px 0;box-sizing:border-box}
+.escala-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
+.escala-box h3{color:#F5C518;margin:4px 0}
+.escala-box p{color:white}
+select{background:#2a2a2a;color:white;border:1px solid #F5C518;padding:12px;border-radius:20px;width:100%;margin:6px 0;font-size:15px}
 </style>
 </head>
 <body>
 <h1>Biblioteca de Acordes</h1>
+<div class="top-pills">
+<button id="pill-piano" class="activo" onclick="mostrar('piano-sec')">🎹 Piano y escala</button>
+<button id="pill-hoja" onclick="mostrar('hoja-sec')">📄 Hoja con puntos</button>
+<button id="pill-acordes" onclick="mostrar('acordes')">🎸 Acordes</button>
+<button id="pill-juego" onclick="mostrar('juego-sec')">🎮 Juego</button>
+</div>
 
-<div id="inicio" class="seccion"><p>Bienvenido a tu Biblioteca de Acordes.</p><button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar ahora</button><button class="btn-practicar-grande" onclick="abrirJuego()">🎮 Juego: ¿Cómo se forma este acorde?</button></div>
+<div id="inicio" class="seccion" style="display:none"><p>Bienvenido.</p><button class="btn-practicar-grande" onclick="mostrar('piano-sec')">🎹 Ir a Piano y escala</button></div>
 <div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
@@ -70,10 +86,9 @@ body{padding-bottom:160px}
   <h2>🎮 Juego</h2>
   <div id="juego-niveles">
     <p>Elige tu nivel:</p>
-    <button class="nivel-btn" onclick="elegirNivel('facil')">🟢 FÁCIL<small>Mayores y Menores - Ej: C, Am, Re</small></button>
+    <button class="nivel-btn" onclick="elegirNivel('facil')">🟢 FÁCIL<small>Mayores y Menores</small></button>
     <button class="nivel-btn" onclick="elegirNivel('medio')">🟡 MEDIO<small>Con 7, Maj7, m7, Sus, 6, Dim, Aug</small></button>
     <button class="nivel-btn" onclick="elegirNivel('dificil')">🔴 DIFÍCIL<small>Con 9, 11, 13, 7b9, 7#9, Add9 y más</small></button>
-    <button class="btn-limpiar" onclick="mostrar('acordes')">⬅️ Volver a Acordes</button>
   </div>
   <div id="juego-pregunta" style="display:none">
     <div class="juego-box">
@@ -81,7 +96,7 @@ body{padding-bottom:160px}
       <div class="barra-progreso"><div id="juego-barra"></div></div>
       <p>¿Cómo se forma este acorde?</p>
       <h2 id="juego-acorde">Re</h2>
-      <p style="font-size:12px;color:#aaa">Escribe las notas. Puedes escribir en cifrado americano: <b>C - E - G</b> o en español: <b>Do - Mi - Sol</b><br>No mezcles. El orden no importa.</p>
+      <p style="font-size:12px;color:#aaa">Escribe en cifrado: <b>C - E - G</b> o en español: <b>Do - Mi - Sol</b><br>No mezcles. El orden no importa.</p>
       <input id="juego-input" class="input-respuesta" placeholder="Ej: Re - Fa# - La  o  D - F# - A" onkeydown="if(event.key==='Enter') comprobarRespuesta()">
       <p id="juego-feedback" style="font-weight:bold;min-height:22px"></p>
       <button class="btn-escuchar" onclick="comprobarRespuesta()">Comprobar ✅</button>
@@ -97,15 +112,43 @@ body{padding-bottom:160px}
       <p id="juego-final-puntos" style="font-size:22px"></p>
       <p id="juego-final-mensaje"></p>
       <button class="btn-escuchar" onclick="abrirJuego()">🔄 Jugar otra vez</button>
-      <button class="btn-limpiar" onclick="mostrar('acordes')">Volver a Acordes</button>
     </div>
   </div>
 </div>
 
-<div id="piano-sec" class="seccion" style="display:none">
-  <h2>acordes</h2>
+<!-- PIANO Y ESCALA - TODO EN LA MISMA SECCION -->
+<div id="piano-sec" class="seccion">
+  <h2>🎹 Piano y escala</h2>
   <p>Presiona teclas y te digo qué acorde formaste.</p>
-  <button class="btn-practicar-grande" onclick="empezarPracticaAzar()">🎯 Practicar acorde al azar</button>
+
+  <div class="escala-box">
+    <h3>🎼 Escalas</h3>
+    <p>Elige la escala y en qué nota la quieres tocar:</p>
+    <label style="color:#aaa;font-size:13px">Tipo de escala:</label>
+    <select id="select-escala" onchange="cambiarEscala()">
+      <option value="mayor">Mayor natural - La normal</option>
+      <option value="menor">Menor natural</option>
+      <option value="pentMayor">Pentatónica mayor</option>
+      <option value="pentMenor">Pentatónica menor</option>
+      <option value="blues">Blues / Rock - La de rock</option>
+      <option value="dorica">Dórica - La de Jazz</option>
+      <option value="mixolidia">Mixolidia - Rock / Jazz</option>
+      <option value="menorArm">Menor armónica</option>
+    </select>
+    <label style="color:#aaa;font-size:13px">En qué nota:</label>
+    <select id="select-tonica" onchange="cambiarEscala()">
+      <option value="C">Do - C</option><option value="C#">Do# - C#</option><option value="D">Re - D</option><option value="D#">Re# - D#</option><option value="E">Mi - E</option><option value="F">Fa - F</option><option value="F#">Fa# - F#</option><option value="G">Sol - G</option><option value="G#">Sol# - G#</option><option value="A">La - A</option><option value="A#">La# - A#</option><option value="B">Si - B</option>
+    </select>
+    <h3 id="escala-nombre">Escala de Do Mayor</h3>
+    <p id="escala-notas" style="color:#F5C518;font-weight:bold;font-size:16px">Do - Re - Mi - Fa - Sol - La - Si - Do</p>
+    <p id="escala-patron" style="color:#aaa;font-size:12px">Patrón: Tono - Tono - Semitono - Tono - Tono - Tono - Semitono</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-escuchar" onclick="escucharEscala()">🔊 Escuchar escala</button>
+      <button class="btn-escuchar" onclick="practicarEscala()">🎯 Practicar escala</button>
+    </div>
+    <p id="escala-practica-msg" style="color:#7CFC00;font-weight:bold"></p>
+  </div>
+
   <div id="practica-box" class="practica-box">
     <p id="practica-titulo">🎯 Practica: C</p>
     <h3 id="practica-siguiente">Toca: C</h3>
@@ -115,6 +158,7 @@ body{padding-bottom:160px}
     <button class="btn-limpiar" onclick="salirPractica()">Salir de práctica</button>
     <button class="btn-escuchar" onclick="siguientePractica()" id="btn-siguiente" style="display:none">Siguiente ➡️</button>
   </div>
+
   <div class="card-acorde">
     <div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div>
     <div class="card-right" id="nombre-acorde">—</div>
@@ -129,20 +173,52 @@ body{padding-bottom:160px}
   <p id="info-acorde" style="text-align:center;color:#F5C518;margin-top:10px"></p>
 </div>
 
+<!-- HOJA CON PUNTOS -->
+<div id="hoja-sec" class="seccion" style="display:none">
+  <h2>📄 Hoja con puntos</h2>
+  <p>El truco de la hoja: pones la hoja en el piano, el primer punto es tu nota, y los demás puntos te dicen la escala. Si mueves la hoja, cambia de escala sola.</p>
+  <div class="escala-box">
+    <label style="color:#aaa;font-size:13px">¿Qué hoja quieres usar?</label>
+    <select id="select-hoja" onchange="dibujarHoja()">
+      <option value="mayor">Hoja Mayor - La de Do</option>
+      <option value="menor">Hoja Menor - La de La menor</option>
+    </select>
+    <label style="color:#aaa;font-size:13px">¿En qué nota pones el primer punto?</label>
+    <select id="select-hoja-tonica" onchange="dibujarHoja()">
+      <option value="C">Do - C</option><option value="C#">Do# - C#</option><option value="D">Re - D</option><option value="D#">Re# - D#</option><option value="E">Mi - E</option><option value="F">Fa - F</option><option value="F#">Fa# - F#</option><option value="G">Sol - G</option><option value="G#">Sol# - G#</option><option value="A">La - A</option><option value="A#">La# - A#</option><option value="B">Si - B</option>
+    </select>
+    <h3 id="hoja-titulo">Hoja Mayor en Do</h3>
+    <p id="hoja-notas" style="color:#F5C518;font-weight:bold">Do - Re - Mi - Fa - Sol - La - Si - Do</p>
+    <p id="hoja-explica" style="color:#aaa;font-size:13px">Ejemplo: Hoja Mayor en Do. Si mueves la hoja y pones el primer punto en Re, te sale la escala de Re sola, sin aprenderte otra escala.</p>
+    <button class="btn-escuchar" onclick="escucharHoja()">🔊 Escuchar esta escala</button>
+  </div>
+  <div class="piano-fondo"><div class="piano-real" id="piano-hoja"></div></div>
+  <p style="text-align:center;color:#aaa">● = nota de la escala &nbsp; ● negro = primer punto, tu tónica</p>
+  <div class="escala-box">
+    <h3>¿Cómo funciona?</h3>
+    <p style="font-size:13px;text-align:left">1. <b>Hoja Mayor:</b> La haces con la escala de Do: Do Re Mi Fa Sol La Si Do, y pones un punto en cada nota.<br>2. La pones en el piano con el primer punto en Re, y ya tienes Re Mayor, sin estudiar otra escala.<br>3. <b>Hoja Menor:</b> La haces con La menor: La Si Do Re Mi Fa Sol La.<br>4. La pones con el primer punto en Do, y ya tienes Do menor: Do Re Mib Fa Sol Lab Sib Do.</p>
+  </div>
+</div>
+
 <div id="config" class="seccion" style="display:none"><h2>Configuración</h2><p>Ajustes.</p></div>
 
 <nav class="bottom-nav">
 <button onclick="mostrar('inicio')">Inicio</button>
-<button onclick="mostrar('teoria')">Teoría</button>
 <button onclick="mostrar('acordes')">Acordes</button>
-<button onclick="mostrar('piano-sec')">Piano</button>
-<button onclick="mostrar('config')">Configuración</button>
+<button onclick="mostrar('piano-sec')">Piano y escala</button>
+<button onclick="mostrar('hoja-sec')">Hoja</button>
+<button onclick="mostrar('juego-sec')">Juego</button>
 </nav>
 
 <script>
 function mostrar(id){
   document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
   document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.top-pills button').forEach(b=>b.classList.remove('activo'));
+  if(id==='piano-sec') document.getElementById('pill-piano').classList.add('activo');
+  if(id==='hoja-sec') document.getElementById('pill-hoja').classList.add('activo');
+  if(id==='acordes') document.getElementById('pill-acordes').classList.add('activo');
+  if(id==='juego-sec') document.getElementById('pill-juego').classList.add('activo');
   window.scrollTo(0,0);
 }
 let audioCtx = null;
@@ -171,12 +247,7 @@ function tocarSonido(nota, octava=4, volumen=1){
   if(audioCtx.state === 'suspended') audioCtx.resume();
   const base = freqs[nota] * (octava===5 ? 2 : 1);
   const t = audioCtx.currentTime;
-  const armonicos = [
-    {mult:1, vol:0.55, tipo:"triangle"},
-    {mult:2, vol:0.28, tipo:"sine"},
-    {mult:3, vol:0.14, tipo:"sine"},
-    {mult:4, vol:0.07, tipo:"sine"}
-  ];
+  const armonicos = [{mult:1, vol:0.55, tipo:"triangle"},{mult:2, vol:0.28, tipo:"sine"},{mult:3, vol:0.14, tipo:"sine"},{mult:4, vol:0.07, tipo:"sine"}];
   armonicos.forEach(h=>{
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
@@ -263,22 +334,87 @@ function notasDeAcorde(tono, sufijo){
   const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   const i = orden.indexOf(tono);
   const n = (pasos)=> orden[(i+pasos+12)%12];
-  const mapa = {
-    "":[0,4,7], "m":[0,3,7], "dim":[0,3,6], "aug":[0,4,8],
-    "sus2":[0,2,7], "sus4":[0,5,7], "5":[0,7],
-    "6":[0,4,7,9], "m6":[0,3,7,9], "6/9":[0,4,7,9,2],
-    "7":[0,4,7,10], "maj7":[0,4,7,11], "m7":[0,3,7,10],
-    "mMaj7":[0,3,7,11], "dim7":[0,3,6,9], "m7b5":[0,3,6,10],
-    "7sus4":[0,5,7,10], "7b5":[0,4,6,10], "7#5":[0,4,8,10],
-    "7b9":[0,4,7,10,1], "7#9":[0,4,7,10,3],
-    "9":[0,4,7,10,2], "maj9":[0,4,7,11,2], "m9":[0,3,7,10,2],
-    "11":[0,4,7,10,2,5], "maj11":[0,4,7,11,2,5], "m11":[0,3,7,10,2,5],
-    "13":[0,4,7,10,2,5,9], "maj13":[0,4,7,11,2,5,9], "m13":[0,3,7,10,2,5,9],
-    "maj7#11":[0,4,7,11,6], "add9":[0,4,7,2], "madd9":[0,3,7,2],
-    "add11":[0,4,7,5], "add13":[0,4,7,9]
-  };
+  const mapa = {"":[0,4,7], "m":[0,3,7], "dim":[0,3,6], "aug":[0,4,8],"sus2":[0,2,7], "sus4":[0,5,7], "5":[0,7],"6":[0,4,7,9], "m6":[0,3,7,9], "6/9":[0,4,7,9,2],"7":[0,4,7,10], "maj7":[0,4,7,11], "m7":[0,3,7,10],"mMaj7":[0,3,7,11], "dim7":[0,3,6,9], "m7b5":[0,3,6,10],"7sus4":[0,5,7,10], "7b5":[0,4,6,10], "7#5":[0,4,8,10],"7b9":[0,4,7,10,1], "7#9":[0,4,7,10,3],"9":[0,4,7,10,2], "maj9":[0,4,7,11,2], "m9":[0,3,7,10,2],"11":[0,4,7,10,2,5], "maj11":[0,4,7,11,2,5], "m11":[0,3,7,10,2,5],"13":[0,4,7,10,2,5,9], "maj13":[0,4,7,11,2,5,9], "m13":[0,3,7,10,2,5,9],"maj7#11":[0,4,7,11,6], "add9":[0,4,7,2], "madd9":[0,3,7,2],"add11":[0,4,7,5], "add13":[0,4,7,9]};
   const pasos = mapa[sufijo] || [0,4,7];
   return pasos.map(p=>n(p));
+}
+// --- ESCALAS ---
+const escalas = {
+  mayor: {nombre:"Mayor natural", pasos:[0,2,4,5,7,9,11,12], patron:"Tono - Tono - Semitono - Tono - Tono - Tono - Semitono"},
+  menor: {nombre:"Menor natural", pasos:[0,2,3,5,7,8,10,12], patron:"Tono - Semitono - Tono - Tono - Semitono - Tono - Tono"},
+  pentMayor: {nombre:"Pentatónica mayor", pasos:[0,2,4,7,9,12], patron:"Tono - Tono - Tono y medio - Tono - Tono y medio"},
+  pentMenor: {nombre:"Pentatónica menor", pasos:[0,3,5,7,10,12], patron:"Tono y medio - Tono - Tono - Tono y medio - Tono"},
+  blues: {nombre:"Blues / Rock", pasos:[0,3,5,6,7,10,12], patron:"La de rock, con la nota blues"},
+  dorica: {nombre:"Dórica - Jazz", pasos:[0,2,3,5,7,9,10,12], patron:"La de Jazz, menor con 6ta mayor"},
+  mixolidia: {nombre:"Mixolidia - Rock / Jazz", pasos:[0,2,4,5,7,9,10,12], patron:"Mayor con 7ma menor"},
+  menorArm: {nombre:"Menor armónica", pasos:[0,2,3,5,7,8,11,12], patron:"Menor con 7ma mayor"}
+};
+function notasDeEscala(tonica, tipoEscala){
+  const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const base = orden.indexOf(tonica);
+  const esc = escalas[tipoEscala];
+  return esc.pasos.map(p=> orden[(base+p)%12]);
+}
+function cambiarEscala(){
+  const tipo = document.getElementById("select-escala").value;
+  const tonica = document.getElementById("select-tonica").value;
+  const notas = notasDeEscala(tonica, tipo);
+  document.getElementById("escala-nombre").innerText = "Escala de " + espNombre[tonica] + " " + escalas[tipo].nombre;
+  document.getElementById("escala-notas").innerText = notas.map(n=>espNombre[n]).join(" - ") + "  (" + notas.join(" - ") + ")";
+  document.getElementById("escala-patron").innerText = "Patrón: " + escalas[tipo].patron;
+}
+function escucharEscala(){
+  const tipo = document.getElementById("select-escala").value;
+  const tonica = document.getElementById("select-tonica").value;
+  const notas = notasDeEscala(tonica, tipo);
+  initAudio();
+  notas.forEach((n,i)=> setTimeout(()=> tocarSonido(n, 4, 0.9), i*350));
+}
+function practicarEscala(){
+  const tipo = document.getElementById("select-escala").value;
+  const tonica = document.getElementById("select-tonica").value;
+  const notas = notasDeEscala(tonica, tipo);
+  const nombre = espNombre[tonica] + " " + escalas[tipo].nombre;
+  // Usa el mismo sistema de práctica de acordes, pero con las notas de la escala
+  practica = {nombre: nombre, notas: notas, indice: 0, terminado: false, esEscala: true};
+  limpiarTeclas();
+  document.getElementById("practica-box").style.display = "block";
+  document.getElementById("btn-siguiente").style.display = "none";
+  document.getElementById("escala-practica-msg").innerText = "¡A practicar! Te digo nota por nota abajo 👇";
+  actualizarPracticaUI("Toca la primera nota");
+  tocarAcordeSonido(notas);
+}
+// --- HOJA CON PUNTOS ---
+function dibujarHoja(){
+  const tipoHoja = document.getElementById("select-hoja").value;
+  const tonica = document.getElementById("select-hoja-tonica").value;
+  const pasos = tipoHoja==="mayor" ? [0,2,4,5,7,9,11,12] : [0,2,3,5,7,8,10,12];
+  const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const base = orden.indexOf(tonica);
+  const notas = pasos.map(p=> orden[(base+p)%12]);
+  document.getElementById("hoja-titulo").innerText = (tipoHoja==="mayor" ? "Hoja Mayor en " : "Hoja Menor en ") + espNombre[tonica];
+  document.getElementById("hoja-notas").innerText = notas.map(n=>espNombre[n]).join(" - ") + "  (" + notas.join(" - ") + ")";
+  document.getElementById("hoja-explica").innerText = tipoHoja==="mayor" ? "Hoja Mayor: si la mueves y pones el primer punto en " + espNombre[tonica] + ", te sale la escala de " + espNombre[tonica] + " Mayor sola." : "Hoja Menor: hecha con La menor. Si la mueves y pones el primer punto en " + espNombre[tonica] + ", te sale la escala de " + espNombre[tonica] + " menor sola.";
+  // Marcar puntos en el piano de la hoja
+  const pianoHoja = document.getElementById("piano-hoja");
+  pianoHoja.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>{ e.classList.remove("punto"); e.classList.remove("punto-inicio"); });
+  // El piano de la hoja tiene 2 octavas, marcamos todas las teclas que coincidan con la escala
+  // Primera nota es el inicio
+  pianoHoja.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>{
+    const nota = e.dataset.nota;
+    if(notas.includes(nota)){
+      // Si es la primera vez que aparece la tónica, es inicio
+      if(nota === tonica && !pianoHoja.querySelector(".punto-inicio")) e.classList.add("punto-inicio");
+      else e.classList.add("punto");
+    }
+  });
+  // Guardar para escuchar
+  window.hojaNotasActual = notas;
+}
+function escucharHoja(){
+  if(window.hojaNotasActual) {
+    window.hojaNotasActual.forEach((n,i)=> setTimeout(()=> tocarSonido(n, 4, 0.9), i*350));
+  }
 }
 // --- JUEGO ---
 let juego = null;
@@ -289,16 +425,12 @@ function abrirJuego(){
   document.getElementById("juego-final").style.display = "none";
 }
 function elegirNivel(nivel){
-  // Armar lista de acordes según nivel, sin repetir
   let tiposNivel = [];
   if(nivel==="facil") tiposNivel = tipos.filter(t=>["","m"].includes(t.sufijo));
   if(nivel==="medio") tiposNivel = tipos.filter(t=>["7","maj7","m7","sus2","sus4","dim","aug","6","m6","7sus4","m7b5","dim7","5"].includes(t.sufijo));
   if(nivel==="dificil") tiposNivel = tipos.filter(t=>["9","maj9","m9","11","maj11","m11","13","maj13","m13","7b9","7#9","7b5","7#5","mMaj7","maj7#11","add9","madd9","add11","add13","6/9"].includes(t.sufijo));
   let todos = [];
-  tonos.forEach(tono=>{
-    tiposNivel.forEach(t=> todos.push({tono: tono, sufijo: t.sufijo, nombreEsp: espNombre[tono] + (espSufijo[t.sufijo]||""), nombreAm: tono + t.sufijo, notas: notasDeAcorde(tono, t.sufijo)}));
-  });
-  // Mezclar y tomar 10 sin repetir
+  tonos.forEach(tono=>{ tiposNivel.forEach(t=> todos.push({tono: tono, sufijo: t.sufijo, nombreEsp: espNombre[tono] + (espSufijo[t.sufijo]||""), nombreAm: tono + t.sufijo, notas: notasDeAcorde(tono, t.sufijo)})); });
   todos.sort(()=> Math.random() - 0.5);
   const preguntas = todos.slice(0,10);
   juego = {nivel: nivel, preguntas: preguntas, indice: 0, puntos: 0, respondido: false};
@@ -320,32 +452,24 @@ function mostrarPregunta(){
   setTimeout(()=> document.getElementById("juego-input").focus(), 100);
 }
 function parseRespuesta(texto){
-  // Devuelve {error, notas, sistema} - sistema: 'americano' o 'espanol'
   let limpio = texto.toUpperCase().trim().replace(/,/g," ").replace(/-/g," ").replace(/\+/g," ").replace(/\//g," ").replace(/\s+/g," ").trim();
   if(!limpio) return {error: "Escribe las notas primero 🙏"};
   const tokens = limpio.split(" ");
-  const mapaEsp = {"DO":"C","DO#":"C#","DOB":"B","RE":"D","RE#":"D#","REB":"C#","MI":"E","MIB":"D#","FA":"F","FA#":"F#","FAB":"E","SOL":"G","SOL#":"G#","SOLB":"F#","LA":"A","LA#":"A#","LAB":"G#","SI":"B","SIB":"A#","DO#":"C#"};
+  const mapaEsp = {"DO":"C","DO#":"C#","DOB":"B","RE":"D","RE#":"D#","REB":"C#","MI":"E","MIB":"D#","FA":"F","FA#":"F#","FAB":"E","SOL":"G","SOL#":"G#","SOLB":"F#","LA":"A","LA#":"A#","LAB":"G#","SI":"B","SIB":"A#"};
   const mapaAmFlat = {"DB":"C#","EB":"D#","GB":"F#","AB":"G#","BB":"A#","CB":"B","FB":"E"};
   let sistema = null;
   let notas = [];
   for(let tok of tokens){
     tok = tok.replace("SOSTENIDO","#").replace("BEMOL","B");
-    // Detectar sistema
     let esEsp = ["DO","RE","MI","FA","SOL","LA","SI"].some(p=> tok.startsWith(p));
     let esAm = /^[A-G](#|B)?$/.test(tok);
-    if(!esEsp && !esAm) return {error: "No entendí: " + tok + " - Usa Do Re Mi o C D E"};
+    if(!esEsp && !esAm) return {error: "No entendí: " + tok};
     let sys = esEsp ? "espanol" : "americano";
     if(!sistema) sistema = sys;
     if(sistema !== sys) return {error: "¡No mezcles! Todo en cifrado americano (C - E - G) o todo en español (Do - Mi - Sol)"};
     let nota = null;
-    if(esEsp){
-      if(mapaEsp[tok]) nota = mapaEsp[tok];
-      else return {error: "No entendí: " + tok};
-    } else {
-      if(mapaAmFlat[tok]) nota = mapaAmFlat[tok];
-      else if(/^[A-G](#|B)?$/.test(tok)) nota = tok;
-      else return {error: "No entendí: " + tok};
-    }
+    if(esEsp){ if(mapaEsp[tok]) nota = mapaEsp[tok]; else return {error: "No entendí: " + tok}; }
+    else { if(mapaAmFlat[tok]) nota = mapaAmFlat[tok]; else if(/^[A-G](#|B)?$/.test(tok)) nota = tok; else return {error: "No entendí: " + tok}; }
     notas.push(nota);
   }
   return {notas: notas, sistema: sistema};
@@ -355,12 +479,7 @@ function comprobarRespuesta(){
   const texto = document.getElementById("juego-input").value;
   const p = juego.preguntas[juego.indice];
   const res = parseRespuesta(texto);
-  if(res.error){
-    document.getElementById("juego-feedback").innerText = res.error;
-    document.getElementById("juego-feedback").style.color = "#FF6B6B";
-    return;
-  }
-  // Comparar sin importar orden, y sin duplicados
+  if(res.error){ document.getElementById("juego-feedback").innerText = res.error; document.getElementById("juego-feedback").style.color = "#FF6B6B"; return; }
   const esperadas = [...new Set(p.notas)].sort();
   const dadas = [...new Set(res.notas)].sort();
   const correcta = esperadas.length === dadas.length && esperadas.every((n,i)=> n === dadas[i]);
@@ -381,10 +500,8 @@ function comprobarRespuesta(){
   if(juego.indice === 9) document.getElementById("btn-juego-siguiente").innerText = "Ver resultado 🏆";
 }
 function siguientePregunta(){
-  if(juego.indice < 9){
-    juego.indice++;
-    mostrarPregunta();
-  } else {
+  if(juego.indice < 9){ juego.indice++; mostrarPregunta(); }
+  else {
     document.getElementById("juego-pregunta").style.display = "none";
     document.getElementById("juego-final").style.display = "block";
     document.getElementById("juego-final-puntos").innerText = "Puntos: " + juego.puntos + " / 10";
@@ -396,14 +513,8 @@ function siguientePregunta(){
     document.getElementById("juego-final-mensaje").innerText = msg;
   }
 }
-function escucharJuego(){
-  if(!juego) return;
-  tocarAcordeSonido(juego.preguntas[juego.indice].notas);
-}
-function salirJuego(){
-  juego = null;
-  mostrar('acordes');
-}
+function escucharJuego(){ if(!juego) return; tocarAcordeSonido(juego.preguntas[juego.indice].notas); }
+function salirJuego(){ juego = null; mostrar('acordes'); }
 // --- PRACTICA ---
 let practica = null;
 function empezarPractica(tono, sufijo){
@@ -437,12 +548,8 @@ function actualizarPracticaUI(mensaje){
   }
   document.getElementById("practica-mensaje").innerText = mensaje;
 }
-function salirPractica(){
-  practica = null;
-  document.getElementById("practica-box").style.display = "none";
-  limpiarTeclas();
-}
-function siguientePractica(){ empezarPracticaAzar(); }
+function salirPractica(){ practica = null; document.getElementById("practica-box").style.display = "none"; limpiarTeclas(); }
+function siguientePractica(){ if(practica && practica.esEscala){ practicarEscala(); } else { empezarPracticaAzar(); } }
 let tipoActual = "mayor";
 let tonoActual = "Todos";
 function dibujarFiltros(){
@@ -470,22 +577,11 @@ function buscar(){
   let tonoBuscado = "";
   let restoBuscado = "";
   const tonosOrdenados = [...tonos].sort((a,b)=>b.length-a.length);
-  for(const t of tonosOrdenados){
-    if(v.startsWith(t)){ tonoBuscado = t; restoBuscado = v.slice(t.length); break; }
-  }
+  for(const t of tonosOrdenados){ if(v.startsWith(t)){ tonoBuscado = t; restoBuscado = v.slice(t.length); break; } }
   if(!tonoBuscado){ document.getElementById("lista-acordes").innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`; return; }
   let resultados = [];
-  if(restoBuscado===""){
-    tipos.forEach(tipo=>{
-      resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo});
-    });
-  } else {
-    tipos.forEach(tipo=>{
-      if(tipo.sufijo.toUpperCase()===restoBuscado){
-        resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo});
-      }
-    });
-  }
+  if(restoBuscado===""){ tipos.forEach(tipo=>{ resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo}); }); }
+  else { tipos.forEach(tipo=>{ if(tipo.sufijo.toUpperCase()===restoBuscado){ resultados.push({nombre: tonoBuscado+tipo.sufijo, tipo:tipo.nombre, notas: notasDeAcorde(tonoBuscado, tipo.sufijo), tono: tonoBuscado, sufijo: tipo.sufijo}); } }); }
   document.getElementById("titulo-grupo").innerText = "Resultados para " + raw;
   document.getElementById("total").innerText = resultados.length + " acordes";
   document.getElementById("lista-acordes").innerHTML = resultados.length ? resultados.map(r => tarjetaHTML(r.nombre, r.tipo, r.notas, r.tono, r.sufijo)).join("") : `<p style="grid-column:1/-1;text-align:center;color:#aaa">No hay resultados para ${raw}</p>`;
@@ -499,19 +595,40 @@ const blancas = [
   {id:"C2", nota:"C", oct:5},{id:"D2", nota:"D", oct:5},{id:"E2", nota:"E", oct:5},{id:"F2", nota:"F", oct:5},{id:"G2", nota:"G", oct:5},{id:"A2", nota:"A", oct:5},{id:"B2", nota:"B", oct:5}
 ];
 const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
-const pianoDiv = document.getElementById("piano-detector");
-pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b.nota}" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
-blancas.forEach((b,i)=>{
-  if(negras[b.nota]){
-    const left = ((i+1)/blancas.length*100);
-    const div = document.createElement("div");
-    div.className = "tecla-negra";
-    div.style.left = `calc(${left}% - 2.2%)`;
-    div.dataset.nota = negras[b.nota];
-    div.onpointerdown = ()=> tocarTecla(div, b.id+"#", negras[b.nota], b.oct);
-    pianoDiv.appendChild(div);
-  }
-});
+function crearPiano(divId){
+  const div = document.getElementById(divId);
+  div.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b.nota}" data-oct="${b.oct}" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
+  blancas.forEach((b,i)=>{
+    if(negras[b.nota]){
+      const left = ((i+1)/blancas.length*100);
+      const d = document.createElement("div");
+      d.className = "tecla-negra";
+      d.style.left = `calc(${left}% - 2.2%)`;
+      d.dataset.nota = negras[b.nota];
+      d.dataset.oct = b.oct;
+      d.onpointerdown = ()=> tocarTecla(d, b.id+"#", negras[b.nota], b.oct);
+      div.appendChild(d);
+    }
+  });
+}
+crearPiano("piano-detector");
+// Piano de hoja no suena al tocar, solo muestra puntos - lo hacemos sin onclick de sonido, solo visual
+(function(){
+  const div = document.getElementById("piano-hoja");
+  div.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b.nota}"></div>`).join("");
+  blancas.forEach((b,i)=>{
+    if(negras[b.nota]){
+      const left = ((i+1)/blancas.length*100);
+      const d = document.createElement("div");
+      d.className = "tecla-negra";
+      d.style.left = `calc(${left}% - 2.2%)`;
+      d.dataset.nota = negras[b.nota];
+      div.appendChild(d);
+    }
+  });
+})();
+cambiarEscala();
+dibujarHoja();
 function tocarTecla(el,id,nota,oct){
   tocarSonido(nota, oct, 1);
   if(practica && !practica.terminado){
@@ -525,12 +642,8 @@ function tocarTecla(el,id,nota,oct){
         practica.terminado = true;
         actualizarPracticaUI("¡Excelente! Lo hiciste completo 🎉");
         setTimeout(()=> tocarAcordeSonido(practica.notas), 300);
-      } else {
-        actualizarPracticaUI("¡Bien! Sigue 👏");
-      }
-    } else {
-      actualizarPracticaUI("Esa no, toca: " + esperada + " 🙏");
-    }
+      } else { actualizarPracticaUI("¡Bien! Sigue 👏"); }
+    } else { actualizarPracticaUI("Esa no, toca: " + esperada + " 🙏"); }
     document.getElementById("titulo-teclas").innerHTML = practica.notas.slice(0, practica.indice).join(" - ") || "Toca 3 teclas";
     document.getElementById("teclas-linea").innerText = "Teclas: " + (practica.notas.slice(0, practica.indice).join(" - ") || "ninguna");
     document.getElementById("nombre-acorde").innerText = practica.terminado ? practica.nombre : "Toca: " + esperada;
@@ -572,20 +685,17 @@ function detectarAcorde(unicas){
 function limpiarTeclas(){
   teclasTocadas = [];
   notasTocadas = [];
-  document.querySelectorAll(".tecla-blanca,.tecla-negra").forEach(e=>e.classList.remove("tocada"));
+  document.querySelectorAll("#piano-detector .tecla-blanca,#piano-detector .tecla-negra").forEach(e=>e.classList.remove("tocada"));
   document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
   document.getElementById("titulo-teclas").innerHTML = "Toca 3 teclas";
   document.getElementById("nombre-acorde").innerText = "—";
   document.getElementById("info-acorde").innerText = "";
 }
 function escuchar(){
-  if(practica){
-    tocarAcordeSonido(practica.notas);
-    return;
-  }
+  if(practica){ tocarAcordeSonido(practica.notas); return; }
   let unicas = [...new Set(notasTocadas)];
   if(!unicas.length){
-    const marcadas = document.querySelectorAll(".tecla-blanca.tocada,.tecla-negra.tocada");
+    const marcadas = document.querySelectorAll("#piano-detector .tecla-blanca.tocada,#piano-detector .tecla-negra.tocada");
     unicas = [...new Set([...marcadas].map(e=>e.dataset.nota).filter(Boolean))];
   }
   if(!unicas.length){

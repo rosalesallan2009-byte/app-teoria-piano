@@ -1,26 +1,57 @@
-<div id="piano-sec" class="seccion" style="display:none">
-  <h2>Piano</h2>
-  <p>Toca libre.</p>
-  <div class="piano">
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-    <div class="tecla-blanca"></div>
-
-    <div class="tecla-negra" style="left:11%"></div>
-    <div class="tecla-negra" style="left:25%"></div>
-    <div class="tecla-negra" style="left:53%"></div>
-    <div class="tecla-negra" style="left:67%"></div>
-    <div class="tecla-negra" style="left:81%"></div>
-  </div>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Teoría Piano</title>
+<style>
+body { background:#121212; color:white; font-family:sans-serif; margin:0; padding:0 16px 120px 16px; }
+h1 { color:#F5C518; text-align:center; }
+.card-acorde { display:flex; border-radius:18px; overflow:hidden; background:white; color:black; border:2px solid black; }
+.card-left { background:#F5C518; padding:14px; flex:1; }
+.card-right { background:white; padding:14px; flex:1; }
+.piano { position:relative; display:flex; height:200px; background:white; border:4px solid black; border-radius:20px; overflow:hidden; }
+.tecla-blanca { flex:1; background:white; border-right:1px solid black; }
+.tecla-blanca:last-child { border-right:none; }
+.tecla-negra { position:absolute; top:0; width:6%; height:55%; background:black; border-radius:0 0 10px 10px; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; }
+.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; }
+.bottom-nav button.active { color:#F5C518; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>App Teoría Piano</h1>
+<div id="inicio" class="seccion"><p>Bienvenido a tu app de teoría.</p></div>
+<div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
+<div id="acordes" class="seccion" style="display:none">
+<h2>acordes</h2><p>Presiona teclas y te digo qué acorde formaste.</p>
+<div class="card-acorde"><div class="card-left"><p>Toca</p><h3>Toca 3 teclas</h3><p>Prueba Do - Mi - Sol</p></div><div class="card-right"><p>Estás tocando</p><h3>Ninguna</h3><p>Teclas: ninguna</p></div></div>
 </div>
+<div id="piano-sec" class="seccion" style="display:none">
+<h2>Piano</h2><p>Toca libre.</p>
+<div class="piano">
+<div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div><div class="tecla-blanca"></div>
+<div class="tecla-negra" style="left:4%"></div><div class="tecla-negra" style="left:11%"></div><div class="tecla-negra" style="left:25%"></div><div class="tecla-negra" style="left:32%"></div><div class="tecla-negra" style="left:39%"></div><div class="tecla-negra" style="left:54%"></div><div class="tecla-negra" style="left:61%"></div><div class="tecla-negra" style="left:75%"></div><div class="tecla-negra" style="left:82%"></div><div class="tecla-negra" style="left:89%"></div>
+</div>
+</div>
+<div id="config" class="seccion" style="display:none"><h2>Configuración</h2><p>Ajustes.</p></div>
+<nav class="bottom-nav">
+<button class="active">Inicio</button><button>Teoría</button><button>Acordes</button><button>Piano</button><button>Configuración</button>
+</nav>
+<script>
+const botones = document.querySelectorAll('.bottom-nav button');
+const secciones = document.querySelectorAll('.seccion');
+botones.forEach(boton => {
+  boton.addEventListener('click', () => {
+    botones.forEach(b => { b.style.color = 'white'; b.style.fontWeight = 'normal'; });
+    boton.style.color = '#F5C518'; boton.style.fontWeight = 'bold';
+    secciones.forEach(s => s.style.display = 'none');
+    let id = boton.innerText.trim().toLowerCase();
+    if (id === 'configuración') id = 'config';
+    if (id === 'piano') id = 'piano-sec';
+    document.getElementById(id).style.display = 'block';
+  });
+});
+</script>
+</body>
+  </html>

@@ -9,12 +9,51 @@
 <body>
 <h1>App Teoría Piano</h1>
 
+<div id="inicio" class="seccion">
+  <p>Bienvenido a tu app de teoría.</p>
+</div>
+
+<div id="teoria" class="seccion" style="display:none">
+  <h2>Teoría</h2><p>Aquí va la teoría.</p>
+</div>
+
+<div id="acordes" class="seccion" style="display:none">
+  <h2>acordes</h2>
+  <p>Presiona teclas y te digo qué acorde formaste.</p>
+  <div class="card-acorde">
+    <div class="card-left">
+      <p>Toca</p><h3>Toca 3 teclas</h3><p>Prueba Do - Mi - Sol</p>
+    </div>
+    <div class="card-right">
+      <p>Estás tocando</p><h3 id="nombre-acorde">Ninguna</h3><p>Teclas: <span id="teclas-txt">ninguna</span></p>
+    </div>
+  </div>
+  <p>Teclas: <span class="teclas-txt2">ninguna</span></p>
+  <div class="piano" id="piano-acordes"></div>
+  <p class="hint">Toca para agregar al detector</p>
+  <div class="botones">
+    <button class="btn-escuchar" onclick="escuchar()">Escuchar</button>
+    <button class="btn-limpiar" onclick="limpiar()">Limpiar</button>
+  </div>
+</div>
+
+<div id="piano-sec" class="seccion" style="display:none">
+  <h2>Piano</h2>
+  <p>Toca libre.</p>
+  <div class="piano" id="piano-libre"></div>
+</div>
+
+<div id="config" class="seccion" style="display:none">
+  <h2>Configuración</h2><p>Ajustes.</p>
+</div>
+
 <nav class="bottom-nav">
-  <button class="active">Inicio</button>
-  <button>Teoría</button>
-  <button>Acordes</button>
-  <button>Piano</button>
-  <button>Configuración</button>
+  <button class="active" onclick="mostrar('inicio',this)">Inicio</button>
+  <button onclick="mostrar('teoria',this)">Teoría</button>
+  <button onclick="mostrar('acordes',this)">Acordes</button>
+  <button onclick="mostrar('piano-sec',this)">Piano</button>
+  <button onclick="mostrar('config',this)">Configuración</button>
 </nav>
+<script src="script.js"></script>
 </body>
 </html>

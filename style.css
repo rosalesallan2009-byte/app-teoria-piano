@@ -1,23 +1,34 @@
-.piano {
-  position: relative;
-  display: flex;
-  height: 200px;
-  background: white;
-  border: 4px solid black;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.tecla-blanca {
-  flex: 1;
-  background: white;
-  border-right: 1px solid black;
-}
-.tecla-blanca:last-child { border-right: none; }
-.tecla-negra {
-  position: absolute;
-  top: 0;
-  width: 6%;
-  height: 55%;
-  background: black;
-  border-radius: 0 0 10px 10px;
-}
+body { background:#121212; color:white; font-family:sans-serif; margin:0; padding:0 16px 120px 16px; }
+h1 { color:#F5C518; text-align:center; font-size:26px; }
+.bib-titulo { font-size:34px; font-weight:900; margin:10px 0 0; line-height:1.1; }
+.bib-sub { color:#AAAAAA; font-size:17px; margin:8px 0 16px; }
+.btn-juego { width:100%; background:#F5C518; color:black; border:none; border-radius:18px; padding:16px; font-weight:900; font-size:19px; text-align:left; }
+.buscador { width:100%; box-sizing:border-box; margin:16px 0; background:#1E1E1E; border:2px solid #444; border-radius:18px; padding:14px; color:white; font-size:17px; }
+.buscador::placeholder { color:#AAAAAA; }
+.filtros { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; }
+.filtros button { white-space:nowrap; background:#1E1E1E; color:white; border:2px solid #444; border-radius:999px; padding:10px 18px; font-weight:bold; font-size:15px; }
+.filtros button.activo { background:#F5C518; color:black; border-color:#F5C518; }
+.total { color:#AAAAAA; margin:16px 0 8px; }
+.titulo-grupo { font-size:26px; font-weight:900; margin:10px 0; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card-ac { background:#1E1E1E; border:2px solid #333; border-radius:18px; padding:14px; }
+.card-ac h3 { margin:0; font-size:28px; }
+.card-ac p { margin:6px 0 0; color:#AAAAAA; font-size:14px; }
+.piano-titulo { font-size:36px; font-weight:900; margin:10px 0 0; }
+.piano-sub { color:#AAAAAA; font-size:18px; margin:6px 0 16px; }
+.card-acorde { display:flex; border-radius:18px; overflow:hidden; border:2px solid #F5C518; }
+.card-left { background:#F5C518; color:black; padding:16px; flex:1; }
+.card-left p { margin:0; font-weight:bold; }
+.card-left h3 { margin:6px 0; font-size:28px; line-height:1.1; }
+.card-right { background:#1E1E1E; padding:16px; flex:1; }
+.teclas-linea { color:#AAAAAA; margin:14px 0; font-size:16px; }
+.piano { position:relative; display:flex; height:210px; background:white; border:4px solid black; border-radius:20px; overflow:hidden; }
+.tecla-blanca { flex:1; background:white; border-right:1px solid black; }
+.tecla-blanca:last-child { border-right:none; }
+.tecla-negra { position:absolute; top:0; width:6%; height:55%; background:black; border-radius:0 0 10px 10px; }
+.hint { text-align:center; color:#AAAAAA; margin:12px 0; }
+.botones { display:flex; gap:12px; }
+.btn-escuchar { flex:1; background:#F5C518; color:black; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
+.btn-limpiar { flex:1; background:#444444; color:white; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; }
+.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; }

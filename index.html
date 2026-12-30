@@ -331,13 +331,14 @@ const blancas = [
 ];
 const negras = {"C":"C#","D":"D#","F":"F#","G":"G#","A":"A#"};
 const pianoDiv = document.getElementById("piano-detector");
-pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
+pianoDiv.innerHTML = blancas.map(b => `<div class="tecla-blanca" data-nota="${b.nota}" onpointerdown="tocarTecla(this,'${b.id}','${b.nota}',${b.oct})"></div>`).join("");
 blancas.forEach((b,i)=>{
   if(negras[b.nota]){
     const left = ((i+1)/blancas.length*100);
     const div = document.createElement("div");
     div.className = "tecla-negra";
     div.style.left = `calc(${left}% - 2.2%)`;
+    div.dataset.nota = negras[b.nota];
     div.onpointerdown = ()=> tocarTecla(div, b.id+"#", negras[b.nota], b.oct);
     pianoDiv.appendChild(div);
   }
@@ -348,6 +349,8 @@ function tocarTecla(el,id,nota,oct){
     const esperada = practica.notas[practica.indice];
     if(nota === esperada){
       el.classList.add("tocada");
+      if(!notasTocadas.includes(nota)) notasTocadas.push(nota);
+      if(!teclasTocadas.includes(id)) teclasTocadas.push(id);
       practica.indice++;
       if(practica.indice >= practica.notas.length){
         practica.terminado = true;
@@ -407,11 +410,23 @@ function limpiarTeclas(){
   document.getElementById("info-acorde").innerText = "";
 }
 function escuchar(){
-  if(practica && !practica.terminado){
+  // 1. Si estás en práctica, suena el acorde de práctica
+  if(practica){
     tocarAcordeSonido(practica.notas);
     return;
   }
-  const unicas = [...new Set(notasTocadas)];
+  // 2. Si hay notas en memoria, suenan esas
+  let unicas = [...new Set(notasTocadas)];
+  // 3. Si no hay en memoria pero hay teclas amarillas, usa esas teclas
+  if(!unicas.length){
+    const marcadas = document.querySelectorAll(".tecla-blanca.tocada,.tecla-negra.tocada");
+    unicas = [...new Set([...marcadas].map(e=>e.dataset.nota).filter(Boolean))];
+  }
+  // 4. Si todavía no hay nada, lee lo que dice el cuadro "Teclas:"
+  if(!unicas.length){
+    const texto = document.getElementById("teclas-linea").innerText.replace("Teclas: ","").trim();
+    if(texto && texto !== "ninguna") unicas = texto.split(" - ").map(s=>s.trim()).filter(Boolean);
+  }
   if(!unicas.length){ alert("Toca primero unas teclas"); return; }
   tocarAcordeSonido(unicas);
 }

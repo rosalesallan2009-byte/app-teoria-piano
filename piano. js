@@ -1,0 +1,14 @@
+const piano = document.getElementById("piano-detector");
+if(piano){
+  for(let i=0;i<14;i++){
+    const b = document.createElement("div");
+    b.className = "tecla-blanca";
+    piano.appendChild(b);
+  }
+  [4,11,25,32,39,54,61,75,82,89].forEach(pos=>{
+    const n = document.createElement("div");
+    n.className = "tecla-negra";
+    n.style.left = pos + "%";
+    piano.appendChild(n);
+  });
+}

@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biblioteca de Acordes</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.tarjeta{background:#222;padding:18px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold;color:white}
+.filtro{background:#333;color:white;border:none;padding:8px 12px;border-radius:20px;margin:3px}
+.filtro.activo{background:#F5C518;color:black}
+#piano-detector{display:flex;background:white;border-radius:12px;overflow:hidden;margin-top:10px}
+.tecla{flex:1;height:140px;border:1px solid #999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px}
+.tecla.blanca{background:white;color:black}
+.tecla.negra{background:black;color:white}
+</style>
 </head>
 <body>
 <h1>Biblioteca de Acordes</h1>
@@ -13,25 +23,26 @@
 <div id="teoria" class="seccion" style="display:none"><h2>Teoría</h2><p>Aquí va la teoría.</p></div>
 
 <div id="acordes" class="seccion" style="display:none">
-  <h2 class="bib-titulo">Biblioteca de acordes</h2>
-  <p class="bib-sub">13 tipos en los 12 tonos. Toca un acorde para ver notas, dedos e inversiones.</p>
+  <h2>Biblioteca de acordes</h2>
+  <p>13 tipos en los 12 tonos. Toca un acorde para ver notas, dedos e inversiones.</p>
   <button class="btn-juego">🎮 Juego: ¿Cómo se forma este acorde?</button>
-  <input id="buscador" class="buscador" placeholder="🔍 Busca: C, Am, G7, F#m, Bb">
-  <div class="filtros" id="filtros-tipo"></div>
-  <div class="filtros" id="filtros-tono" style="margin-top:8px"></div>
-  <p class="total" id="total">180 acordes</p>
-  <h3 class="titulo-grupo" id="titulo-grupo">Mayores</h3>
-  <div class="grid" id="lista-acordes"></div>
+  <input id="buscador" placeholder="🔍 Busca: C, Am, G7, F#m, Bb" style="width:100%;padding:12px;border-radius:20px;margin:10px 0">
+  <div id="filtros-tipo"></div>
+  <div id="filtros-tono"></div>
+  <p id="total">12 acordes</p>
+  <h3 id="titulo-grupo">Mayores</h3>
+  <div id="lista-acordes"></div>
 </div>
 
 <div id="piano-sec" class="seccion" style="display:none">
-  <h2 class="piano-titulo">acordes</h2>
-  <p class="piano-sub">Presiona teclas y te digo qué acorde formaste.</p>
-  <div class="card-acorde"><div class="card-left"><p>Toca</p><h3>Toca 3<br>teclas</h3></div><div class="card-right"></div></div>
-  <p class="teclas-linea">Teclas: ninguna</p>
-  <div class="piano" id="piano-detector"></div>
-  <p class="hint">Toca para agregar al detector</p>
-  <div class="botones"><button class="btn-escuchar">🔊 Escuchar</button><button class="btn-limpiar">◇ Limpiar</button></div>
+  <h2>acordes</h2>
+  <p>Presiona teclas y te digo qué acorde formaste.</p>
+  <div style="background:#F5C518;color:black;padding:15px;border-radius:12px"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div>
+  <p id="teclas-linea">Teclas: ninguna</p>
+  <div id="piano-detector"></div>
+  <p>Toca para agregar al detector</p>
+  <button onclick="escuchar()" style="background:#F5C518;padding:12px 20px;border:none;border-radius:20px">🔊 Escuchar</button>
+  <button onclick="limpiarTeclas()" style="background:#333;color:white;padding:12px 20px;border:none;border-radius:20px">◇ Limpiar</button>
 </div>
 
 <div id="config" class="seccion" style="display:none"><h2>Configuración</h2><p>Ajustes.</p></div>
@@ -44,13 +55,62 @@
 <button onclick="mostrar('config')">Configuración</button>
 </nav>
 
-<script src="acordes.js?v=8"></script>
-<script src="piano.js?v=8"></script>
 <script>
 function mostrar(id){
   document.querySelectorAll('.seccion').forEach(s => s.style.display = 'none');
   document.getElementById(id).style.display = 'block';
 }
+
+// ACORDES
+const tonos = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const tipos = [
+  {id:"mayor", nombre:"Mayores", sufijo:""},
+  {id:"menor", nombre:"Menores", sufijo:"m"},
+  {id:"7", nombre:"7", sufijo:"7"},
+  {id:"maj7", nombre:"Maj7", sufijo:"maj7"},
+  {id:"m7", nombre:"m7", sufijo:"m7"},
+  {id:"sus4", nombre:"Sus4", sufijo:"sus4"},
+  {id:"dim", nombre:"Disminuido", sufijo:"dim"},
+  {id:"aug", nombre:"Aumentado", sufijo:"aug"},
+  {id:"6", nombre:"6", sufijo:"6"},
+  {id:"9", nombre:"9", sufijo:"9"}
+];
+let tipoActual = "mayor";
+let tonoActual = "Todos";
+function dibujarFiltros(){
+  document.getElementById("filtros-tipo").innerHTML = tipos.map(t => `<button class="filtro ${t.id===tipoActual?'activo':''}" onclick="cambiarTipo('${t.id}')">${t.nombre}</button>`).join("");
+  document.getElementById("filtros-tono").innerHTML = `<button class="filtro ${tonoActual==='Todos'?'activo':''}" onclick="cambiarTono('Todos')">Todos</button>` + tonos.map(t => `<button class="filtro ${tonoActual===t?'activo':''}" onclick="cambiarTono('${t}')">${t}</button>`).join("");
+}
+function cambiarTipo(id){ tipoActual=id; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
+function dibujarAcordes(){
+  const tipo = tipos.find(t=>t.id===tipoActual);
+  document.getElementById("titulo-grupo").innerText = tipo.nombre;
+  const filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
+  document.getElementById("lista-acordes").innerHTML = filtrados.map(t => `<div class="tarjeta">${t+tipo.sufijo}</div>`).join("");
+  document.getElementById("total").innerText = filtrados.length + " acordes";
+}
+dibujarFiltros();
+dibujarAcordes();
+
+// PIANO
+let teclasTocadas = [];
+const notas = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","C","C#","D","D#","E"];
+document.getElementById("piano-detector").innerHTML = notas.map(n => {
+  const esNegra = n.includes("#");
+  return `<div class="tecla ${esNegra?'negra':'blanca'}" onclick="tocarTecla('${n}')">${n}</div>`;
+}).join("");
+function tocarTecla(n){
+  if(!teclasTocadas.includes(n)) teclasTocadas.push(n);
+  document.getElementById("teclas-linea").innerText = "Teclas: " + teclasTocadas.join(" - ");
+  document.getElementById("titulo-teclas").innerText = teclasTocadas.join(" + ");
+}
+function limpiarTeclas(){
+  teclasTocadas = [];
+  document.getElementById("teclas-linea").innerText = "Teclas: ninguna";
+  document.getElementById("titulo-teclas").innerText = "Toca 3 teclas";
+}
+function escuchar(){ alert("Tocaste: " + (teclasTocadas.join(" - ") || "ninguna")); }
 </script>
 </body>
 </html>

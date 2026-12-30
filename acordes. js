@@ -1,66 +1,42 @@
-const notas = ["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
-const nombresCifrado = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+const tonos = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const tipos = [
-  {id:"Mayores", sufijo:"", intervalos:[0,4,7]},
-  {id:"Menores", sufijo:"m", intervalos:[0,3,7]},
-  {id:"7ma", sufijo:"7", intervalos:[0,4,7,10]},
-  {id:"Menor 7", sufijo:"m7", intervalos:[0,3,7,10]},
-  {id:"Mayor 7", sufijo:"maj7", intervalos:[0,4,7,11]},
-  {id:"Sus4", sufijo:"sus4", intervalos:[0,5,7]},
-  {id:"Sus2", sufijo:"sus2", intervalos:[0,2,7]},
-  {id:"Disminuido", sufijo:"dim", intervalos:[0,3,6]},
-  {id:"Aumentado", sufijo:"aug", intervalos:[0,4,8]},
-  {id:"6ta", sufijo:"6", intervalos:[0,4,7,9]},
-  {id:"Menor 6", sufijo:"m6", intervalos:[0,3,7,9]},
-  {id:"9na", sufijo:"9", intervalos:[0,4,7,10,14]},
-  {id:"Menor 9", sufijo:"m9", intervalos:[0,3,7,10,14]}
+  {id:"mayor", nombre:"Mayores", sufijo:""},
+  {id:"menor", nombre:"Menores", sufijo:"m"},
+  {id:"7", nombre:"7", sufijo:"7"},
+  {id:"maj7", nombre:"Maj7", sufijo:"maj7"},
+  {id:"m7", nombre:"m7", sufijo:"m7"},
 ];
-let tipoSel = "Todos", tonoSel = "Todos", busqueda = "";
-function pintarFiltros(){
-  const ct = document.getElementById("filtros-tipo");
-  if(!ct) return;
-  ct.innerHTML = "";
-  ["Todos", ...tipos.map(t=>t.id)].forEach(t=>{
-    const b = document.createElement("button"); b.textContent = t;
-    if(t===tipoSel) b.classList.add("activo");
-    b.onclick = ()=>{ tipoSel=t; pintarFiltros(); pintarAcordes(); };
-    ct.appendChild(b);
-  });
-  const cn = document.getElementById("filtros-tono");
-  cn.innerHTML = "";
-  ["Todos", ...notas].forEach(n=>{
-    const b = document.createElement("button"); b.textContent = n;
-    if(n===tonoSel) b.classList.add("activo");
-    b.onclick = ()=>{ tonoSel=n; pintarFiltros(); pintarAcordes(); };
-    cn.appendChild(b);
-  });
+let tipoActual = "mayor";
+let tonoActual = "Todos";
+
+function dibujarFiltros(){
+  const ft = document.getElementById("filtros-tipo");
+  const fto = document.getElementById("filtros-tono");
+  if(!ft) return;
+  ft.innerHTML = tipos.map(t => `<button onclick="cambiarTipo('${t.id}')" style="background:${t.id===tipoActual?'#F5C518':'#333'};color:${t.id===tipoActual?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">${t.nombre}</button>`).join("");
+  fto.innerHTML = `<button onclick="cambiarTono('Todos')" style="background:${tonoActual==='Todos'?'#F5C518':'#333'};color:${tonoActual==='Todos'?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">Todos</button>` + tonos.map(t => `<button onclick="cambiarTono('${t}')" style="background:${tonoActual===t?'#F5C518':'#333'};color:${tonoActual===t?'black':'white'};border:none;padding:8px 12px;border-radius:20px;margin:3px">${t}</button>`).join("");
 }
-function pintarAcordes(){
+function cambiarTipo(id){ tipoActual=id; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
+function dibujarAcordes(){
   const lista = document.getElementById("lista-acordes");
+  const titulo = document.getElementById("titulo-grupo");
   if(!lista) return;
-  lista.innerHTML = "";
-  let todos = [];
-  tipos.forEach(tipo=>{
-    notas.forEach((nota, idx)=>{
-      const nombre = nombresCifrado[idx] + tipo.sufijo;
-      const notasAcorde = tipo.intervalos.map(i=> notas[(idx+i)%12]).join(" - ");
-      todos.push({nombre, notas: notasAcorde, tipo: tipo.id, tono: nota});
-    });
-  });
-  let filtrados = todos.filter(a=>{
-    if(tipoSel!=="Todos" && a.tipo!==tipoSel) return false;
-    if(tonoSel!=="Todos" && a.tono!==tonoSel) return false;
-    if(busqueda && !a.nombre.toLowerCase().includes(busqueda.toLowerCase())) return false;
-    return true;
-  });
-  document.getElementById("total").textContent = filtrados.length + " acordes";
-  document.getElementById("titulo-grupo").textContent = tipoSel==="Todos" ? "Mayores" : tipoSel;
-  filtrados.forEach(a=>{
-    const d = document.createElement("div"); d.className="card-ac";
-    d.innerHTML = `<h3>${a.nombre}</h3><p>${a.notas}</p>`;
-    lista.appendChild(d);
-  });
+  const tipo = tipos.find(t=>t.id===tipoActual);
+  if(titulo) titulo.innerText = tipo.nombre;
+  const filtrados = tonos.filter(t => tonoActual==="Todos" || tonoActual===t);
+  lista.innerHTML = filtrados.map(t => `<div style="background:#222;padding:16px;border-radius:12px;text-align:center;font-size:22px;font-weight:bold">${t+tipo.sufijo}</div>`).join("");
+  const total = document.getElementById("total");
+  if(total) total.innerText = filtrados.length + " acordes";
 }
 const buscador = document.getElementById("buscador");
-if(buscador) buscador.addEventListener("input", e=>{ busqueda=e.target.value; pintarAcordes(); });
-pintarFiltros(); pintarAcordes();
+if(buscador){
+  buscador.addEventListener("input", ()=>{
+    const v = buscador.value.toUpperCase();
+    document.querySelectorAll("#lista-acordes div").forEach(d=>{
+      d.style.display = d.innerText.includes(v) ? "block" : "none";
+    });
+  });
+}
+dibujarFiltros();
+dibujarAcordes();

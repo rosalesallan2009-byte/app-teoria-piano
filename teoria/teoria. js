@@ -1,4 +1,1 @@
-// teoria/teoria.js - Aquí va a ir toda la Teoría, por ahora vacío
-function mostrarTeoria(){
-  console.log("Sección Teoría lista para llenar");
-}
+

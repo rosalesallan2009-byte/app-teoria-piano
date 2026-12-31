@@ -1,7 +1,11 @@
-const tonos = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+// acordes.js - YA CORREGIDO - listo para pegar
+if(!window.__acordesYaCargado){
+window.__acordesYaCargado = true;
+
+const tonos = window.tonos || ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const nombres = { "C":"Do","C#":"Do#","D":"Re","D#":"Re#","E":"Mi","F":"Fa","F#":"Fa#","G":"Sol","G#":"Sol#","A":"La","A#":"La#","B":"Si" };
 
-const tipos = [
+const tiposAcordes = [
   {id:"mayor", nombre:"Mayores", sufijo:"", notas:[0,4,7]},
   {id:"menor", nombre:"Menores", sufijo:"m", notas:[0,3,7]},
   {id:"7", nombre:"7", sufijo:"7", notas:[0,4,7,10]},
@@ -17,8 +21,8 @@ const tipos = [
   {id:"maj9", nombre:"Maj9", sufijo:"maj9", notas:[0,4,7,11,14]}
 ];
 
-let tipoActual = "mayor";
-let tonoActual = "Todos";
+let tipoActualAc = "mayor";
+let tonoActualAc = "Todos";
 let acordeSel = "C";
 
 function notaEn(tono, semitonos){
@@ -26,30 +30,34 @@ function notaEn(tono, semitonos){
   return tonos[(i + semitonos) % 12];
 }
 
-function dibujarFiltros(){
+function dibujarFiltrosAc(){
   const ft = document.getElementById("filtros-tipo");
   const fto = document.getElementById("filtros-tono");
   if(!ft) return;
-  ft.innerHTML = tipos.map(t => `<button onclick="cambiarTipo('${t.id}')" class="${t.id===tipoActual?'activo':''}">${t.nombre}</button>`).join("");
-  fto.innerHTML = `<button onclick="cambiarTono('Todos')" class="${tonoActual==='Todos'?'activo':''}">Todos</button>` + tonos.map(t => `<button onclick="cambiarTono('${t}')" class="${tonoActual===t?'activo':''}">${t}</button>`).join("");
+  ft.innerHTML = tiposAcordes.map(t => `<button class="filtro ${t.id===tipoActualAc?'activo':''}" onclick="cambiarTipoAc('${t.id}')">${t.nombre}</button>`).join("");
+  fto.innerHTML = `<button class="filtro ${tonoActualAc==='Todos'?'activo':''}" onclick="cambiarTonoAc('Todos')">Todos</button>` + tonos.map(t => `<button class="filtro ${tonoActualAc===t?'activo':''}" onclick="cambiarTonoAc('${t}')">${t}</button>`).join("");
 }
 
-function cambiarTipo(id){ tipoActual = id; dibujarFiltros(); dibujarAcordes(); }
-function cambiarTono(t){ tonoActual = t; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTipoAc(id){ tipoActualAc = id; dibujarFiltrosAc(); dibujarAcordesAc(); }
+function cambiarTonoAc(t){ tonoActualAc = t; dibujarFiltrosAc(); dibujarAcordesAc(); }
+// Para que tus botones viejos sigan funcionando:
+window.cambiarTipo = cambiarTipoAc;
+window.cambiarTono = cambiarTonoAc;
 
-function dibujarAcordes(){
+function dibujarAcordesAc(){
   const lista = document.getElementById("lista-acordes");
   const titulo = document.getElementById("titulo-grupo");
   if(!lista) return;
-  const tipo = tipos.find(t => t.id === tipoActual);
-  if(titulo) titulo.innerText = tipo.nombre + " - " + (tonoActual==="Todos" ? "Todos los tonos" : tonoActual);
-  const filtrados = tonos.filter(t => tonoActual === "Todos" || tonoActual === t);
+  const tipo = tiposAcordes.find(t => t.id === tipoActualAc);
+  if(titulo) titulo.innerText = tipo.nombre + " - " + (tonoActualAc==="Todos" ? "Todos los tonos" : tonoActualAc);
+  const filtrados = tonos.filter(t => tonoActualAc === "Todos" || tonoActualAc === t);
   lista.innerHTML = filtrados.map(t => {
     const notas = tipo.notas.map(s => notaEn(t, s));
     const nombre = t + tipo.sufijo;
     const notasTxt = notas.map(n => nombres[n]).join(" - ");
-    return `<div class="tarjeta-acorde ${nombre===acordeSel?'sel':''}" onclick="elegirAcorde('${t}','${tipo.id}')">
-      <b>${nombre}</b><span>${notasTxt}</span><small>Toca para escuchar</small>
+    return `<div class="tarjeta ${nombre===acordeSel?'sel':''}" onclick="elegirAcorde('${t}','${tipo.id}')">
+      <b>${nombre}</b><span>${notasTxt}</span><small>Toca para escuchar</small><br>
+      <button class="btn-sonido" onclick="event.stopPropagation();elegirAcorde('${t}','${tipo.id}')">🔊 Escuchar</button>
     </div>`;
   }).join("");
   const total = document.getElementById("total");
@@ -57,14 +65,23 @@ function dibujarAcordes(){
 }
 
 function elegirAcorde(tono, tipoId){
-  const tipo = tipos.find(t=>t.id===tipoId);
+  const tipo = tiposAcordes.find(t=>t.id===tipoId);
+  if(!tipo) return;
   acordeSel = tono + tipo.sufijo;
-  dibujarAcordes();
-  // Si tu app tiene la función de sonido, la usa
-  if(window.tocarAcorde) window.tocarAcorde(tipo.notas.map(s=>notaEn(tono,s)));
-  // Muestra las teclas en el piano si existe
-  if(window.marcarTeclas) window.marcarTeclas(tipo.notas.map(s=>notaEn(tono,s)));
+  dibujarAcordesAc();
+  const notas = tipo.notas.map(s=>notaEn(tono,s));
+  // CONECTADO con tu index.html: así se llama de verdad
+  if(typeof tocarAcordeSonido === 'function') tocarAcordeSonido(notas);
+  else if(window.tocarAcorde) window.tocarAcorde(notas);
+  // Prende las teclas en el piano si existe
+  if(typeof marcarTeclas === 'function') marcarTeclas(notas);
+  else if(typeof limpiarTeclas === 'function'){
+    // Si no hay marcarTeclas, prende manual
+    if(typeof teclasTocadas !== 'undefined'){ teclasTocadas = notas; }
+  }
 }
+window.elegirAcorde = elegirAcorde;
 
-dibujarFiltros();
-dibujarAcordes();
+dibujarFiltrosAc();
+dibujarAcordesAc();
+}

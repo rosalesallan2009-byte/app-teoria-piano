@@ -7,7 +7,6 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <style>
-*{ -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; }
 body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:0 16px 90px;overflow-x:hidden}
 h1{color:#F5C518;text-align:center;font-size:26px}
 .seccion{display:none}
@@ -29,9 +28,9 @@ h1{color:#F5C518;text-align:center;font-size:26px}
 .card-left h3{margin:4px 0;font-size:22px}
 .card-right{background:#1E1E1E;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:18px;font-weight:bold}
 .piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
-.piano-real{position:relative;display:flex;background:#fff;border:4px solid #111;border-radius:20px;overflow:hidden;height:210px;min-height:210px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-.tecla-blanca{flex:1;background:#fff;border-right:4px solid #000;position:relative;z-index:1;min-height:210px;cursor:pointer;touch-action:none;user-select:none;outline:none;box-sizing:border-box}
-.tecla-negra{position:absolute;top:0;width:9%;height:60%;background:#000;border-radius:0 0 10px 10px;z-index:5;cursor:pointer;touch-action:none;user-select:none;outline:none}
+.piano-real{position:relative;display:flex;background:#fff;border:4px solid #111;border-radius:20px;overflow:hidden;height:210px;min-height:210px;width:100%;touch-action:none;user-select:none}
+.tecla-blanca{flex:1;background:#fff;border-right:4px solid #000;position:relative;z-index:1;min-height:210px;cursor:pointer}
+.tecla-negra{position:absolute;top:0;width:9%;height:60%;background:#000;border-radius:0 0 10px 10px;z-index:5;cursor:pointer}
 .tecla-blanca.tocada{background:#F5C518!important}
 .tecla-negra.tocada{background:#F5C518!important}
 .btn-escuchar{background:#F5C518;color:#000;border:none;padding:13px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
@@ -58,12 +57,12 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 <body>
 <h1>Biblioteca de Acordes</h1>
 <div class="top-pills">
-<button id="pill-teoria" onclick="mostrar('teoria-sec')">📚 Teoría</button>
-<button id="pill-piano" class="activo" onclick="mostrar('piano-sec')">🎹 Piano</button>
-<button id="pill-hoja" onclick="mostrar('hoja-sec')">📄 Hoja</button>
-<button id="pill-acordes" onclick="mostrar('acordes')">🎸 Acordes</button>
-<button id="pill-juego" onclick="mostrar('juego-sec')">🎮 Juego</button>
-<button id="pill-retos" onclick="mostrar('retos-sec')">🏆 Retos</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('teoria-sec').style.display='block';window.scrollTo(0,0)">📚 Teoría</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('piano-sec').style.display='block';window.scrollTo(0,0)">🎹 Piano</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('hoja-sec').style.display='block';window.scrollTo(0,0)">📄 Hoja</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('acordes').style.display='block';window.scrollTo(0,0)">🎸 Acordes</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('juego-sec').style.display='block';window.scrollTo(0,0)">🎮 Juego</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('retos-sec').style.display='block';window.scrollTo(0,0)">🏆 Retos</button>
 </div>
 <div id="teoria-sec" class="seccion">
 <h2>📚 Teoría - 410 preguntas</h2>
@@ -98,7 +97,7 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 </div>
 <button class="btn-practicar-grande" onclick="empezarJuego()">🔄 Jugar otra vez</button>
 </div>
-<div id="piano-sec" class="seccion activa">
+<div id="piano-sec" class="seccion activa" style="display:block">
 <h2>🎹 Piano y escala</h2>
 <div class="escala-box">
 <h3>🎼 Escalas</h3>
@@ -118,7 +117,34 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 </div>
 <div class="card-acorde"><div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div><div class="card-right" id="nombre-acorde">—</div></div>
 <p id="teclas-linea">Teclas: ninguna</p>
-<div class="piano-fondo"><div class="piano-real" id="piano-detector"></div></div>
+<div class="piano-fondo">
+<div class="piano-real" id="piano-detector">
+<div class="tecla-blanca" onclick="tocarNota('Do');this.classList.toggle('tocada');actualizarTeclas('Do',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Re');this.classList.toggle('tocada');actualizarTeclas('Re',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Mi');this.classList.toggle('tocada');actualizarTeclas('Mi',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Fa');this.classList.toggle('tocada');actualizarTeclas('Fa',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Sol');this.classList.toggle('tocada');actualizarTeclas('Sol',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('La');this.classList.toggle('tocada');actualizarTeclas('La',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Si');this.classList.toggle('tocada');actualizarTeclas('Si',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Do');this.classList.toggle('tocada');actualizarTeclas('Do',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Re');this.classList.toggle('tocada');actualizarTeclas('Re',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Mi');this.classList.toggle('tocada');actualizarTeclas('Mi',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Fa');this.classList.toggle('tocada');actualizarTeclas('Fa',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Sol');this.classList.toggle('tocada');actualizarTeclas('Sol',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('La');this.classList.toggle('tocada');actualizarTeclas('La',this)"></div>
+<div class="tecla-blanca" onclick="tocarNota('Si');this.classList.toggle('tocada');actualizarTeclas('Si',this)"></div>
+<div class="tecla-negra" style="left:4.14%" onclick="event.stopPropagation();tocarNota('Do#');this.classList.toggle('tocada');actualizarTeclas('Do#',this)"></div>
+<div class="tecla-negra" style="left:11.28%" onclick="event.stopPropagation();tocarNota('Re#');this.classList.toggle('tocada');actualizarTeclas('Re#',this)"></div>
+<div class="tecla-negra" style="left:25.56%" onclick="event.stopPropagation();tocarNota('Fa#');this.classList.toggle('tocada');actualizarTeclas('Fa#',this)"></div>
+<div class="tecla-negra" style="left:32.7%" onclick="event.stopPropagation();tocarNota('Sol#');this.classList.toggle('tocada');actualizarTeclas('Sol#',this)"></div>
+<div class="tecla-negra" style="left:39.84%" onclick="event.stopPropagation();tocarNota('La#');this.classList.toggle('tocada');actualizarTeclas('La#',this)"></div>
+<div class="tecla-negra" style="left:54.12%" onclick="event.stopPropagation();tocarNota('Do#');this.classList.toggle('tocada');actualizarTeclas('Do#',this)"></div>
+<div class="tecla-negra" style="left:61.26%" onclick="event.stopPropagation();tocarNota('Re#');this.classList.toggle('tocada');actualizarTeclas('Re#',this)"></div>
+<div class="tecla-negra" style="left:75.54%" onclick="event.stopPropagation();tocarNota('Fa#');this.classList.toggle('tocada');actualizarTeclas('Fa#',this)"></div>
+<div class="tecla-negra" style="left:82.68%" onclick="event.stopPropagation();tocarNota('Sol#');this.classList.toggle('tocada');actualizarTeclas('Sol#',this)"></div>
+<div class="tecla-negra" style="left:89.82%" onclick="event.stopPropagation();tocarNota('La#');this.classList.toggle('tocada');actualizarTeclas('La#',this)"></div>
+</div>
+</div>
 <p style="text-align:center;color:#aaa">Toca para prender, vuelve a tocar para apagar</p>
 <div style="display:flex;gap:10px;justify-content:center"><button class="btn-escuchar" onclick="escuchar()">🔊 Escuchar</button><button class="btn-limpiar" onclick="limpiarTeclas()">◇ Limpiar</button></div>
 </div>
@@ -153,10 +179,10 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 </div>
 </div>
 <nav class="bottom-nav">
-<button onclick="mostrar('teoria-sec')">📚 Teoría</button>
-<button onclick="mostrar('piano-sec')">🎹 Piano</button>
-<button onclick="mostrar('acordes')">🎸 Acordes</button>
-<button onclick="mostrar('retos-sec')">🏆 Retos</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('teoria-sec').style.display='block';window.scrollTo(0,0)">📚 Teoría</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('piano-sec').style.display='block';window.scrollTo(0,0)">🎹 Piano</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('acordes').style.display='block';window.scrollTo(0,0)">🎸 Acordes</button>
+<button onclick="document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');document.getElementById('retos-sec').style.display='block';window.scrollTo(0,0)">🏆 Retos</button>
 </nav>
 <script src="teoria.js?v=99"></script>
 <script>
@@ -171,13 +197,22 @@ var _tipos=[["Mayor","Mayor"],["Menor","Menor"],["Séptima","7"],["Mayor 7","Maj
 var _notasAcorde={"C":["Do","Mi","Sol"],"C#":["Do#","Fa","Sol#"],"D":["Re","Fa#","La"],"D#":["Re#","Sol","La#"],"E":["Mi","Sol#","Si"],"F":["Fa","La","Do"],"F#":["Fa#","La#","Do#"],"G":["Sol","Si","Re"],"G#":["Sol#","Do","Re#"],"A":["La","Do#","Mi"],"A#":["La#","Re","Fa"],"B":["Si","Re#","Fa#"]};
 var _teclasSel=[],_audioCtx=null;
 function mostrar(id){
-document.querySelectorAll('.seccion').forEach(function(s){s.classList.remove('activa');s.style.display='none'});
+document.querySelectorAll('.seccion').forEach(function(s){s.style.display='none'});
 var el=document.getElementById(id);
-if(el){el.classList.add('activa');el.style.display='block'}
-document.querySelectorAll('.top-pills button').forEach(function(b){b.classList.remove('activo')});
+if(el)el.style.display='block';
 window.scrollTo(0,0)
 }
-var _moduloActual="M1";
+function actualizarTeclas(n,el){
+if(_teclasSel.includes(n)){_teclasSel=_teclasSel.filter(function(x){return x!==n})}
+else{_teclasSel.push(n)}
+var unicas=[...new Set(_teclasSel)];
+document.getElementById('teclas-linea').textContent="Teclas: "+(unicas.join(" - ")||"ninguna");
+document.getElementById('titulo-teclas').textContent="Toca "+unicas.length+" teclas";
+if(unicas.join("-")==="Do-Mi-Sol")document.getElementById('nombre-acorde').textContent="C - Do Mayor";
+else if(unicas.join("-")==="Do-Mib-Sol")document.getElementById('nombre-acorde').textContent="Cm - Do Menor";
+else if(unicas.length>=3)document.getElementById('nombre-acorde').textContent=unicas.join(" - ");
+else document.getElementById('nombre-acorde').textContent="—"
+}
 function renderModulos(){
 if(typeof TEORIA==='undefined'){document.getElementById('lista-modulos').innerHTML='<p>Teoria no cargo</p>';return}
 var h="";
@@ -188,7 +223,7 @@ h+='<div class="modulo" onclick="abrirModulo(\''+m.id+'\')"><h3>'+m.titulo+'</h3
 document.getElementById('lista-modulos').innerHTML=h;
 document.getElementById('lista-teoria').innerHTML=""
 }
-function abrirModulo(id){_moduloActual=id;renderTeoria(id);document.getElementById('lista-modulos').innerHTML="";window.scrollTo(0,0)}
+function abrirModulo(id){renderTeoria(id);document.getElementById('lista-modulos').innerHTML="";window.scrollTo(0,0)}
 function renderTeoria(mod){
 var offset={M1:0,M2:100,M3:200,M4:300}[mod]||0;
 var lista=TEORIA.filter(function(t){return t.modulo===mod});
@@ -270,26 +305,15 @@ function escucharEscala(){
 var txt=document.getElementById('escala-notas').textContent.split(" - ");
 txt.forEach(function(n,i){setTimeout(function(){tocarNota(n.trim())},i*300)})
 }
-function crearPiano(contId,cb){
+function crearPianoSimple(contId){
 var cont=document.getElementById(contId);
-if(!cont)return;
+if(!cont||cont.innerHTML.trim()!=="")return;
 var blancas=["Do","Re","Mi","Fa","Sol","La","Si","Do","Re","Mi","Fa","Sol","La","Si"];
 var h="";
-blancas.forEach(function(n){
-h+='<div class="tecla-blanca" data-nota="'+n+'" style="flex:1;background:#fff;border-right:4px solid #000;min-height:210px" onclick="window._pianoCb(\''+contId+'\',\''+n+'\',this)"></div>'
-});
-var negras=[[0,"Do#"],[1,"Re#"],[3,"Fa#"],[4,"Sol#"],[5,"La#"],[7,"Do#"],[8,"Re#"],[10,"Fa#"],[11,"Sol#"],[12,"La#"]];
-negras.forEach(function(it){
-var pos=it[0],nom=it[1];
-h+='<div class="tecla-negra" data-nota="'+nom+'" style="position:absolute;top:0;left:'+((pos+1)*7.14-3)+'%;width:9%;height:60%;background:#000;border-radius:0 0 10px 10px;z-index:5" onclick="event.stopPropagation();window._pianoCb(\''+contId+'\',\''+nom+'\',this)"></div>'
-});
-cont.innerHTML=h;
-window._cbs=window._cbs||{};
-window._cbs[contId]=cb
-}
-window._pianoCb=function(id,n,el){
-var cb=(window._cbs||{})[id];
-if(cb)cb(n,el)
+blancas.forEach(function(n){h+='<div class="tecla-blanca" onclick="tocarNota(\''+n+'\');this.classList.toggle(\'tocada\')"></div>'});
+var negras=[[4.14,"Do#"],[11.28,"Re#"],[25.56,"Fa#"],[32.7,"Sol#"],[39.84,"La#"],[54.12,"Do#"],[61.26,"Re#"],[75.54,"Fa#"],[82.68,"Sol#"],[89.82,"La#"]];
+negras.forEach(function(it){h+='<div class="tecla-negra" style="left:'+it[0]+'%" onclick="event.stopPropagation();tocarNota(\''+it[1]+'\');this.classList.toggle(\'tocada\')"></div>'});
+cont.innerHTML=h
 }
 var _practicaActivo=false,_practicaLista=[],_practicaIdx=0,_practicaAciertos=0;
 function empezarPractica(t){
@@ -315,7 +339,7 @@ var mapa={C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
 var notas=tipo==="mayor"?["Do","Re","Mi","Fa","Sol","La","Si","Do"]:["Do","Re","Mib","Fa","Sol","Lab","Sib","Do"];
 document.getElementById('hoja-titulo').textContent="Hoja "+tipo+" en "+(mapa[ton]||ton);
 document.getElementById('hoja-notas').textContent=notas.join(" - ");
-crearPiano('piano-hoja',function(n,d){d.classList.toggle('tocada');tocarNota(n)})
+crearPianoSimple('piano-hoja')
 }
 function escuchar(){_teclasSel.forEach(function(n,i){setTimeout(function(){tocarNota(n)},i*120)})}
 function limpiarTeclas(){
@@ -324,25 +348,6 @@ document.querySelectorAll('#piano-detector .tocada').forEach(function(e){e.class
 document.getElementById('teclas-linea').textContent="Teclas: ninguna";
 document.getElementById('nombre-acorde').textContent="—";
 document.getElementById('titulo-teclas').textContent="Toca 3 teclas"
-}
-function dibujarPianoDetector(){
-crearPiano('piano-detector',function(n,d){
-tocarNota(n);
-if(_teclasSel.includes(n)){
-_teclasSel=_teclasSel.filter(function(x){return x!==n});
-d.classList.remove('tocada')
-}else{
-_teclasSel.push(n);
-d.classList.add('tocada')
-}
-var unicas=[...new Set(_teclasSel)];
-document.getElementById('teclas-linea').textContent="Teclas: "+(unicas.join(" - ")||"ninguna");
-document.getElementById('titulo-teclas').textContent="Toca "+unicas.length+" teclas";
-if(unicas.join("-")==="Do-Mi-Sol")document.getElementById('nombre-acorde').textContent="C - Do Mayor";
-else if(unicas.join("-")==="Do-Mib-Sol")document.getElementById('nombre-acorde').textContent="Cm - Do Menor";
-else if(unicas.length>=3)document.getElementById('nombre-acorde').textContent=unicas.join(" - ");
-else document.getElementById('nombre-acorde').textContent="—"
-})
 }
 var _juegoLista=[],_juegoIdx=0,_juegoPuntos=0;
 function empezarJuego(){
@@ -422,31 +427,14 @@ document.getElementById('eco-msg').textContent="Esa no era. Te quedan "+_ecoVida
 if(_ecoVidas<=0)document.getElementById('eco-msg').textContent="Fin. Puntos: "+_ecoPuntos
 }
 }
-crearPiano('piano-caida',function(n,d){
-d.classList.add('tocada');
-setTimeout(function(){d.classList.remove('tocada')},300);
-tocarNota(n);
-var mapa={"Do":"C","Re":"D","Mi":"E","Fa":"F","Sol":"G","La":"A","Si":"B"};
-if(_caidaActivo&&mapa[n]===_caidaNota){
-_caidaPuntos+=10;
-clearInterval(_caidaTimer);
-document.getElementById('caida-nota').style.display='none';
-actualizarCaida();
-siguienteCaida()
-}
-});
-crearPiano('piano-eco',function(n,d){
-d.classList.add('tocada');
-setTimeout(function(){d.classList.remove('tocada')},300);
-tocarEco(n)
-});
-try{dibujarPianoDetector()}catch(e){}
+try{crearPianoSimple('piano-hoja')}catch(e){}
+try{crearPianoSimple('piano-caida')}catch(e){}
+try{crearPianoSimple('piano-eco')}catch(e){}
 try{dibujarHoja()}catch(e){}
 try{renderFiltros()}catch(e){}
 try{renderAcordes()}catch(e){}
 try{renderModulos()}catch(e){}
 try{empezarJuego()}catch(e){}
-mostrar('piano-sec');
 </script>
 </body>
 </html>

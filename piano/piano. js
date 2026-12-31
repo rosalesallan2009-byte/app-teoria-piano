@@ -1,31 +1,33 @@
-// --- PIANO DETECTOR ARREGLADO ---
-const pianoDiv = document.getElementById("piano-detector");
-let teclasTocadas = [];
-let audioCtx = null;
+// piano-detector.js - YA CORREGIDO - listo para pegar
+if(!window.__pianoDetectorYa){
+window.__pianoDetectorYa = true;
 
-function sonido(nota, octava=4){
+const pianoDiv = document.getElementById("piano-detector");
+
+// Usa el sonido de tu index.html si ya existe, si no usa el suyo
+function sonidoDetector(nota, octava){
+  if(typeof tocarSonido === 'function'){ tocarSonido(nota, octava||4, 1); return; }
   try{
-    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(!window._ctxDetector) window._ctxDetector = new (window.AudioContext||window.webkitAudioContext)();
     const mapa = {C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
-    const midi = 60 + mapa[nota] + (octava-4)*12;
+    const midi = 60 + mapa[nota] + ((octava||4)-4)*12;
     const freq = 440 * Math.pow(2,(midi-69)/12);
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
+    const o = window._ctxDetector.createOscillator();
+    const g = window._ctxDetector.createGain();
     o.type = "triangle"; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.25, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.8);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime+0.9);
+    g.gain.setValueAtTime(0.25, window._ctxDetector.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, window._ctxDetector.currentTime+0.8);
+    o.connect(g); g.connect(window._ctxDetector.destination);
+    o.start(); o.stop(window._ctxDetector.currentTime+0.9);
   }catch(e){}
 }
 
-function detectarAcorde(notas){
-  // Quita duplicados y ordena por C C# D...
+function detectarAcordeDetector(notas){
+  if(typeof detectarAcorde === 'function' && notas.length>=2) return detectarAcorde(notas);
   const orden = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   let unicas = [...new Set(notas)].sort((a,b)=>orden.indexOf(a)-orden.indexOf(b));
   if(unicas.length===0) return "Toca 2 o 3 teclas";
   if(unicas.length===1) return "Nota: " + unicas[0];
-  // Busca qué acorde es
   const formulas = [
     {n:"Mayor", f:[0,4,7]}, {n:"Menor", f:[0,3,7]},
     {n:"7", f:[0,4,7,10]}, {n:"Maj7", f:[0,4,7,11]},
@@ -42,67 +44,89 @@ function detectarAcorde(notas){
   return "Acordes: " + unicas.join(" - ");
 }
 
-function pintarPiano(){
+function pintarPianoDetector(){
   if(!pianoDiv) return;
+  // No pisa tu style.css, usa tus clases tecla-blanca / tecla-negra
+  pianoDiv.className = "piano-real";
   const blancas = ["C","D","E","F","G","A","B","C","D","E"];
   const negrasMapa = {C:"C#", D:"D#", F:"F#", G:"G#", A:"A#"};
-  pianoDiv.style.cssText = "display:flex;position:relative;background:#fff;border-radius:12px;overflow:hidden;height:150px;border:2px solid #111";
   let html = "";
   let posBlanca = 0;
+  let misTeclas = window.teclasTocadas || [];
   blancas.forEach((n, i)=>{
     let oct = i>=7 ? 5 : 4;
-    let id = n+"-"+oct+"-"+i;
-    let sel = teclasTocadas.includes(n) ? "background:#FFD700 !important;" : "";
-    html += `<div onclick="tocarTecla('${n}',${i})" style="flex:1;height:100%;background:#fff;border-right:1px solid #ccc;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:11px;cursor:pointer;${sel}">${n}</div>`;
+    let sel = misTeclas.includes(n) ? " tocada" : "";
+    html += `<div class="tecla-blanca${sel}" data-nota="${n}" onclick="tocarTeclaDetector(this,'${n}-${i}','${n}',${oct})">${n}</div>`;
     if(negrasMapa[n]){
       let negra = negrasMapa[n];
       let left = (posBlanca+1)*10 - 3;
-      let selN = teclasTocadas.includes(negra) ? "background:#FFD700 !important;color:#000 !important;" : "";
-      html += `<div onclick="tocarTecla('${negra}',${i})" style="position:absolute;left:${left}%;top:0;width:6%;height:60%;background:#111;color:#fff;z-index:2;border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px;cursor:pointer;${selN}">${negra}</div>`;
+      let selN = misTeclas.includes(negra) ? " tocada" : "";
+      html += `<div class="tecla-negra${selN}" data-nota="${negra}" style="left:${left}%" onclick="tocarTeclaDetector(this,'${negra}-${i}','${negra}',${oct})">${negra}</div>`;
     }
     posBlanca++;
   });
   pianoDiv.innerHTML = html;
 }
 
-function tocarTecla(n, pos){
-  // Si ya está, la quita (para que puedas corregir)
-  if(teclasTocadas.includes(n)){
-    teclasTocadas = teclasTocadas.filter(x=>x!==n);
+// Esta es la que conecta con tu index.html: mismo nombre, mismos 4 datos
+function tocarTeclaDetector(el, id, nota, oct){
+  // Si tu index.html ya tiene tocarTecla, usa esa para no duplicar
+  if(typeof tocarCaida === 'function') tocarCaida(nota);
+  if(typeof tocarEco === 'function') tocarEco(nota);
+  if(!window.teclasTocadas) window.teclasTocadas = [];
+  if(!window.notasTocadas) window.notasTocadas = [];
+  if(window.teclasTocadas.includes(id)){
+    window.teclasTocadas = window.teclasTocadas.filter(x=>x!==id);
+    window.notasTocadas = window.notasTocadas.filter(x=>x!==nota);
+    if(el) el.classList.remove("tocada");
   } else {
-    if(teclasTocadas.length>=4){ teclasTocadas.shift(); }
-    teclasTocadas.push(n);
+    if(window.teclasTocadas.length>=4){ window.teclasTocadas.shift(); window.notasTocadas.shift(); }
+    window.teclasTocadas.push(id);
+    window.notasTocadas.push(nota);
+    if(el) el.classList.add("tocada");
   }
-  sonido(n);
-  pintarPiano();
-  const linea = document.querySelector(".teclas-linea");
-  if(linea) linea.innerText = "Teclas: " + (teclasTocadas.join(" - ") || "ninguna");
-  const titulo = document.querySelector(".card-left h3");
-  if(titulo) titulo.innerText = detectarAcorde(teclasTocadas);
-  const det = document.getElementById("resultado-detector");
-  if(det) det.innerText = detectarAcorde(teclasTocadas);
+  sonidoDetector(nota, oct);
+  actualizarDetector();
+  pintarPianoDetector();
 }
 
-// Para que el primer archivo pueda prender teclas
-window.marcarTeclas = function(notas){
-  teclasTocadas = notas;
-  pintarPiano();
+function actualizarDetector(){
+  const notas = window.notasTocadas || [];
+  const linea = document.querySelector(".teclas-linea");
+  if(linea) linea.innerText = "Teclas: " + (notas.join(" - ") || "ninguna");
   const titulo = document.querySelector(".card-left h3");
-  if(titulo) titulo.innerText = detectarAcorde(teclasTocadas);
+  if(titulo) titulo.innerText = detectarAcordeDetector(notas);
+  const det = document.getElementById("resultado-detector");
+  if(det) det.innerText = detectarAcordeDetector(notas);
+  const nom = document.getElementById("nombre-acorde");
+  if(nom) nom.innerText = detectarAcordeDetector(notas);
+}
+
+// Para que acordes.js pueda prender teclas
+window.marcarTeclas = function(notas){
+  window.teclasTocadas = notas.map((n,i)=> n+"-"+i);
+  window.notasTocadas = [...notas];
+  pintarPianoDetector();
+  actualizarDetector();
 };
 window.tocarAcorde = function(notas){
-  notas.forEach((n,i)=> setTimeout(()=>sonido(n), i*60));
+  notas.forEach((n,i)=> setTimeout(()=>sonidoDetector(n,4), i*60));
   window.marcarTeclas(notas);
 };
+// No borra la tocarTecla de tu index.html, solo la conecta
+if(!window.tocarTeclaOriginal) window.tocarTeclaOriginal = window.tocarTecla;
+window.tocarTeclaDetector = tocarTeclaDetector;
 
-const btnLimpiar = document.querySelector(".btn-limpiar");
-if(btnLimpiar) btnLimpiar.onclick = ()=>{
-  teclasTocadas = [];
-  pintarPiano();
+const btnLimpiarDetector = document.querySelector("#piano-sec .btn-limpiar");
+if(btnLimpiarDetector) btnLimpiarDetector.onclick = ()=>{
+  window.teclasTocadas = [];
+  window.notasTocadas = [];
+  pintarPianoDetector();
   const linea = document.querySelector(".teclas-linea");
   if(linea) linea.innerText = "Teclas: ninguna";
   const titulo = document.querySelector(".card-left h3");
   if(titulo) titulo.innerText = "Toca una tecla";
 };
 
-pintarPiano();
+pintarPianoDetector();
+}

@@ -1,5 +1,13 @@
 body { background:#121212; color:white; font-family:sans-serif; margin:0; padding:0 16px 120px 16px; }
 h1 { color:#F5C518; text-align:center; font-size:26px; }
+
+/* --- ESTO FALTABA PARA QUE CAMBIE DE PANTALLA --- */
+.seccion{display:none!important;padding-bottom:80px}
+.seccion.activa{display:block!important}
+.top-pills{display:flex;gap:8px;margin:12px 0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.top-pills button{flex:0 0 auto;background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;padding:11px 14px;border-radius:25px;font-size:13px;font-weight:bold;cursor:pointer}
+.top-pills button.activo{background:#F5C518;color:#000}
+
 .bib-titulo { font-size:34px; font-weight:900; margin:10px 0 0; line-height:1.1; }
 .bib-sub { color:#AAAAAA; font-size:17px; margin:8px 0 16px; }
 .btn-juego { width:100%; background:#F5C518; color:black; border:none; border-radius:18px; padding:16px; font-weight:900; font-size:19px; text-align:left; }
@@ -8,9 +16,24 @@ h1 { color:#F5C518; text-align:center; font-size:26px; }
 .filtros { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; }
 .filtros button { white-space:nowrap; background:#1E1E1E; color:white; border:2px solid #444; border-radius:999px; padding:10px 18px; font-weight:bold; font-size:15px; }
 .filtros button.activo { background:#F5C518; color:black; border-color:#F5C518; }
+
+/* --- CONEXION CON TU index.html --- */
+#filtros-tipo, #filtros-tono { display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; }
+.filtro { white-space:nowrap; background:#1E1E1E; color:white; border:2px solid #444; border-radius:999px; padding:10px 18px; font-weight:bold; font-size:15px; cursor:pointer; }
+.filtro.activo { background:#F5C518; color:black; border-color:#F5C518; }
+#buscador { width:100%; box-sizing:border-box; margin:16px 0; background:#1E1E1E; border:2px solid #444; border-radius:18px; padding:14px; color:white; font-size:17px; }
+
 .total { color:#AAAAAA; margin:16px 0 8px; }
 .titulo-grupo { font-size:26px; font-weight:900; margin:10px 0; }
 .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#lista-acordes { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:12px; padding-bottom:100px; }
+.tarjeta { background:#1E1E1E; border:2px solid #333; border-radius:18px; padding:14px; text-align:center; }
+.tarjeta b { font-size:21px; display:block; }
+.tarjeta span { font-size:10px; color:#F5C518; display:block; margin-top:4px; }
+.tarjeta small { font-size:10px; color:#aaa; display:block; margin-top:2px; }
+.btn-sonido { background:#F5C518; color:#000; border:none; padding:7px 12px; border-radius:20px; font-weight:bold; font-size:12px; margin-top:8px; width:90%; cursor:pointer; }
+.btn-practicar { background:#111; color:#F5C518; border:1px solid #F5C518; padding:7px 12px; border-radius:20px; font-weight:bold; font-size:12px; margin-top:6px; width:90%; cursor:pointer; }
+.btn-practicar-grande { background:#F5C518; color:#000; border:none; padding:14px 20px; border-radius:25px; font-weight:bold; font-size:15px; width:100%; margin:10px 0; cursor:pointer; }
 .card-ac { background:#1E1E1E; border:2px solid #333; border-radius:18px; padding:14px; }
 .card-ac h3 { margin:0; font-size:28px; }
 .card-ac p { margin:6px 0 0; color:#AAAAAA; font-size:14px; }
@@ -22,13 +45,34 @@ h1 { color:#F5C518; text-align:center; font-size:26px; }
 .card-left h3 { margin:6px 0; font-size:28px; line-height:1.1; }
 .card-right { background:#1E1E1E; padding:16px; flex:1; }
 .teclas-linea { color:#AAAAAA; margin:14px 0; font-size:16px; }
-.piano { position:relative; display:flex; height:210px; background:white; border:4px solid black; border-radius:20px; overflow:hidden; }
-.tecla-blanca { flex:1; background:white; border-right:1px solid black; }
+
+/* --- PIANO - AHORA SI CONECTA CON .piano-real DE TU index.html --- */
+.piano, .piano-real { position:relative; display:flex; height:210px; background:white; border:4px solid black; border-radius:20px; overflow:hidden; touch-action:none; }
+.piano-fondo { background:#FFF8E1; padding:14px; border-radius:8px; margin-top:12px; }
+.tecla-blanca { flex:1; background:white; border-right:1px solid black; position:relative; z-index:1; }
 .tecla-blanca:last-child { border-right:none; }
-.tecla-negra { position:absolute; top:0; width:6%; height:55%; background:black; border-radius:0 0 10px 10px; }
+.tecla-negra { position:absolute; top:0; width:6%; height:55%; background:black; border-radius:0 0 10px 10px; z-index:2; }
+.tecla-blanca.tocada { background:#F5C518!important; }
+.tecla-negra.tocada { background:#F5C518!important; }
+.tecla-blanca.punto::after{content:"●";color:#F5C518;font-size:22px;position:absolute;bottom:28px;left:50%;transform:translateX(-50%)}
+.tecla-negra.punto::after{content:"●";color:#F5C518;font-size:18px;position:absolute;bottom:18px;left:50%;transform:translateX(-50%)}
+.tecla-blanca.punto-inicio::after{content:"●";color:#111;font-size:26px;position:absolute;bottom:28px;left:50%;transform:translateX(-50%)}
+
 .hint { text-align:center; color:#AAAAAA; margin:12px 0; }
 .botones { display:flex; gap:12px; }
-.btn-escuchar { flex:1; background:#F5C518; color:black; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
-.btn-limpiar { flex:1; background:#444444; color:white; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; }
-.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; }
-.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; }
+.btn-escuchar { flex:1; background:#F5C518; color:black; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; cursor:pointer; }
+.btn-limpiar { flex:1; background:#444444; color:white; padding:16px; border-radius:18px; border:none; font-weight:900; font-size:18px; cursor:pointer; }
+.practica-box { background:#1a1a1a; border:2px solid #F5C518; border-radius:16px; padding:14px; margin:12px 0; text-align:center; display:none; }
+.practica-box h3 { color:#F5C518; margin:4px 0; }
+.barra-progreso { background:#333; height:10px; border-radius:10px; overflow:hidden; margin:10px 0; }
+.barra-progreso div { background:#F5C518; height:100%; width:0%; transition:width .3s; }
+.juego-box { background:#1a1a1a; border:2px solid #F5C518; border-radius:16px; padding:16px; margin:12px 0; text-align:center; }
+.juego-box h2 { color:#F5C518; margin:6px 0; }
+.nivel-btn { background:#2a2a2a; color:#fff; border:2px solid #F5C518; padding:14px; border-radius:16px; width:100%; margin:6px 0; font-size:16px; font-weight:bold; text-align:left; cursor:pointer; }
+.nivel-btn small { display:block; color:#aaa; font-weight:normal; font-size:12px; }
+.input-respuesta { width:100%; padding:14px; border-radius:25px; border:2px solid #F5C518; background:#222; color:#fff; font-size:16px; text-align:center; margin:10px 0; box-sizing:border-box; }
+.escala-box { background:#1a1a1a; border:2px solid #F5C518; border-radius:16px; padding:14px; margin:12px 0; text-align:center; }
+.escala-box h3 { color:#F5C518; margin:4px 0; }
+select { background:#2a2a2a; color:#fff; border:1px solid #F5C518; padding:12px; border-radius:20px; width:100%; margin:6px 0; font-size:15px; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1E1E1E; display:flex; justify-content:space-around; padding:12px 0; border-top:1px solid #333; z-index:9999; }
+.bottom-nav button { background:none; border:none; color:white; font-size:12px; flex:1; cursor:pointer; }

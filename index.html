@@ -50,6 +50,34 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 <div id="retos-sec" class="seccion"><h2>🏆 Retos</h2><div class="juego-box"><h2>🎹 Caída de Notas</h2><p id="caida-info">Puntos: 0 | Velocidad: 1 | ❤️❤️❤️</p><div style="height:180px;background:#222;border-radius:16px;position:relative;overflow:hidden"><div id="caida-nota" style="position:absolute;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:#e74c3c;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:bold">C</div></div><button class="btn-escuchar" onclick="empezarCaida()">▶️ EMPEZAR CAÍDA</button><p id="caida-msg"></p><div class="piano-fondo"><div class="piano-real" id="piano-caida"></div></div></div><div class="juego-box"><h2>🧠 Eco Musical</h2><p id="eco-info">Puntos: 0 | Ronda: 1 | ❤️❤️❤️</p><div id="eco-seq" style="display:flex;gap:8px;justify-content:center"></div><button class="btn-escuchar" onclick="empezarEco()">▶️ EMPEZAR ECO</button> <button class="btn-limpiar" onclick="escucharEco()">🔊 Escuchar otra vez</button><p id="eco-msg"></p><div class="piano-fondo"><div class="piano-real" id="piano-eco"></div></div></div></div>
 <nav class="bottom-nav"><button onclick="mostrar('teoria-sec')">📚 Teoría</button><button onclick="mostrar('piano-sec')">🎹 Piano</button><button onclick="mostrar('acordes')">🎸 Acordes</button><button onclick="mostrar('retos-sec')">🏆 Retos</button></nav>
 <script>
+var TEORIA=[
+{tema:"notas",titulo:"¿Cuántas notas hay?",pregunta:"¿Cuántas notas hay?",respuesta:"12 notas en total: 7 blancas y 5 negras. Do, Do#, Re, Re#, Mi, Fa, Fa#, Sol, Sol#, La, La#, Si. Después se repite.",palabras:"cuantas notas hay 12 blancas negras"},
+{tema:"notas",titulo:"¿Qué es Do central?",pregunta:"¿Qué es Do central?",respuesta:"Es el Do que está en el centro del piano. Es tu punto de partida para ubicarte. Todo se mide desde ahí.",palabras:"do central centro piano punto partida"},
+{tema:"notas",titulo:"¿Qué es un sostenido?",pregunta:"¿Qué es un sostenido?",respuesta:"Es subir medio tono. Do# es Do un poquito más arriba. En el piano es la tecla negra que está a la derecha de Do.",palabras:"sostenido subir medio tono do sostenido"},
+{tema:"notas",titulo:"¿Qué es un bemol?",pregunta:"¿Qué es un bemol?",respuesta:"Es bajar medio tono. Sib es Si un poquito más abajo. Sib suena igual que La#.",palabras:"bemol bajar medio tono sib si bemol"},
+{tema:"notas",titulo:"¿Qué es una octava?",pregunta:"¿Qué es una octava?",respuesta:"Es cuando subes 12 teclas y llegas a la misma nota pero más aguda. De Do a Do es una octava.",palabras:"octava subir 12 teclas misma nota aguda"},
+{tema:"notas",titulo:"¿Por qué no hay Mi# ni Si#?",pregunta:"¿Por qué no hay Mi# ni Si#?",respuesta:"Porque entre Mi y Fa no hay tecla negra, están pegados. Igual entre Si y Do. Por eso no existe Mi# como tecla negra.",palabras:"mi sostenido si sostenido no hay tecla negra"},
+{tema:"escalas",titulo:"¿Qué es una escala mayor?",pregunta:"¿Qué es una escala mayor?",respuesta:"Es una serie de 8 notas que suena alegre. Do Mayor es: Do - Re - Mi - Fa - Sol - La - Si - Do.",palabras:"escala mayor alegre do mayor"},
+{tema:"escalas",titulo:"¿Qué es una escala menor?",pregunta:"¿Qué es una escala menor?",respuesta:"Es una serie de 8 notas que suena triste o seria. La menor es: La - Si - Do - Re - Mi - Fa - Sol - La.",palabras:"escala menor triste seria la menor"},
+{tema:"escalas",titulo:"¿Qué es la escala pentatónica?",pregunta:"¿Qué es la escala pentatónica?",respuesta:"Es una escala de solo 5 notas. Suena bien siempre, por eso se usa mucho para improvisar y en rock y pop.",palabras:"pentatonica 5 notas improvisar rock pop"},
+{tema:"escalas",titulo:"¿Qué es la escala de blues?",pregunta:"¿Qué es la escala de blues?",respuesta:"Es la pentatónica menor más una nota más, la nota azul. Suena con ese toque de blues y rock.",palabras:"blues pentatonica nota azul rock"},
+{tema:"escalas",titulo:"¿Cómo se forma Do Mayor?",pregunta:"¿Cómo se forma Do Mayor?",respuesta:"Do - Re - Mi - Fa - Sol - La - Si - Do. No tiene ninguna tecla negra. Es la más fácil.",palabras:"do mayor forma notas sin negras"},
+{tema:"escalas",titulo:"¿Cómo se forma Sol Mayor?",pregunta:"¿Cómo se forma Sol Mayor?",respuesta:"Sol - La - Si - Do - Re - Mi - Fa# - Sol. Tiene un Fa#.",palabras:"sol mayor fa sostenido"},
+{tema:"acordes",titulo:"¿Qué es un acorde?",pregunta:"¿Qué es un acorde?",respuesta:"Son 3 o más notas tocadas juntas que suenan bien entre ellas. Como Do - Mi - Sol.",palabras:"acorde 3 notas juntas suenan bien"},
+{tema:"acordes",titulo:"¿Cómo se forma Do Mayor?",pregunta:"¿Cómo se forma Do Mayor?",respuesta:"Do - Mi - Sol. Es Do más 4 teclas y después 3 teclas más.",palabras:"do mayor do mi sol"},
+{tema:"acordes",titulo:"¿Cómo se forma La menor?",pregunta:"¿Cómo se forma La menor?",respuesta:"La - Do - Mi. Es La más 3 teclas y después 4 teclas más.",palabras:"la menor la do mi"},
+{tema:"acordes",titulo:"¿Qué es un acorde mayor?",pregunta:"¿Qué es un acorde mayor?",respuesta:"Suena alegre y fuerte. Se forma con 4 teclas y luego 3 teclas. Ejemplo: Do Mayor.",palabras:"acorde mayor alegre fuerte"},
+{tema:"acordes",titulo:"¿Qué es un acorde menor?",pregunta:"¿Qué es un acorde menor?",respuesta:"Suena triste o suave. Se forma con 3 teclas y luego 4 teclas. Ejemplo: La menor.",palabras:"acorde menor triste suave"},
+{tema:"acordes",titulo:"¿Qué es un acorde 7?",pregunta:"¿Qué es un acorde 7?",respuesta:"Es un acorde mayor con una nota más que le da sabor a blues. Do7 es: Do - Mi - Sol - Sib.",palabras:"acorde 7 blues do7 sib"},
+{tema:"acordes",titulo:"¿Qué es un acorde disminuido?",pregunta:"¿Qué es un acorde disminuido?",respuesta:"Suena tenso, como de suspenso. Se forma con 3 teclas y luego 3 teclas. Ejemplo: Si disminuido.",palabras:"disminuido tenso suspenso"},
+{tema:"acordes",titulo:"¿Qué es un acorde suspendido?",pregunta:"¿Qué es un acorde suspendido?",respuesta:"Es un acorde que no tiene tercera, suena abierto, como que quiere resolver. Sus4 es: Do - Fa - Sol.",palabras:"suspendido abierto resolver sus4"},
+{tema:"general",titulo:"¿Cómo practico todos los días?",pregunta:"¿Cómo practico todos los días?",respuesta:"Todos los días un poquito, 10 o 15 minutos, es mejor que un día 2 horas y 3 días nada.",palabras:"practico todos dias poquito constancia"},
+{tema:"general",titulo:"¿Cómo uso el metrónomo?",pregunta:"¿Cómo uso el metrónomo?",respuesta:"Empieza lento, 60 BPM. Cuando te salga bien, sube a 70, luego 80. Poco a poco.",palabras:"metronomo lento 60 bpm subir"},
+{tema:"general",titulo:"¿Cómo aprendo una canción?",pregunta:"¿Cómo aprendo una canción?",respuesta:"Primero la mano derecha sola, luego la izquierda sola, y al final juntas pero lento.",palabras:"aprendo cancion mano derecha izquierda juntas lento"},
+{tema:"general",titulo:"¿Qué anoto después de practicar?",pregunta:"¿Qué anoto después de practicar?",respuesta:"Qué te salió y qué no. Así mañana sabes por dónde empezar.",palabras:"anoto despues practicar salio no"},
+{tema:"general",titulo:"¿Cómo mantengo constancia?",pregunta:"¿Cómo mantengo constancia?",respuesta:"Todos los días un poquito, no un día mucho y 3 días nada.",palabras:"constancia todos dias poquito"},
+{tema:"general",titulo:"¿Cómo celebro un avance?",pregunta:"¿Cómo celebro un avance?",respuesta:"Toca una canción que te guste con lo que aprendiste. Así ves que sí avanzaste.",palabras:"celebro avance toca cancion guste"}
+];
 function mostrar(id){document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));var e=document.getElementById(id);if(e)e.classList.add('activa');document.querySelectorAll('.top-pills button').forEach(b=>b.classList.remove('activo'));var m={'teoria-sec':'pill-teoria','piano-sec':'pill-piano','hoja-sec':'pill-hoja','acordes':'pill-acordes','juego-sec':'pill-juego','retos-sec':'pill-retos'};if(m[id])document.getElementById(m[id]).classList.add('activo');window.scrollTo(0,0)}
 var audioCtx=null,masterGain=null;
 function initAudio(){if(audioCtx)return;audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=0.8;var conv=audioCtx.createConvolver();var len=audioCtx.sampleRate*0.6;var imp=audioCtx.createBuffer(2,len,audioCtx.sampleRate);for(var ch=0;ch<2;ch++){var d=imp.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)*0.25}conv.buffer=imp;var wet=audioCtx.createGain();wet.gain.value=0.22;var dry=audioCtx.createGain();dry.gain.value=0.9;masterGain.connect(dry);dry.connect(audioCtx.destination);masterGain.connect(conv);conv.connect(wet);wet.connect(audioCtx.destination)}
@@ -102,15 +130,13 @@ function tocarEco(n){n=normalizarNota(n);if(!ecoTurno)return;ecoMi.push(n);if(ec
 crearPiano("piano-detector",true);crearPiano("piano-hoja",false);crearPiano("piano-caida",true);crearPiano("piano-eco",true);
 dibujarFiltros();dibujarAcordes();cambiarEscala();dibujarHoja();empezarJuego();
 </script>
-<script src="teoria.js"></script>
-<script src="teoria/teoria.js"></script>
 <script>
 var filtroTeoriaActual="todo";
 var busquedaTeoriaActual="";
 function dibujarTeoria(){
   var lista=document.getElementById("lista-teoria");
   if(!lista) return;
-  if(typeof TEORIA==="undefined"||!TEORIA.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay teoría cargada - revisa teoria.js</p>";return;}
+  if(typeof TEORIA==="undefined"||!TEORIA.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay teoría cargada</p>";return;}
   var q=busquedaTeoriaActual.toLowerCase();
   var filtradas=TEORIA.filter(function(t){
     if(filtroTeoriaActual!=="todo" && t.tema!==filtroTeoriaActual) return false;
@@ -135,6 +161,5 @@ function filtrarTeoria(tema,el){
   dibujarTeoria();
 }
 dibujarTeoria();
-setTimeout(dibujarTeoria, 500);
 </script>
 </body></html>

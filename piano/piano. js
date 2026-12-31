@@ -1,10 +1,9 @@
-// piano-detector.js - YA CORREGIDO - listo para pegar
-if(!window.__pianoDetectorYa){window.tocarTecla = tocarTeclaDetector;
+// piano.js - YA HECHO - listo para pegar
+if(!window.__pianoDetectorYa){
 window.__pianoDetectorYa = true;
 
 const pianoDiv = document.getElementById("piano-detector");
 
-// Usa el sonido de tu index.html si ya existe, si no usa el suyo
 function sonidoDetector(nota, octava){
   if(typeof tocarSonido === 'function'){ tocarSonido(nota, octava||4, 1); return; }
   try{
@@ -46,7 +45,6 @@ function detectarAcordeDetector(notas){
 
 function pintarPianoDetector(){
   if(!pianoDiv) return;
-  // No pisa tu style.css, usa tus clases tecla-blanca / tecla-negra
   pianoDiv.className = "piano-real";
   const blancas = ["C","D","E","F","G","A","B","C","D","E"];
   const negrasMapa = {C:"C#", D:"D#", F:"F#", G:"G#", A:"A#"};
@@ -68,9 +66,7 @@ function pintarPianoDetector(){
   pianoDiv.innerHTML = html;
 }
 
-// Esta es la que conecta con tu index.html: mismo nombre, mismos 4 datos
 function tocarTeclaDetector(el, id, nota, oct){
-  // Si tu index.html ya tiene tocarTecla, usa esa para no duplicar
   if(typeof tocarCaida === 'function') tocarCaida(nota);
   if(typeof tocarEco === 'function') tocarEco(nota);
   if(!window.teclasTocadas) window.teclasTocadas = [];
@@ -102,7 +98,6 @@ function actualizarDetector(){
   if(nom) nom.innerText = detectarAcordeDetector(notas);
 }
 
-// Para que acordes.js pueda prender teclas
 window.marcarTeclas = function(notas){
   window.teclasTocadas = notas.map((n,i)=> n+"-"+i);
   window.notasTocadas = [...notas];
@@ -113,9 +108,8 @@ window.tocarAcorde = function(notas){
   notas.forEach((n,i)=> setTimeout(()=>sonidoDetector(n,4), i*60));
   window.marcarTeclas(notas);
 };
-// No borra la tocarTecla de tu index.html, solo la conecta
-if(!window.tocarTeclaOriginal) window.tocarTeclaOriginal = window.tocarTecla;
 window.tocarTeclaDetector = tocarTeclaDetector;
+window.tocarTecla = tocarTeclaDetector;
 
 const btnLimpiarDetector = document.querySelector("#piano-sec .btn-limpiar");
 if(btnLimpiarDetector) btnLimpiarDetector.onclick = ()=>{
@@ -129,4 +123,5 @@ if(btnLimpiarDetector) btnLimpiarDetector.onclick = ()=>{
 };
 
 pintarPianoDetector();
+window.tocarTecla = tocarTeclaDetector;
 }

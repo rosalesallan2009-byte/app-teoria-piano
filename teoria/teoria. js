@@ -103,8 +103,7 @@ var TEORIA = [
 {tema:"acordes",titulo:"¿Qué es 1-3-5?",pregunta:"¿Qué es 1-3-5?",respuesta:"Acorde completo. Do - Mi - Sol = C. Es el que más vas a usar.",palabras:"1 3 5 acorde completo do mi sol"},
 {tema:"acordes",titulo:"¿Qué es 1-5-8?",pregunta:"¿Qué es 1-5-8?",respuesta:"Sin tercera, más fuerte. Do - Sol - Do. No dice si es mayor o menor, suena fuerte, para acompañar.",palabras:"1 5 8 sin tercera fuerte do sol do acompañar"},
 {tema:"acordes",titulo:"¿Qué es 1-5?",pregunta:"¿Qué es 1-5?",respuesta:"Solo fundamental y quinta. Do - Sol. Para acompañar rápido cuando no quieres pensar en la tercera.",palabras:"1 5 fundamental quinta do sol acompañar rapido"},
-{tema:"acordes",titulo:"¿Qué es 1-8?",pregunta:"¿Qué es 1-8?",respuesta:"Octava. Do - Do. Misma nota más aguda. Para darle fuerza al bajo.",palabras:"1 8 octava do do misma nota aguda fuerza bajo"}
-];
+{tema:"acordes",titulo:"¿Qué es 1-8?",pregunta:"¿Qué es 1-8?",respuesta:"Octava. Do - Do. Misma nota más aguda. Para darle fuerza al bajo.",palabras:"1 8 octava do do misma nota aguda fuerza bajo"},
 {tema:"general",titulo:"¿Qué es el cifrado?",pregunta:"¿Qué es el cifrado?",respuesta:"La forma corta de escribir un acorde con letras. C = Do mayor, Am = La menor, G7 = Sol 7.",palabras:"cifrado letras C Am G7 escribir acorde"},
 {tema:"general",titulo:"¿Cómo se escribe Do mayor en cifrado?",pregunta:"¿Cómo se escribe Do mayor en cifrado?",respuesta:"C. Solo la letra. Sin nada más es mayor.",palabras:"cifrado do mayor C letra mayor"},
 {tema:"general",titulo:"¿Cómo se escribe Do menor en cifrado?",pregunta:"¿Cómo se escribe Do menor en cifrado?",respuesta:"Cm. La m chiquita es menor. C = mayor, Cm = menor.",palabras:"cifrado do menor Cm m menor"},
@@ -339,3 +338,4 @@ var TEORIA = [
 {tema:"general",titulo:"¿Qué anoto después de practicar?",pregunta:"¿Qué anoto después de practicar?",respuesta:"Qué te salió y qué no. Así mañana sabes por dónde empezar.",palabras:"anoto despues practicar salio no mañana sabes empezar"},
 {tema:"general",titulo:"¿Cómo mantengo constancia?",pregunta:"¿Cómo mantengo constancia?",respuesta:"Todos los días un poquito, no un día mucho y 3 días nada.",palabras:"mantengo constancia todos dias poquito no dia mucho 3 dias nada"},
 {tema:"general",titulo:"¿Cómo celebro un avance?",pregunta:"¿Cómo celebro un avance?",respuesta:"Toca una canción que te guste con lo que aprendiste. Así ves que sí avanzaste.",palabras:"celebro avance toca cancion guste aprendiste ves avanzaste"}
+];

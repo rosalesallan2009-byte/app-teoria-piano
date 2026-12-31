@@ -1,5 +1,5 @@
 // piano-detector.js - YA CORREGIDO - listo para pegar
-if(!window.__pianoDetectorYa){
+if(!window.__pianoDetectorYa){window.tocarTecla = tocarTeclaDetector;
 window.__pianoDetectorYa = true;
 
 const pianoDiv = document.getElementById("piano-detector");

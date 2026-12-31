@@ -1,511 +1,222 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">Biblioteca de Acordes</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Acordes</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <style>
-*{ -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; }
-body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:0 16px 120px}
-h1{color:#F5C518;text-align:center;font-size:26px}
-.seccion{display:none!important}.seccion.activa{display:block!important}
-.top-pills{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:6px}
-.top-pills button{flex:0 0 auto;background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;padding:11px 14px;border-radius:25px;font-weight:bold;cursor:pointer}
-.top-pills button.activo{background:#F5C518;color:#000}
-#lista-acordes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
-.tarjeta{background:#1E1E1E;border:2px solid #333;border-radius:18px;padding:14px;text-align:center}
-.tarjeta b{font-size:21px;display:block}.tarjeta span{font-size:11px;color:#F5C518;display:block;margin-top:4px}
-.btn-sonido{background:#F5C518;color:#000;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;margin-top:8px;width:90%;cursor:pointer}
-.btn-practicar{background:#111;color:#F5C518;border:1px solid #F5C518;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px;margin-top:6px;width:90%;cursor:pointer}
-.btn-practicar-grande{background:#F5C518;color:#000;border:none;padding:14px;border-radius:25px;font-weight:bold;width:100%;margin:8px 0;cursor:pointer}
-.filtro{background:#1E1E1E;color:#fff;border:2px solid #444;border-radius:999px;padding:10px 16px;font-weight:bold;margin:3px;cursor:pointer}
-.filtro.activo{background:#F5C518;color:#000}
-.card-acorde{display:flex;border:2px solid #F5C518;border-radius:18px;overflow:hidden}
-.card-left{background:#F5C518;color:#000;padding:14px;flex:1}.card-left h3{margin:4px 0;font-size:22px}
-.card-right{background:#1E1E1E;flex:1;display:flex;align-items:center;justify-content:center;color:#F5C518;font-size:18px;font-weight:bold}
-.piano-fondo{background:#FFF8E1;padding:14px;border-radius:8px;margin-top:12px}
-.piano-real{position:relative;display:flex;background:#fff;border:4px solid #111;border-radius:20px;overflow:hidden;height:210px;min-height:210px;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
-.tecla-blanca{flex:1;background:#fff;border-right:1px solid #111;position:relative;z-index:1;min-height:210px;cursor:pointer;touch-action:none;user-select:none;outline:none}
-.tecla-negra{position:absolute;top:0;width:6%;height:55%;background:#111;border-radius:0 0 10px 10px;z-index:5;cursor:pointer;touch-action:none;user-select:none;outline:none}
-.tecla-blanca.tocada{background:#F5C518!important;box-shadow:none!important}
-.tecla-negra.tocada{background:#F5C518!important;box-shadow:none!important}
-.tecla-blanca:active,.tecla-negra:active{box-shadow:none!important;outline:none}
-.btn-escuchar{background:#F5C518;color:#000;border:none;padding:13px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
-.btn-limpiar{background:#444;color:#fff;border:none;padding:13px 20px;border-radius:25px;cursor:pointer}
-.juego-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
-.escala-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
-select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;border-radius:20px;width:100%;margin:6px 0}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#1E1E1E;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333;z-index:9999}
-.bottom-nav button{background:none;border:none;color:#fff;font-size:12px;flex:1;cursor:pointer}
-.practica-box{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:12px 0;text-align:center;display:none}
-.barra-progreso{background:#333;height:10px;border-radius:10px;overflow:hidden;margin:10px 0}.barra-progreso div{background:#F5C518;height:100%;width:0%}
-.teoria-card{background:#1E1E1E;border:2px solid #333;border-radius:18px;padding:14px;margin:10px 0;cursor:pointer}
-.teoria-card.abierta{border-color:#F5C518}
-.teoria-card h3{margin:0;color:#F5C518;font-size:17px}
-.teoria-card small{color:#aaa}
-.teoria-detalle{display:none;margin-top:10px;line-height:1.6;font-size:15px;background:#111;padding:12px;border-radius:12px;border-left:4px solid #F5C518}
-.teoria-card.abierta .teoria-detalle{display:block}
-.modulo{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
-.modulo h3{margin:0;color:#F5C518}.modulo small{color:#aaa}
-</style></head><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script><body>
-<h1>Biblioteca de Acordes</h1>
-<div class="top-pills"><button id="pill-teoria" onclick="mostrar('teoria-sec')">📚 Teoría</button><button id="pill-piano" class="activo" onclick="mostrar('piano-sec')">🎹 Piano</button><button id="pill-hoja" onclick="mostrar('hoja-sec')">📄 Hoja</button><button id="pill-acordes" onclick="mostrar('acordes')">🎸 Acordes</button><button id="pill-juego" onclick="mostrar('juego-sec')">🎮 Juego</button><button id="pill-retos" onclick="mostrar('retos-sec')">🏆 Retos</button></div>
-<div id="teoria-sec" class="seccion"><h2>📚 Teoría - 410 preguntas</h2><p style="color:#aaa">Toca un módulo. Todo libre.</p><input id="buscador-teoria" oninput="buscarTeoria()" placeholder="🔍 Busca en teoría..." style="width:100%;padding:14px;border-radius:25px;background:#1E1E1E;color:#fff;border:2px solid #F5C518;box-sizing:border-box"><div id="lista-modulos"></div><div id="lista-teoria"></div></div>
-<div id="acordes" class="seccion"><h2>Biblioteca - 35 tipos</h2><input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Sib, Mib" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none;box-sizing:border-box"><div id="filtros-tipo"></div><div id="filtros-tono" style="margin-top:8px"></div><p id="total"></p><h3 id="titulo-grupo">Mayores</h3><div id="lista-acordes"></div></div>
-<div id="juego-sec" class="seccion"><h2>🎮 Juego</h2><div class="juego-box"><p id="juego-progreso">Pregunta 1 de 10 - Puntos: 0</p><div class="barra-progreso"><div id="juego-barra"></div></div><p>¿Cómo se forma este acorde?</p><h2 id="juego-acorde">Do</h2><p style="font-size:12px;color:#aaa">Puedes escribir Sib o A#, es lo mismo. Ej: Do - Mi - Sol - Sib</p><input id="juego-input" placeholder="Ej: Do - Mi - Sol - Sib" style="width:100%;padding:14px;border-radius:25px;background:#222;color:#fff;border:2px solid #F5C518;text-align:center;box-sizing:border-box"><p id="juego-feedback"></p><button class="btn-escuchar" onclick="comprobarRespuesta()">Comprobar ✅</button> <button class="btn-limpiar" onclick="escucharJuego()">🔊 Escuchar</button> <button class="btn-limpiar" id="btn-juego-siguiente" style="display:none" onclick="siguientePregunta()">Siguiente ➡️</button><p id="juego-correcta" style="color:#aaa"></p></div><button class="btn-practicar-grande" onclick="empezarJuego()">🔄 Jugar otra vez</button></div>
-<div id="piano-sec" class="seccion activa"><h2>🎹 Piano y escala</h2><div class="escala-box"><h3>🎼 Escalas</h3><select id="select-escala" onchange="cambiarEscala()"><option value="mayor">Mayor natural</option><option value="menor">Menor natural</option><option value="pentMayor">Pentatónica mayor</option><option value="pentMenor">Pentatónica menor</option><option value="blues">Blues / Rock</option></select><select id="select-tonica" onchange="cambiarEscala()"><option value="C">Do - C</option><option value="C#">Do# - C#</option><option value="D">Re - D</option><option value="D#">Re# - D#</option><option value="E">Mi - E</option><option value="F">Fa - F</option><option value="F#">Fa# - F#</option><option value="G">Sol - G</option><option value="G#">Sol# - G#</option><option value="A">La - A</option><option value="A#">La# - A#</option><option value="B">Si - B</option></select><h3 id="escala-nombre">Escala de Do Mayor natural</h3><p id="escala-notas" style="color:#F5C518;font-weight:bold">Do - Re - Mi - Fa - Sol - La - Si - Do</p><button class="btn-escuchar" onclick="escucharEscala()">🔊 Escuchar escala</button></div><div id="practica-box" class="practica-box"><p id="practica-titulo">🎯 Practica</p><h3 id="practica-siguiente">Toca: C</h3><p id="practica-progreso-texto"></p><div class="barra-progreso"><div id="practica-barra"></div></div><p id="practica-mensaje" style="color:#F5C518;font-weight:bold"></p><button class="btn-limpiar" onclick="salirPractica()">Salir</button></div><div class="card-acorde"><div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div><div class="card-right" id="nombre-acorde">—</div></div><p id="teclas-linea">Teclas: ninguna</p><div class="piano-fondo"><div class="piano-real" id="piano-detector"></div></div><p style="text-align:center;color:#aaa">Toca para prender, vuelve a tocar para apagar</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn-escuchar" onclick="escuchar()">🔊 Escuchar</button><button class="btn-limpiar" onclick="limpiarTeclas()">◇ Limpiar</button></div></div>
-<div id="hoja-sec" class="seccion"><h2>📄 Hoja con puntos</h2><div class="escala-box"><select id="select-hoja" onchange="dibujarHoja()"><option value="mayor">Hoja Mayor</option><option value="menor">Hoja Menor</option></select><select id="select-hoja-tonica" onchange="dibujarHoja()"><option value="C">Do - C</option><option value="D">Re - D</option><option value="E">Mi - E</option><option value="F">Fa - F</option><option value="G">Sol - G</option><option value="A">La - A</option><option value="B">Si - B</option></select><h3 id="hoja-titulo">Hoja Mayor en Do</h3><p id="hoja-notas" style="color:#F5C518;font-weight:bold"></p></div><div class="piano-fondo"><div class="piano-real" id="piano-hoja"></div></div></div>
-<div id="retos-sec" class="seccion"><h2>🏆 Retos</h2><div class="juego-box"><h2>🎹 Caída de Notas</h2><p id="caida-info">Puntos: 0 | ❤️❤️❤️</p><div style="height:180px;background:#222;border-radius:16px;position:relative;overflow:hidden"><div id="caida-nota" style="position:absolute;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:#e74c3c;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:bold">C</div></div><button class="btn-escuchar" onclick="empezarCaida()">▶️ EMPEZAR CAÍDA</button><p id="caida-msg"></p><div class="piano-fondo"><div class="piano-real" id="piano-caida"></div></div></div><div class="juego-box"><h2>🧠 Eco Musical</h2><p id="eco-info">Puntos: 0 | Ronda: 1 | ❤️❤️❤️</p><div id="eco-seq" style="display:flex;gap:8px;justify-content:center"></div><button class="btn-escuchar" onclick="empezarEco()">▶️ EMPEZAR ECO</button> <button class="btn-limpiar" onclick="escucharEco()">🔊 Escuchar otra vez</button><p id="eco-msg"></p><div class="piano-fondo"><div class="piano-real" id="piano-eco"></div></div></div></div>
-<nav class="bottom-nav"><button onclick="mostrar('teoria-sec')">📚 Teoría</button><button onclick="mostrar('piano-sec')">🎹 Piano</button><button onclick="mostrar('acordes')">🎸 Acordes</button><button onclick="mostrar('retos-sec')">🏆 Retos</button></nav>
+*{box-sizing:border-box} body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+header{text-align:center;padding:14px 10px 5px} h1{color:#FFD700;margin:0;font-size:26px}
+.nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px}
+.nav button{background:#222;color:#fff;border:1px solid #333;padding:9px 12px;border-radius:20px;cursor:pointer}
+.nav button.activo{background:#FFD700;color:#000;font-weight:bold}
+.seccion{display:none;padding:12px;max-width:700px;margin:0 auto} .seccion.activa{display:block}
+.card{background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:14px;margin-bottom:12px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#000;color:#fff;font-size:16px;margin:8px 0}
+.btn{background:#FFD700;color:#000;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px;font-size:16px}
+.btn2{background:#222;color:#fff;border:1px solid #555;padding:10px;border-radius:10px;width:100%;cursor:pointer;margin-top:8px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filtro{background:#222;color:#fff;border:1px solid #444;padding:7px 10px;border-radius:20px;cursor:pointer}
+.filtro.activo{background:#FFD700;color:#000;font-weight:bold}
+.tarjeta{background:#222;border:1px solid #333;border-radius:12px;padding:12px;margin:6px 0;cursor:pointer}
+.tarjeta.sel{border:2px solid #FFD700}
+.tarjeta b{font-size:18px} .tarjeta span{display:block;color:#ccc;margin:4px 0}
+.piano-real{display:flex;position:relative;height:180px;background:#000;border-radius:10px;overflow:hidden;margin-top:10px}
+.tecla-blanca{flex:1;background:#fff;color:#000;border:1px solid #999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;cursor:pointer;font-size:12px;z-index:1}
+.tecla-blanca.tocada{background:#FFD700}
+.tecla-negra{position:absolute;top:0;width:8%;height:55%;background:#000;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;cursor:pointer;z-index:2;font-size:10px;border-radius:0 0 6px 6px}
+.tecla-negra.tocada{background:#FFD700;color:#000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #333;z-index:10}
+.bottom button{background:none;border:none;color:#fff;font-size:13px;cursor:pointer}
+.bottom button.activo{color:#FFD700;font-weight:bold}
+#mensaje-juego{min-height:22px;margin:8px 0;font-weight:bold;text-align:center}
+#btn-siguiente-juego,#btn-otra-vez{display:none}
+</style>
+</head>
+<body>
+<header><h1>Biblioteca de Acordes</h1></header>
+<div class="nav">
+<button onclick="mostrar('teoria',this)" class="activo">📚 Teoría</button>
+<button onclick="mostrar('piano',this)">🎹 Piano</button>
+<button onclick="mostrar('acordes',this)">🎸 Acordes</button>
+<button onclick="mostrar('juego',this)">🎮 Juego</button>
+<button onclick="mostrar('retos',this)">🏆 Retos</button>
+</div>
+
+<div id="teoria" class="seccion activa">
+<div class="card"><h3>📚 Teoría - 410 preguntas</h3>
+<input id="buscar-teoria" placeholder="Buscar: ¿Qué es un acorde?" oninput="dibujarTeoria()">
+<div class="filtros" id="filtros-teoria"></div>
+<div id="lista-teoria"></div></div>
+</div>
+
+<div id="piano" class="seccion">
+<div class="card"><h3 id="nombre-acorde">Toca una tecla</h3><p id="teclas-linea">Teclas: ninguna</p>
+<div class="piano-real" id="piano-detector"></div>
+<button class="btn2" onclick="limpiarPiano()">🧹 Limpiar</button>
+<p style="color:#aaa;font-size:13px">Toca 1 vez suena. Toca otra vez la misma para quitarla y también suena.</p></div>
+</div>
+
+<div id="acordes" class="seccion">
+<div class="card"><h3 id="titulo-grupo">Mayores</h3>
+<div class="filtros" id="filtros-tipo"></div>
+<div class="filtros" id="filtros-tono"></div>
+<div id="lista-acordes"></div><p id="total"></p></div>
+</div>
+
+<div id="juego" class="seccion">
+<div class="card"><h3>🎮 Juego</h3>
+<p id="info-juego">Pregunta 1 de 10 - Puntos: 0</p>
+<div style="background:#FFD700;height:10px;border-radius:10px"><div id="barra" style="background:#fff;height:10px;width:10%;border-radius:10px"></div></div>
+<h2 id="pregunta-juego" style="text-align:center">¿Cómo se forma este acorde?</h2>
+<h1 id="acorde-juego" style="text-align:center;color:#FFD700">C</h1>
+<p style="text-align:center;color:#aaa">Puedes escribir Sib o A# lo mismo. Ej: Do - Mi - Sol - Sib</p>
+<input id="input-juego" placeholder="Ej: Do - Mi - Sol - Sib">
+<div id="mensaje-juego"></div>
+<button class="btn" onclick="comprobarJuego()">Comprobar ✅</button>
+<button class="btn2" onclick="escucharJuego()">🔊 Escuchar</button>
+<button class="btn2" id="btn-siguiente-juego" onclick="siguienteJuego()">Siguiente ➡️</button>
+<button class="btn" id="btn-otra-vez" onclick="iniciarJuego()">🔄 Jugar otra vez</button>
+<p id="respuesta-juego" style="text-align:center;color:#aaa"></p>
+</div>
+</div>
+
+<div id="retos" class="seccion">
+<div class="card"><h3>🏆 Retos</h3>
+<p>1. Toca C - G - Am - F sin parar<br>2. Toca todos los Do del piano<br>3. Toca Cmaj7 - Am7 - G7<br>4. Saca una canción de oído<br>5. Practica 10 minutos hoy</p></div>
+</div>
+
+<div class="bottom">
+<button onclick="mostrar('teoria',this)" class="activo">📚 Teoría</button>
+<button onclick="mostrar('piano',this)">🎹 Piano</button>
+<button onclick="mostrar('acordes',this)">🎸 Acordes</button>
+<button onclick="mostrar('retos',this)">🏆 Retos</button>
+</div>
+
+<script src="teoria.js"></script>
 <script>
-var MODULOS=[
-{id:"M1",titulo:"M1 - Lo básico para tocar",desc:"Dedos → Do → Naturales → Negras → Escalas → Grados → Acordes 1-3-5"},
-{id:"M2",titulo:"M2 - Cifrado, progresiones y séptimas",desc:"Cifrado → Tonalidad → Progresiones → Funciones → Acompañar → Ritmo → Conducción → Séptimas → Extensiones → Suspendidos"},
-{id:"M3",titulo:"M3 - Ya acompañas, ahora suenas bonito",desc:"Voicings → Dominantes → Intercambio → Modos → Modulación → Oído → Improvisar → Arreglos → Jazz"},
-{id:"M4",titulo:"M4 - Sonido, interpretación y cierre",desc:"Piano digital → Intervalos → Ritmo → Escalas → Círculo → Sonido → Interpretación → Análisis → Practicar"}
-];
-var TEORIA=[];
-function _a(m,t,q,r){TEORIA.push({modulo:m,tema:t,titulo:q,respuesta:r,palabras:q+" "+r})}
-// M1 1-100 - ORDEN QUE CONECTA
-_a("M1","1. Dedos","¿Cómo se numeran los dedos?","Pulgar 1, índice 2, medio 3, anular 4, meñique 5. En las dos manos igual. Así cuando te digo toca con el 1, ya sabes que es el pulgar.");
-_a("M1","1. Dedos","¿Para qué sirve numerarlos?","Para saber qué dedo va en cada tecla sin pensar y sin trabarte. Tu mano se acomoda sola.");
-_a("M1","1. Dedos","¿Qué dedo va en Do?","Normalmente el pulgar, el 1. Es el más fuerte y te deja la mano bien puesta.");
-_a("M1","1. Dedos","¿Las manos van duras?","No. Relajadas, como si tuvieras una pelotita en la mano, curva y suelta. Si aprietas, te cansas.");
-_a("M1","1. Dedos","¿Si me equivoco de dedo?","No pasa nada. Paras, lo intentas otra vez lento y sigues. Lo importante es que sea cómodo.");
-_a("M1","2. Do","¿Por qué grupos de 2 y 3 negras?","Para no perderte. Donde hay 2 negras abajo está Do. Donde hay 3 negras abajo está Fa.");
-_a("M1","2. Do","¿Cómo me oriento sin partitura?","Buscando los grupos de 2 y 3 negras. Encuentras el Do y de ahí cuentas todo.");
-_a("M1","2. Do","¿Cómo localizo todos los Do?","Busca cada grupo de 2 negras. El Do es la blanca justo antes de esas 2.");
-_a("M1","2. Do","¿Qué significa que las notas se repiten?","Que Do, Re, Mi se repiten en grave, medio y agudo. Es la misma nota, solo cambia la altura.");
-_a("M1","2. Do","¿Qué es grave, media o aguda?","Grave es baja y gruesa. Media es normal. Aguda es alta y finita. Izquierda grave, derecha agudo.");
-_a("M1","2. Do","¿Cómo se distribuyen las zonas?","Izquierda grave, medio medio, derecha agudo. De izquierda a derecha va subiendo.");
-_a("M1","2. Do","¿Diferencia entre grave y aguda?","Grave se siente pesada y baja. Aguda se siente ligera y brillante.");
-_a("M1","2. Do","¿Qué es una octava?","De una nota a la misma nota, 8 notas después. De Do a Do. Suena igual, solo más agudo.");
-_a("M1","2. Do","¿Cómo encuentro una nota una octava más arriba?","Cuentas 8 blancas desde esa nota. O buscas el mismo Do 7 blancas más a la derecha.");
-_a("M1","2. Do","¿Diferencia tocar en grave y agudo?","Grave gruesa y baja. Aguda finita y alta. Misma nota, cambia la altura.");
-_a("M1","3. Naturales","¿Cuáles son las 7 notas naturales?","Do, Re, Mi, Fa, Sol, La, Si. Después se repiten otra vez en el mismo orden. Esas 7 son las teclas blancas.");
-_a("M1","3. Naturales","¿En qué orden se repiten?","Siempre igual: Do, Re, Mi, Fa, Sol, La, Si, Do, Re, Mi... Nunca cambia el orden.");
-_a("M1","3. Naturales","¿Qué nota va después de Si?","Va Do otra vez, pero más agudo. Después de Si siempre viene Do.");
-_a("M1","3. Naturales","¿Relación notas naturales y teclas blancas?","Las naturales SON las blancas. Cada tecla blanca es una nota natural.");
-_a("M1","3. Naturales","¿Por qué una nota aparece en varias zonas?","Porque hay muchos Do, muchos Re, en grave, medio y agudo. Es la misma nota, solo cambia la altura.");
-_a("M1","3. Naturales","¿Mismo nombre pero distinta altura?","Sí. Es el mismo Do, uno grave y otro agudo. Como la misma voz grave y aguda.");
-_a("M1","3. Naturales","¿Cómo identifico las blancas sin memorizar todo?","Ubicas el Do con el grupo de 2 negras y de ahí cuentas Do, Re, Mi... Solo buscas el Do.");
-_a("M1","3. Naturales","¿Ejercicio para reconocer las 7 notas?","Toca todos los Do de izquierda a derecha, luego todos los Re, luego todos los Mi. Así te aprendes dónde está cada nota.");
-_a("M1","3. Naturales","¿Por qué aprender ubicación antes de acordes?","Porque un acorde está formado por notas. Si no sabes dónde está Do, Mi y Sol, no puedes formar Do mayor.");
-_a("M1","4. Sostenidos","¿Qué es un sostenido?","Es el símbolo #. Sube la nota un semitono, a la tecla de al lado a la derecha. Do + # = Do#.");
-_a("M1","4. Sostenidos","¿Qué es un bemol?","Es el símbolo b. Baja la nota un semitono, a la tecla de al lado a la izquierda. Mi + b = Mib.");
-_a("M1","4. Sostenidos","¿Qué hace un sostenido?","Sube a la tecla de al lado a la derecha. Do + # = Do#.");
-_a("M1","4. Sostenidos","¿Qué hace un bemol?","Baja a la tecla de al lado a la izquierda. Mi + b = Mib.");
-_a("M1","4. Sostenidos","¿Qué tecla es Do#?","La negra justo después de Do, a la derecha. Es la primera negra del grupo de 2 negras.");
-_a("M1","4. Sostenidos","¿Qué tecla es Reb?","La misma negra de antes. Esa tecla es Do# y también Reb. Si llegas subiendo es Do#, si llegas bajando es Reb.");
-_a("M1","4. Sostenidos","¿Por qué una tecla tiene dos nombres?","Porque puedes llegar subiendo desde Do o bajando desde Re. Misma tecla, dos nombres.");
-_a("M1","4. Sostenidos","¿Qué son notas enarmónicas?","Que suenan igual pero se escriben diferente. Como Do# y Reb.");
-_a("M1","4. Sostenidos","¿Todas las negras tienen dos nombres?","Sí, casi todas. Cada negra tiene un nombre con # y otro con b.");
-_a("M1","4. Sostenidos","¿Cómo reconozco # y b en el teclado?","# es la negra a la derecha de la blanca. b es la negra a la izquierda de la blanca.");
-_a("M1","5. Escala","¿Qué es una escala?","Un conjunto de notas en orden, subiendo o bajando. Como una escalera de notas. Te dice qué notas usar para que suene bien.");
-_a("M1","5. Escala","¿Para qué sirve para melodías y acordes?","Para saber qué notas usar para que suene bien. Si usas las de la escala, no suenas raro.");
-_a("M1","5. Escala","¿Ascendente y descendente?","Ascendente sube, grave a agudo. Descendente baja, agudo a grave.");
-_a("M1","5. Escala","¿Cómo se construye con tonos y semitonos?","Siguiendo una fórmula. La mayor es: Tono, Tono, Semitono, Tono, Tono, Tono, Semitono.");
-_a("M1","5. Escala","¿Qué es un semitono?","La distancia más chiquita, de una tecla a la de al lado. De Do a Do# hay un semitono.");
-_a("M1","5. Escala","¿Qué es un tono?","Dos semitonos juntos. De Do a Re hay un tono, porque pasas por Do#.");
-_a("M1","5. Escala","¿Cuántos semitonos forman un tono?","Dos. Siempre. Un tono es igual a dos semitonos.");
-_a("M1","5. Escala","¿Distancia entre dos teclas consecutivas?","Un semitono. Siempre. De una tecla a la de al lado, sea blanca o negra.");
-_a("M1","5. Escala","¿Entre qué naturales no hay negra?","Entre Mi-Fa y entre Si-Do. Van pegadas, sin negra en medio.");
-_a("M1","5. Escala","¿Por qué Mi y Fa están a un semitono?","Porque entre ellos no hay negra. Van pegadas. Lo mismo pasa con Si y Do.");
-_a("M1","5. Escala","¿Por qué Si y Do están a un semitono?","Por lo mismo, no hay negra entre ellos. Van pegadas.");
-_a("M1","5. Escala","¿Cómo ayuda esto para escalas y acordes?","Porque escalas y acordes se construyen con tonos y semitonos. Si sabes eso, puedes construir cualquiera.");
-_a("M1","5. Escala","¿Qué tiene la escala mayor?","Suena alegre. Es la escala normal, la de Do.");
-_a("M1","5. Escala","¿Fórmula de la escala mayor?","Tono, Tono, Semitono, Tono, Tono, Tono, Semitono. Esa fórmula no cambia nunca.");
-_a("M1","5. Escala","¿Cómo se construye Do mayor?","Empiezas en Do y sigues la fórmula solo con blancas: Do, Re, Mi, Fa, Sol, La, Si, Do.");
-_a("M1","5. Escala","¿Cómo construyo una mayor desde otra nota?","Empiezas en esa nota y aplicas la misma fórmula. En Re: Re, Mi, Fa#, Sol, La, Si, Do#, Re.");
-_a("M1","5. Escala","¿Qué sensación da la mayor?","Alegre, brillante, como de día.");
-_a("M1","5. Escala","¿Qué acordes salen de la escala mayor?","Si usas solo sus notas, te salen los acordes que suenan bien juntos.");
-_a("M1","5. Escala","¿Por qué la mayor es referencia?","Porque de ella se entienden todas las demás escalas y acordes.");
-_a("M1","5. Escala","¿Cómo transporto una mayor a otra tonalidad?","Usas la misma fórmula pero empezando en otra nota. La fórmula no cambia, solo cambia la tónica.");
-_a("M1","6. Grados","¿Qué es la tónica?","La nota principal, la primera. En Do mayor, la tónica es Do. Es el grado 1. Es la casa.");
-_a("M1","6. Grados","¿Qué significa que una escala tenga 7 grados?","Que tiene 7 notas diferentes. 1=Do, 2=Re, 3=Mi, 4=Fa, 5=Sol, 6=La, 7=Si. El 8 es otra vez el 1 pero más agudo.");
-_a("M1","6. Grados","¿Cómo encuentro la octava de la inicial?","Cuentas 8 notas desde la tónica. De Do a Do.");
-_a("M1","6. Grados","¿Qué significa numerar los grados con números romanos?","Es otra forma de escribir los grados: I, II, III, IV, V, VI, VII. I es Do, V es Sol.");
-_a("M1","6. Grados","¿Qué tiene la escala menor natural?","Suena triste, más suave. Fórmula: Tono, Semitono, Tono, Tono, Semitono, Tono, Tono.");
-_a("M1","6. Grados","¿Diferencia mayor y menor natural?","La mayor suena alegre, la menor suena triste. Cambian 3 notas.");
-_a("M1","6. Grados","¿Fórmula de la menor natural?","Tono, Semitono, Tono, Tono, Semitono, Tono, Tono.");
-_a("M1","6. Grados","¿Cómo se construye La menor natural?","Empiezas en La y sigues su fórmula solo con blancas: La, Si, Do, Re, Mi, Fa, Sol, La.");
-_a("M1","6. Grados","¿Relación Do mayor y La menor?","Tienen las mismas notas, solo que una empieza en Do y otra en La. Por eso se llaman relativas.");
-_a("M1","6. Grados","¿Qué son tonalidades relativas?","Que comparten las mismas notas, solo cambia la tónica. Do mayor y La menor son relativas.");
-_a("M1","7. Acordes","¿Qué es un acorde?","Un conjunto formado por tres notas que suenan juntas. Do mayor es Do - Mi - Sol.");
-_a("M1","7. Acordes","¿Diferencia tocar notas por separado y juntas como acorde?","Por separado es melodía. Juntas es acorde.");
-_a("M1","7. Acordes","¿Qué es una tríada?","Un acorde de 3 notas. Es el acorde más básico.");
-_a("M1","7. Acordes","¿Cuántas notas forman una tríada?","3 notas diferentes.");
-_a("M1","7. Acordes","¿Qué significa construir apilando terceras?","Vas saltando de 2 en 2. Do (1), saltas Re, llegas a Mi (3), saltas Fa, llegas a Sol (5). Así sale 1-3-5.");
-_a("M1","7. Acordes","¿Qué es la fundamental?","Es el grado 1. La nota que le da el nombre al acorde. En Do mayor, la fundamental es Do.");
-_a("M1","7. Acordes","¿Qué es la tercera?","Es el grado 3. La que dice si es mayor o menor. En Do mayor, la tercera es Mi.");
-_a("M1","7. Acordes","¿Qué es la quinta?","Es el grado 5. La que le da fuerza. En Do mayor, la quinta es Sol.");
-_a("M1","7. Acordes","¿Cómo localizo 1, 3 y 5 en el teclado?","Ubicas Do (1), cuentas 2 y llegas a Mi (3), cuentas 2 y llegas a Sol (5).");
-_a("M1","7. Acordes","¿Por qué la combinación de intervalos determina el tipo?","Porque si la tercera es mayor suena alegre, si es menor suena triste. La tercera manda.");
-_a("M1","7. Acordes","¿Cómo se construye un acorde mayor?","Con 1 - 3 mayor - 5. Ejemplo: Do - Mi - Sol = C.");
-_a("M1","7. Acordes","¿Cómo se construye un acorde menor?","Con 1 - 3 menor - 5. Ejemplo: Do - Mib - Sol = Cm. La tercera baja un semitono.");
-_a("M1","7. Acordes","¿Distancia fundamental a tercera en mayor?","2 tonos. De Do a Mi hay 2 tonos.");
-_a("M1","7. Acordes","¿Distancia fundamental a tercera en menor?","1 tono y medio. De Do a Mib hay 1 tono y medio.");
-_a("M1","7. Acordes","¿Diferencia tercera mayor y menor?","La mayor es más abierta, suena alegre. La menor es más cerrada, suena triste. Solo cambia un semitono.");
-_a("M1","7. Acordes","¿Qué notas forman Do mayor?","Do - Mi - Sol. Grados 1-3-5.");
-_a("M1","7. Acordes","¿Qué notas forman Do menor?","Do - Mib - Sol. Grados 1-3 menor-5.");
-_a("M1","7. Acordes","¿Qué cambia al convertir mayor en menor?","Solo bajas la tercera un semitono. Mi baja a Mib.");
-_a("M1","7. Acordes","¿Cómo construyo mayores y menores desde cualquier nota?","Tomas esa nota como 1, cuentas su 3 y su 5. Si la 3 es mayor, es mayor. Si la bajas, es menor.");
-_a("M1","7. Acordes","¿Cómo influye la tercera en el carácter?","Mucho. La tercera dice si suena alegre o triste.");
-_a("M1","7. Acordes","¿Qué es un acorde disminuido?","Es 1 - 3 menor - 5 disminuida. Do - Mib - Solb. Suena tenso, como que quiere resolver.");
-_a("M1","7. Acordes","¿Qué es un acorde aumentado?","Es 1 - 3 mayor - 5 aumentada. Do - Mi - Sol#. Suena raro, como de sueño.");
-_a("M1","7. Acordes","¿Diferencia mayor, menor, disminuida y aumentada?","Mayor: 1-3-5 alegre. Menor: 1-3b-5 triste. Disminuida: 1-3b-5b tensa. Aumentada: 1-3-5# extraña.");
-_a("M1","7. Acordes","¿Qué intervalos forman la disminuida?","Tercera menor + quinta disminuida. 1-3b-5b.");
-_a("M1","7. Acordes","¿Qué intervalos forman la aumentada?","Tercera mayor + quinta aumentada. 1-3-5#.");
-_a("M1","7. Acordes","¿Qué es la posición fundamental?","Cuando el 1 está abajo. Do abajo, Mi en medio, Sol arriba. 1-3-5 en orden.");
-_a("M1","7. Acordes","¿Qué es la primera inversión?","Cuando el 3 está abajo. Mi abajo, Sol en medio, Do arriba. 3-5-1.");
-_a("M1","7. Acordes","¿Qué es la segunda inversión?","Cuando el 5 está abajo. Sol abajo, Do en medio, Mi arriba. 5-1-3.");
-_a("M1","7. Acordes","¿Qué nota queda en el bajo en cada inversión?","Fundamental: 1 abajo. Primera: 3 abajo. Segunda: 5 abajo.");
-_a("M1","7. Acordes","¿Cambia de nombre cuando se invierte?","No. Sigue siendo el mismo acorde. Solo cambia qué nota está abajo.");
-_a("M1","7. Acordes","¿Diferencia cambiar inversión y cambiar tonalidad?","Inversión es cambiar el orden, sigue siendo el mismo acorde. Cambiar tonalidad es cambiar de Do a Re, ya es otro acorde.");
-_a("M1","7. Acordes","¿Cómo reconozco una inversión mirando las notas?","Mira cuál está abajo. Si abajo está el 1 es fundamental. Si está el 3 es primera. Si está el 5 es segunda.");
-_a("M1","7. Acordes","¿Por qué las inversiones ayudan a mover menos la mano?","Porque no tienes que saltar tanto. Cambias el orden y tu mano se mueve poquito.");
-_a("M1","7. Acordes","¿Cómo elijo una inversión que conecte suave?","Busca la que deje tu mano cerca del acorde anterior. Que no tengas que saltar.");
-_a("M1","7. Acordes","¿Diferencia sonora entre posiciones del mismo acorde?","Suena un poquito diferente, más grave o más agudo, pero sigue siendo el mismo acorde.");
-_a("M1","7. Acordes","¿Qué es 1-3-5?","Acorde completo. Do - Mi - Sol = C.");
-_a("M1","7. Acordes","¿Qué es 1-5-8?","Sin tercera, más fuerte. Do - Sol - Do. No dice si es mayor o menor.");
-_a("M1","7. Acordes","¿Qué es 1-5?","Solo fundamental y quinta. Do - Sol. Para acompañar rápido.");
-_a("M1","7. Acordes","¿Qué es 1-8?","Octava. Do - Do. Misma nota más aguda. Para darle fuerza al bajo.");
-// M2 101-200
-_a("M2","8. Cifrado","¿Qué es el cifrado americano?","Nombrar acordes con letras y símbolos. C es Do mayor, Cm es Do menor. Es la forma rápida de escribir acordes.");
-_a("M2","8. Cifrado","¿Qué letra representa cada nota?","C=Do, D=Re, E=Mi, F=Fa, G=Sol, A=La, B=Si.");
-_a("M2","8. Cifrado","¿Qué significa la letra C como acorde?","Que toques Do mayor: Do - Mi - Sol. La letra sola ya es mayor.");
-_a("M2","8. Cifrado","¿Cómo se indica que es menor?","Con una m chiquita. Cm = Do menor. C = mayor, Cm = menor.");
-_a("M2","8. Cifrado","¿Diferencia C y Cm?","C es Do - Mi - Sol, alegre. Cm es Do - Mib - Sol, triste. Solo cambia la tercera.");
-_a("M2","8. Cifrado","¿Qué significa # dentro de un cifrado?","Que la nota sube. C# es Do#. F# es Fa#.");
-_a("M2","8. Cifrado","¿Qué información da un número junto al acorde?","Que lleva una nota extra. C7 lleva la séptima. C9 lleva la novena.");
-_a("M2","8. Cifrado","¿Qué significa una barra entre dos notas?","Que abajo va otra nota. C/E significa acorde de Do, pero abajo va Mi. Es el bajo.");
-_a("M2","8. Cifrado","¿Por qué es útil leer cifrados?","Porque así tocas cualquier canción moderna sin partitura. Ves C, G, Am, F y ya sabes qué tocar.");
-_a("M2","8. Cifrado","¿Cómo paso de cifrado a teclas?","Lees la letra, esa es tu 1. Buscas su 3 y su 5. C = Do, busca Mi y Sol.");
-_a("M2","9. Tonalidad","¿Qué significa armonizar una escala?","Formar un acorde en cada grado de la escala. En Do mayor, en Do haces C, en Re haces Dm, y así.");
-_a("M2","9. Tonalidad","¿Cómo se construye un acorde en cada grado?","Tomas ese grado como 1 y haces 1-3-5 con las notas de la escala. Sin salirte de la escala.");
-_a("M2","9. Tonalidad","¿Qué tríadas salen en una escala mayor?","Mayor, menor, menor, mayor, mayor, menor, disminuido. En Do: C, Dm, Em, F, G, Am, Bdim.");
-_a("M2","9. Tonalidad","¿Qué es numerar grados con romanos?","I, II, III, IV, V, VI, VII. I es Do, IV es Fa, V es Sol.");
-_a("M2","9. Tonalidad","¿Diferencia grado mayor, menor y disminuido?","Mayor suena alegre, menor triste, disminuido tenso.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del primer grado?","El I. Es el principal, el de reposo. En Do mayor es C.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del cuarto grado?","El IV. En Do es F. Suena como que va a otro lado, pero suave.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del quinto grado?","El V. En Do es G. Suena con tensión, quiere volver al I.");
-_a("M2","9. Tonalidad","¿Cómo identifico los acordes de una tonalidad?","Si todas sus notas están en la escala, pertenece. Si tiene una nota fuera, no pertenece.");
-_a("M2","9. Tonalidad","¿Por qué conocer los acordes de una tonalidad facilita acompañar?","Porque ya sabes qué acordes puedes usar sin que suene raro. No tienes que adivinar.");
-_a("M2","10. Progresiones","¿Qué es una progresión?","Un conjunto de acordes en orden. Como una frase. Ejemplo: C - G - Am - F.");
-_a("M2","10. Progresiones","¿Qué significa que los acordes tengan orden?","Que no van por poner. Van en un orden que suena bien, como una historia.");
-_a("M2","10. Progresiones","¿Qué es una progresión de 4 acordes?","La más usada. 4 acordes que se repiten. C - G - Am - F. Con esa tocas muchas canciones.");
-_a("M2","10. Progresiones","¿Cómo reconozco el acorde de reposo?","Es el que suena a final, a descanso. Normalmente es el I. En Do, es C.");
-_a("M2","10. Progresiones","¿Qué sensación da una progresión que termina en tónica?","De que ya terminó, de descanso. Como llegar a casa.");
-_a("M2","10. Progresiones","¿Qué es una cadencia?","El final de una progresión. Es como el punto final de una frase.");
-_a("M2","10. Progresiones","¿Diferencia progresión estable y con expectativa?","Estable suena a que ya terminó. Con expectativa suena a que falta algo, quiere seguir.");
-_a("M2","10. Progresiones","¿Cómo creo una progresión sencilla con grados?","Usa I - V - VI - IV. En Do: C - G - Am - F.");
-_a("M2","10. Progresiones","¿Por qué la misma progresión aparece en muchas canciones?","Porque esa combinación suena bien. Muchos usan la misma base y cambian la melodía.");
-_a("M2","10. Progresiones","¿Cómo varío una progresión sin perder su idea?","Cambias un acorde por otro del mismo grado o inviertes uno. La idea sigue, pero suena diferente.");
-_a("M2","11. Funciones","¿Qué significa función de tónica?","Que es el acorde de reposo, de casa. Es el I. Ahí descansas.");
-_a("M2","11. Funciones","¿Qué significa función de subdominante o predominante?","Que es el acorde que prepara. Es el IV. Te lleva hacia el V.");
-_a("M2","11. Funciones","¿Qué significa función de dominante?","Que es el acorde de tensión. Es el V. Quiere resolver al I.");
-_a("M2","11. Funciones","¿Relación funciones y reposo o tensión?","Tónica = reposo. Subdominante = camino. Dominante = tensión. Tónica otra vez = reposo.");
-_a("M2","11. Funciones","¿Por qué el quinto grado genera deseo de resolver?","Porque suena tenso, incompleto. Tu oído quiere que vuelva al I.");
-_a("M2","11. Funciones","¿Qué es una resolución?","Cuando el V va al I. G va a C. Es como soltar la tensión.");
-_a("M2","11. Funciones","¿Diferencia cadencia auténtica y plagal?","Auténtica es V - I. G a C. Suena fuerte, final. Plagal es IV - I. F a C. Suena suave, como de iglesia.");
-_a("M2","11. Funciones","¿Qué es una cadencia rota o engañosa?","Cuando esperas que vaya a I, pero va a otro, como a VI. V - VI. Te engaña, no termina.");
-_a("M2","11. Funciones","¿Cómo reconozco una función escuchando?","Si suena a descanso, es tónica. Si suena a tensión, es dominante. Si suena en medio, es subdominante.");
-_a("M2","11. Funciones","¿Cómo uso funciones para crear progresión coherente?","Empiezas en tónica, vas a subdominante, luego a dominante y vuelves a tónica. I - IV - V - I.");
-_a("M2","12. Acompañar","¿Qué hace la mano izquierda al acompañar?","Normalmente el bajo. Toca la fundamental, el 1. Le da peso a la canción.");
-_a("M2","12. Acompañar","¿Qué hace la mano derecha?","Normalmente el acorde. Toca 1-3-5 o 1-5-8. Le da el color.");
-_a("M2","12. Acompañar","¿Qué es tocar la fundamental en el bajo?","Tocar solo el 1 con la izquierda. En C, tocas Do grave. Simple y suena bien.");
-_a("M2","12. Acompañar","¿Diferencia tocar acorde completo y solo su bajo?","Completo suena lleno. Solo bajo suena vacío pero deja espacio para cantar.");
-_a("M2","12. Acompañar","¿Cómo combino nota grave con acorde en medio?","Izquierda toca Do grave, derecha toca Mi - Sol en medio. Así suena completo sin chocar.");
-_a("M2","12. Acompañar","¿Qué es un patrón de acompañamiento?","Una forma de tocar que repites. Por ejemplo: bajo, acorde, acorde, acorde.");
-_a("M2","12. Acompañar","¿Cómo mantengo el pulso mientras cambio acordes?","Cambiando justo en el 1, sin apurarte. Mueve el pie al pulso y cambia en el tiempo.");
-_a("M2","12. Acompañar","¿Qué es un acompañamiento arpegiado?","Tocar las notas del acorde una por una, no juntas. Do, Mi, Sol, Mi, Do... Suena más suave.");
-_a("M2","12. Acompañar","¿Diferencia bloqueado y desplegado?","Bloqueado es todas juntas. Desplegado es una por una, arpegiado. Bloqueado suena fuerte, desplegado suena suave.");
-_a("M2","12. Acompañar","¿Cómo adapto el acompañamiento a la energía?","Si es suave, tocas suave y arpegiado. Si es con energía, tocas bloqueado y fuerte.");
-_a("M2","13. Ritmos","¿Qué caracteriza un acompañamiento de balada?","Lento, suave, arpegiado. Con mucho espacio. No corre.");
-_a("M2","13. Ritmos","¿Diferencia balada y pop rítmico?","Balada es lenta y suave. Pop rítmico es más rápido, más marcado, con más pulso.");
-_a("M2","13. Ritmos","¿Qué es un patrón de octavas en la izquierda?","Tocar 1 y 8 juntos en la izquierda. Do grave y Do agudo. Le da fuerza.");
-_a("M2","13. Ritmos","¿Qué es un patrón de bajo y acorde?","Izquierda toca bajo, derecha toca acorde. Bajo, acorde, bajo, acorde. Es el más usado.");
-_a("M2","13. Ritmos","¿Cómo creo un acompañamiento suave para adoración?","Lento, con Pad, con acordes arpegiados, sin golpear. Que deje respirar.");
-_a("M2","13. Ritmos","¿Qué elementos rítmicos dan movimiento a una progresión sencilla?","Hacer el bajo en el 1 y el acorde en el 2 y 3, o hacer silencios. No tocar siempre igual.");
-_a("M2","13. Ritmos","¿Cómo influye la subdivisión del pulso?","Si divides el pulso en 2, suena normal. Si lo divides en 4, suena más movido.");
-_a("M2","13. Ritmos","¿Qué es la síncopa?","Tocar fuera del pulso fuerte. Tocas un poquito antes o después del 1. Suena con groove.");
-_a("M2","13. Ritmos","¿Cómo uso silencios para que respire?","No toques todo el tiempo. Deja un tiempo en silencio. Así la canción respira y no cansa.");
-_a("M2","13. Ritmos","¿Cómo adapto los mismos acordes a distintos estilos?","Con el ritmo. C - G - Am - F en balada suena suave. Los mismos en pop suenan con más pulso.");
-_a("M2","14. Conducción","¿Qué significa conducir las voces?","Mover cada nota del acorde con cuidado, sin saltos grandes. Que cada nota vaya suave a la siguiente.");
-_a("M2","14. Conducción","¿Qué es el movimiento mínimo?","Mover lo menos posible entre un acorde y otro. Si puedes dejar una nota igual, la dejas.");
-_a("M2","14. Conducción","¿Por qué mantener notas comunes?","Porque suena más suave. Si C y Am comparten Mi, dejas Mi quieto y solo mueves las demás.");
-_a("M2","14. Conducción","¿Diferencia mover todas y mover solo algunas?","Mover todas suena a salto. Mover solo algunas suena suave, conectado.");
-_a("M2","14. Conducción","¿Cómo influye la inversión en la conexión?","Mucho. Con inversión puedes dejar tu mano cerca. De C a F, si usas inversión, no saltas tanto.");
-_a("M2","14. Conducción","¿Qué es una nota común?","Una nota que tienen dos acordes. C y Am comparten Mi y Do.");
-_a("M2","14. Conducción","¿Qué es movimiento por grado conjunto?","Mover la nota a la de al lado. De Mi a Fa, no de Mi a Sol. Pasito, no salto.");
-_a("M2","14. Conducción","¿Cómo evito saltos innecesarios?","Usando inversiones y dejando notas comunes quietas. No muevas todo si no hace falta.");
-_a("M2","14. Conducción","¿Relación conducción y acompañamiento fluido?","Si conduces bien, tu acompañamiento suena fluido, profesional. Si no, suena a saltos.");
-_a("M2","14. Conducción","¿Cómo analizo y mejoro la conexión?","Toca la progresión lento y mira: ¿qué nota se repite? Déjala. ¿Qué nota salta mucho? Búscale inversión.");
-_a("M2","15. Séptimas","¿Qué es un acorde de séptima?","Una tríada + la séptima. Es 1-3-5-7. Tiene 4 notas. Suena más completo, más moderno.");
-_a("M2","15. Séptimas","¿Qué nota se añade a la tríada para séptima?","El grado 7. A C le agregas Si y tienes Cmaj7: Do-Mi-Sol-Si.");
-_a("M2","15. Séptimas","¿Diferencia séptima mayor y menor?","Mayor es 7 natural, Si. Menor es 7 bajada, Sib. Cmaj7 lleva Si, C7 lleva Sib.");
-_a("M2","15. Séptimas","¿Cómo se construye maj7?","1-3-5-7 mayor. Do-Mi-Sol-Si = Cmaj7. Suena suave, bonito.");
-_a("M2","15. Séptimas","¿Cómo se construye m7?","1-3 menor-5-7 menor. Do-Mib-Sol-Sib = Cm7. Suena suave pero triste.");
-_a("M2","15. Séptimas","¿Qué notas forman dominante 7?","1-3 mayor-5-7 menor. Do-Mi-Sol-Sib = C7. Suena con tensión, quiere resolver.");
-_a("M2","15. Séptimas","¿Qué es un acorde semidisminuido?","1-3 menor-5 disminuida-7 menor. Do-Mib-Solb-Sib = Cm7b5. Suena muy tenso.");
-_a("M2","15. Séptimas","¿Qué es un acorde disminuido de séptima?","1-3 menor-5 disminuida-7 disminuida. Do-Mib-Solb-Sibb. Suena aún más tenso.");
-_a("M2","15. Séptimas","¿Diferencia sonora maj7, m7 y 7?","Maj7 suave y bonito. M7 suave y triste. 7 tenso, con ganas de resolver.");
-_a("M2","15. Séptimas","¿Cómo incorporo séptimas a una progresión sencilla?","Cambia C por Cmaj7, Am por Am7, G por G7. La misma progresión, pero suena más moderna.");
-_a("M2","16. Extensiones","¿Qué es una extensión?","Una nota extra arriba del acorde, después del 7. 9, 11, 13. Le da color.");
-_a("M2","16. Extensiones","¿Qué significan 9, 11 y 13 en cifrado?","9 es la segunda una octava arriba. 11 es la cuarta una octava arriba. 13 es la sexta una octava arriba.");
-_a("M2","16. Extensiones","¿Diferencia nota de acorde y extensión?","Nota de acorde es 1-3-5-7, lo básico. Extensión es lo de arriba, 9-11-13, lo que le da color.");
-_a("M2","16. Extensiones","¿Qué es una novena mayor?","El grado 2 una octava arriba. En Do, Re arriba. Suena bonito, abierto.");
-_a("M2","16. Extensiones","¿Qué es una oncena?","El grado 4 una octava arriba. En Do, Fa arriba.");
-_a("M2","16. Extensiones","¿Qué es una trecena?","El grado 6 una octava arriba. En Do, La arriba.");
-_a("M2","16. Extensiones","¿Diferencia añadir novena y usar add9?","Añadir novena en un acorde con 7 es C9: lleva 7 y 9. Add9 es sin 7: Cadd9 es Do-Mi-Sol-Re, sin Sib.");
-_a("M2","16. Extensiones","¿Qué significa maj9?","Que lleva maj7 + 9. Cmaj9 = Do-Mi-Sol-Si-Re. Suena muy bonito.");
-_a("M2","16. Extensiones","¿Qué significa m9?","Que lleva m7 + 9. Cm9 = Do-Mib-Sol-Sib-Re. Suave y triste, pero con color.");
-_a("M2","16. Extensiones","¿Cómo añado extensiones sin perder claridad?","No pongas todas. Pon una o dos. Si pones muchas, suena sucio. Menos es más.");
-_a("M2","17. Suspendidos","¿Qué es un acorde sus2?","Es 1-2-5. En vez de 3, lleva 2. C sus2 = Do-Re-Sol. Suena abierto, sin decir si es mayor o menor.");
-_a("M2","17. Suspendidos","¿Qué es un acorde sus4?","Es 1-4-5. En vez de 3, lleva 4. C sus4 = Do-Fa-Sol. Suena como que quiere resolver al 3.");
-_a("M2","17. Suspendidos","¿Diferencia suspendido y mayor o menor?","Suspendido no tiene 3, por eso no sabes si es mayor o menor. Mayor y menor sí tienen 3.");
-_a("M2","17. Suspendidos","¿Qué significa add9?","Que agregas la 9 sin el 7. Cadd9 = Do-Mi-Sol-Re.");
-_a("M2","17. Suspendidos","¿Diferencia add9 y 9?","Add9 no lleva 7. 9 sí lleva 7. Cadd9 no tiene Sib, C9 sí tiene Sib.");
-_a("M2","17. Suspendidos","¿Qué es un acorde con quinta aumentada?","Que la 5 sube. C+ = Do-Mi-Sol#. Suena extraño, tenso.");
-_a("M2","17. Suspendidos","¿Qué significa b5?","Que la 5 baja. C7b5 = Do-Mi-Solb-Sib.");
-_a("M2","17. Suspendidos","¿Qué significa #5?","Que la 5 sube. C7#5 = Do-Mi-Sol#-Sib.");
-_a("M2","17. Suspendidos","¿Qué es una alteración en un dominante?","Que cambias la 5 o la 9. Por ejemplo, C7b9, C7#9. Le da más tensión.");
-_a("M2","17. Suspendidos","¿Cómo cambian las tensiones el color?","Mucho. Una tensión hace que suene más tenso, con más ganas de resolver. Sin tensión suena más tranquilo.");
-// M3 201-300
-_a("M3","18. Voicings","¿Qué significa tocar un acorde con una nota distinta en el bajo?","Que abajo no va el 1. Por ejemplo, C/E: acorde de Do, pero abajo va Mi.");
-_a("M3","18. Voicings","¿Cómo se interpreta C/E?","Lees: acorde de Do, bajo en Mi. Derecha toca Do-Mi-Sol, izquierda toca Mi grave.");
-_a("M3","18. Voicings","¿Diferencia inversión y acorde con bajo ajeno?","Inversión es cuando el bajo es 3 o 5 del mismo acorde. Bajo ajeno es cuando el bajo ni siquiera es del acorde.");
-_a("M3","18. Voicings","¿Qué es un voicing?","La forma en que repartes las notas del acorde en el teclado. Mismo acorde, diferente orden y posición.");
-_a("M3","18. Voicings","¿Diferencia estructura y distribución?","Estructura es qué notas lleva: Do-Mi-Sol. Distribución es dónde las pones.");
-_a("M3","18. Voicings","¿Qué es un voicing cerrado?","Las notas juntas, pegadas. Do-Mi-Sol juntas. Suena compacto.");
-_a("M3","18. Voicings","¿Qué es un voicing abierto?","Las notas separadas. Do grave, Sol en medio, Mi arriba. Suena más amplio.");
-_a("M3","18. Voicings","¿Cómo distribuyo las notas entre ambas manos?","Izquierda el bajo y un poquito, derecha el resto. Izquierda Do grave, derecha Mi-Sol-Si.");
-_a("M3","18. Voicings","¿Qué son las notas guía?","Son la 3 y la 7. Son las que dicen si es mayor o menor, y si es tenso o no.");
-_a("M3","18. Voicings","¿Cómo creo voicings amplios sin que suene confuso?","No pongas muchas notas juntas abajo. Abajo pocas, arriba más.");
-_a("M3","19. Dominantes","¿Qué es un acorde dominante?","El V, el que tiene tensión y quiere resolver al I. En Do, G es dominante.");
-_a("M3","19. Dominantes","¿Qué es un dominante secundario?","Un dominante que no va al I, va a otro acorde. Por ejemplo, A7 va a Dm.");
-_a("M3","19. Dominantes","¿Por qué un dominante secundario dirige a otro acorde?","Porque hace que ese otro acorde suene como si fuera el I por un momento.");
-_a("M3","19. Dominantes","¿Cómo reconozco la resolución de un dominante secundario?","Mira a dónde va. Si A7 va a Dm, A7 era dominante de Dm.");
-_a("M3","19. Dominantes","¿Qué es un acorde de paso?","Un acorde que pones entre dos acordes principales para conectar. Es el puente.");
-_a("M3","19. Dominantes","¿Diferencia diatónico y cromático de paso?","Diatónico usa notas de la escala. Cromático usa notas fuera, con # o b.");
-_a("M3","19. Dominantes","¿Qué es un acorde disminuido de paso?","Un acorde disminuido que pones entre dos acordes para conectar. Entre C y Dm pones C#dim.");
-_a("M3","19. Dominantes","¿Cómo conecta un acorde de paso dos principales?","Se pone en medio y hace que el cambio no sea brusco. Es como un escalón.");
-_a("M3","19. Dominantes","¿Qué riesgos hay si pones muchos de paso?","Que se pierde la idea principal. Menos es más.");
-_a("M3","19. Dominantes","¿Cómo enriquezco una progresión sin perder su dirección?","Pones uno o dos de paso, no todos. La progresión sigue siendo C-G-Am-F.");
-_a("M3","20. Intercambio","¿Qué significa tomar prestado un acorde de otra escala paralela?","Que estás en Do mayor y tomas un acorde de Do menor. Por ejemplo, tomas Ab de Do menor.");
-_a("M3","20. Intercambio","¿Diferencia relativas y paralelas?","Relativas comparten notas: Do mayor y La menor. Paralelas comparten tónica: Do mayor y Do menor.");
-_a("M3","20. Intercambio","¿Qué es el intercambio modal?","Usar acordes de la paralela. Estás en mayor y usas acordes de menor, o al revés.");
-_a("M3","20. Intercambio","¿Qué acordes se toman prestados de la menor paralela?","Normalmente bVI, bVII, iv. En Do mayor, tomas Ab, Bb, Fm de Do menor.");
-_a("M3","20. Intercambio","¿Qué efecto produce un acorde menor tomado de la mayor paralela?","Suena más triste, más oscuro, en medio de algo alegre. Le da emoción.");
-_a("M3","20. Intercambio","¿Qué es una mezcla entre modos mayor y menor?","Usar los dos juntos. Un rato mayor, un rato menor. Como mezclar alegre y triste.");
-_a("M3","20. Intercambio","¿Cómo reconozco un acorde prestado?","Si tiene una nota fuera de tu escala, es prestado. En Do mayor, si ves Ab, es prestado.");
-_a("M3","20. Intercambio","¿Diferencia intercambio modal y modulación?","Intercambio es tomar un acorde prestado, sigues en la misma tonalidad. Modulación es cambiar de tonalidad completa.");
-_a("M3","20. Intercambio","¿Cómo uso prestados sin perder el centro?","Usa uno o dos, y vuelve rápido al I. Si usas muchos, ya te cambiaste de tonalidad.");
-_a("M3","20. Intercambio","¿Qué función expresiva tiene en música actual?","Darle emoción. Muchas baladas y worship usan prestados para que suene más profundo.");
-_a("M3","21. Modos","¿Qué es un modo musical?","Es una escala con otro color, porque empieza en otro grado. Es como la misma escala, pero con otro centro.");
-_a("M3","21. Modos","¿Diferencia escala mayor y modo jónico?","Ninguna. Jónico ES la escala mayor. Es el mismo. Jónico = mayor.");
-_a("M3","21. Modos","¿Qué caracteriza al dórico?","Es como menor, pero con la 6 mayor. Suena menor, pero más brillante. Se usa mucho en jazz y worship.");
-_a("M3","21. Modos","¿Qué distingue al frigio?","Tiene la 2 bajada. Suena oscuro, español, flamenco. Muy tenso.");
-_a("M3","21. Modos","¿Qué sonido caracteriza al lidio?","Tiene la 4 aumentada. Suena brillante, como de sueño, como de película.");
-_a("M3","21. Modos","¿Diferencia mixolidio y escala mayor?","Mixolidio es como mayor, pero con la 7 bajada. Suena mayor, pero más relajado, más de rock.");
-_a("M3","21. Modos","¿Qué caracteriza al eólico?","Es la menor natural. Eólico = menor natural. Suena triste, normal.");
-_a("M3","21. Modos","¿Diferencia locrio y los demás?","Tiene la 5 disminuida. Suena muy tenso, inestable. Casi no se usa solo.");
-_a("M3","21. Modos","¿Cómo escucho el color de un modo manteniendo una nota central?","Toca siempre el mismo bajo, por ejemplo Do, y arriba toca cada modo. Vas a escuchar cómo cambia el color.");
-_a("M3","21. Modos","¿En qué estilos se usan los modos?","Dórico en jazz y worship. Mixolidio en rock. Lidio en música de película. Frigio en flamenco.");
-_a("M3","22. Modulación","¿Qué significa modular en una canción?","Cambiar de tonalidad en medio de la canción. Empezaste en Do y terminas en Re.");
-_a("M3","22. Modulación","¿Diferencia cambiar de acorde y cambiar de tonalidad?","Cambiar de acorde es pasar de C a G, sigues en Do. Cambiar de tonalidad es pasar de Do a Re, ya todo cambia.");
-_a("M3","22. Modulación","¿Qué es una tonalidad de destino?","A dónde vas. Si modulas de Do a Sol, Sol es tu destino. Es la nueva casa.");
-_a("M3","22. Modulación","¿Qué es un acorde pivote?","Un acorde que está en las dos tonalidades. Te sirve de puente. Por ejemplo, Am está en Do y en Sol.");
-_a("M3","22. Modulación","¿Cómo puede un acorde pertenecer a dos tonalidades?","Porque hay acordes que están en varias escalas. Am está en Do mayor y en Sol mayor.");
-_a("M3","22. Modulación","¿Qué es una modulación directa?","Cambiar de golpe, sin preparar. Terminas en Do y de repente empiezas en Re. Suena fuerte.");
-_a("M3","22. Modulación","¿Qué es una modulación preparada?","Cambiar con un acorde pivote y un dominante. Suena suave, no te das cuenta.");
-_a("M3","22. Modulación","¿Cómo reconozco que cambió de tonalidad?","Porque de repente todo suena más agudo o más grave, y el acorde de reposo ya no es el mismo.");
-_a("M3","22. Modulación","¿Qué recursos hay para hacer transición?","Usar acorde pivote, usar dominante del nuevo tono, o subir poco a poco.");
-_a("M3","22. Modulación","¿Cómo transporto una canción y conservo relaciones?","Si la canción era I-V-VI-IV en Do, en Re es D-A-Bm-G. Los grados son los mismos, solo cambia la tónica.");
-_a("M3","23. Oído","¿Cómo reconozco si un acorde suena mayor o menor?","Mayor suena alegre, abierto. Menor suena triste, cerrado. Escucha la tercera.");
-_a("M3","23. Oído","¿Cómo distingo tríada de séptima de oído?","La séptima suena más llena, más completa. La tríada suena más simple.");
-_a("M3","23. Oído","¿Qué significa identificar la fundamental de oído?","Escuchar cuál es el bajo, el 1. Si tocan C, el bajo es Do.");
-_a("M3","23. Oído","¿Cómo comparo dos intervalos escuchándolos?","Escucha si el segundo está más cerca o más lejos del primero. Segunda suena pegado, quinta suena abierta.");
-_a("M3","23. Oído","¿Qué es reconocer una progresión por función y no por nombres?","No decir C-G-Am-F, sino decir I-V-VI-IV. Así la puedes tocar en cualquier tono.");
-_a("M3","23. Oído","¿Cómo entreno el oído para detectar cambios de bajo?","Escucha solo el bajo, ignora lo demás. El bajo es el que más se mueve.");
-_a("M3","23. Oído","¿Qué significa reconocer una tonalidad de oído?","Escuchar cuál es el acorde de reposo. Donde descansa la canción, esa es la tonalidad.");
-_a("M3","23. Oído","¿Cómo compruebo en el piano una melodía que escucho?","La cantas, luego buscas nota por nota en el piano. Empiezas por la primera y vas buscando.");
-_a("M3","23. Oído","¿Qué ejercicios ayudan a relacionar lo que escucho con teclas?","Tocar un acorde, taparte los ojos y adivinar si es mayor o menor.");
-_a("M3","23. Oído","¿Cómo desarrollo el oído sin partituras?","Escuchando canciones y tratando de sacar los acordes de oído. No mirando, escuchando.");
-_a("M3","24. Improvisar","¿Qué significa improvisar?","Crear en el momento, sin tenerlo escrito. Como hablar sin leer. Tocas lo que te sale con las notas de la escala.");
-_a("M3","24. Improvisar","¿Cómo creo una melodía solo con notas de una escala?","Usas solo las notas de esa escala. En Do mayor, solo blancas. Así todo suena bien.");
-_a("M3","24. Improvisar","¿Qué relación debe haber entre melodía y acordes?","La melodía tiene que usar notas del acorde que está sonando. Si suena C, tu melodía usa Do, Mi, Sol.");
-_a("M3","24. Improvisar","¿Qué es una nota objetivo?","La nota a la que quieres llegar. Como el final de tu frase.");
-_a("M3","24. Improvisar","¿Cómo uso notas largas y cortas para dar forma?","Largas para descansar, cortas para moverte. Si todo es igual, aburre. Combina largas y cortas.");
-_a("M3","24. Improvisar","¿Qué es una frase musical?","Como una frase hablando. Tiene principio y final. No es tocar notas por tocar, es decir algo.");
-_a("M3","24. Improvisar","¿Cómo creo pregunta y respuesta melódica?","Tocas una frase que suena a pregunta, que queda en tensión. Luego tocas otra que suena a respuesta, que resuelve.");
-_a("M3","24. Improvisar","¿Qué función tienen las pausas?","Dejar respirar. Si tocas todo el tiempo, cansa. La pausa hace que lo que viene suene mejor.");
-_a("M3","24. Improvisar","¿Cómo uso la pentatónica sobre una progresión?","La pentatónica tiene 5 notas, no choca casi nunca. En Do mayor, usas Do, Re, Mi, Sol, La.");
-_a("M3","24. Improvisar","¿Cómo desarrollo una idea sin repetir siempre lo mismo?","Tomas una idea chiquita y la cambias poquito: la haces más aguda, más grave, más rápida, más lenta.");
-_a("M3","25. Rearmonizar","¿Qué significa rearmonizar?","Cambiar los acordes de una canción, sin cambiar la melodía. La melodía es la misma, los acordes son otros.");
-_a("M3","25. Rearmonizar","¿Diferencia cambiar melodía y cambiar armonía?","Cambiar melodía es cambiar lo que cantas. Cambiar armonía es cambiar lo que acompaña.");
-_a("M3","25. Rearmonizar","¿Cómo sustituyo un acorde por otro de función parecida?","Si el acorde era tónica, lo cambias por otro tónica. Por ejemplo, C por Am, los dos son tónica en Do.");
-_a("M3","25. Rearmonizar","¿Qué es una sustitución de acorde?","Cambiar un acorde por otro que suena parecido y cumple lo mismo. Como cambiar C por Em.");
-_a("M3","25. Rearmonizar","¿Qué es la sustitución por tritono?","Cambiar un dominante por otro que está a 6 semitonos. G7 por Db7. Suenan diferente pero resuelven igual.");
-_a("M3","25. Rearmonizar","¿Qué relación hay entre melodía y acordes que la acompañan?","La melodía tiene que estar en el acorde. Si la melodía es Mi, el acorde tiene que tener Mi. Si no, choca.");
-_a("M3","25. Rearmonizar","¿Cómo añado dominantes secundarios a una progresión conocida?","Antes de cada acorde, pones su dominante. Antes de Dm, pones A7. Así suena más interesante.");
-_a("M3","25. Rearmonizar","¿Cómo uso prestados para cambiar el color?","Tomas un acorde de la menor y lo pones en la mayor. En C, pones Ab. Suena más profundo.");
-_a("M3","25. Rearmonizar","¿Qué criterios me dicen si una rearmonización sigue funcionando?","Si la melodía sigue sonando bien y la canción se sigue reconociendo. Si suena raro, te pasaste.");
-_a("M3","25. Rearmonizar","¿Cómo creo una versión distinta sin perder la identidad?","Cambias algunos acordes, no todos. Dejas los principales y cambias los de en medio.");
-_a("M3","26. Arreglos","¿Cómo identifico la tonalidad de una canción?","Busca dónde descansa. El acorde donde termina y suena a final, esa es la tonalidad.");
-_a("M3","26. Arreglos","¿Cómo encuentro los acordes principales de oído?","Escucha el bajo. El bajo te dice el acorde. Sigue el bajo y ya tienes los acordes.");
-_a("M3","26. Arreglos","¿Qué analizo antes de crear un acompañamiento?","La tonalidad, los acordes, el ritmo y el estilo. Si es balada o pop, no acompañas igual.");
-_a("M3","26. Arreglos","¿Cómo simplifico una progresión compleja para tocarla?","Quitas las extensiones y los de paso. Te quedas con los principales: I, IV, V.");
-_a("M3","26. Arreglos","¿Cómo enriquezco después esa misma progresión?","Le agregas séptimas, extensiones, inversiones, prestados. La misma base, pero más bonita.");
-_a("M3","26. Arreglos","¿Qué es un arreglo para piano?","Tu versión de una canción para piano solo. Tú decides bajo, acordes, melodía, intro, final.");
-_a("M3","26. Arreglos","¿Diferencia acompañar y hacer versión instrumental?","Acompañar es tocar atrás de alguien que canta. Versión instrumental es tocar tú todo: melodía + bajo + acordes.");
-_a("M3","26. Arreglos","¿Cómo distribuyo melodía, bajo y acordes?","Melodía arriba con la derecha, acordes en medio, bajo abajo con la izquierda. Cada cosa en su zona.");
-_a("M3","26. Arreglos","¿Cómo creo una introducción con la armonía?","Tocas los acordes de la canción, pero sin melodía, suave. Así ya se escucha de qué canción es.");
-_a("M3","26. Arreglos","¿Cómo construyo un final que se sienta completo?","Terminas en el I, con un acorde largo, y dejas que suene. No cortes de golpe.");
-_a("M3","27. Jazz","¿Qué características tiene el jazz?","Usa séptimas, extensiones, II-V-I, sustituciones, mucho color. No es solo tríadas.");
-_a("M3","27. Jazz","¿Qué es una progresión II-V-I?","La progresión del jazz. En Do: Dm7 - G7 - Cmaj7. II, V, I. Es la base del jazz.");
-_a("M3","27. Jazz","¿Qué función cumple cada acorde en II-V-I?","II prepara, V tiene tensión, I resuelve. Dm prepara, G tensa, C resuelve.");
-_a("M3","27. Jazz","¿Qué es un dominante alterado?","Un dominante con la 5 o la 9 alterada. G7b9, G7#9. Suena más tenso, más jazz.");
-_a("M3","27. Jazz","¿Qué es sustitución por tritono en II-V-I?","Cambias G7 por Db7. Dm7 - Db7 - Cmaj7. Suena más moderno.");
-_a("M3","27. Jazz","¿Qué es un acorde de sexta?","Que lleva la 6. C6 = Do-Mi-Sol-La. Suena suave, como de jazz viejo.");
-_a("M3","27. Jazz","¿Qué es un acorde de sexta añadida?","Lo mismo, 6 añadida. C6 es lo mismo que decir sexta añadida.");
-_a("M3","27. Jazz","¿Qué son los acordes cuartales?","Acordes hechos con cuartas, no con terceras. Do-Fa-Sib. Suenan abiertos, modernos.");
-_a("M3","27. Jazz","¿Qué significa armonizar una melodía con acordes por encima de cada nota?","Poner un acorde debajo de cada nota de la melodía. Cada nota tiene su acorde. Suena muy lleno.");
-_a("M3","27. Jazz","¿Cómo uso tensiones y resoluciones para crear movimiento?","Pones tensión con un dominante, luego resuelves al I. Tensión-resolución, tensión-resolución.");
-// M4 301-410
-_a("M4","28. Piano digital","¿Qué ventajas tiene un piano digital?","Audífonos, cambiar sonidos, no afinar. Para practicar sin molestar. Puedes practicar de noche.");
-_a("M4","28. Piano digital","¿Qué es el volumen maestro?","El que sube o baja todo. Como el volumen de la tele. Si lo subes, todo suena más fuerte.");
-_a("M4","28. Piano digital","¿Diferencia volumen del instrumento y de audífonos?","Instrumento es bocinas. Audífonos es solo lo que tú escuchas.");
-_a("M4","28. Piano digital","¿Para qué sirven los audífonos?","Para practicar sin que nadie te escuche y escuchar mejor cada nota.");
-_a("M4","28. Piano digital","¿Qué es un sonido o preset?","El sonido que eliges: piano, órgano, guitarra. Cambias de instrumento sin cambiar de piano.");
-_a("M4","28. Piano digital","¿Diferencia piano acústico, eléctrico y órgano?","Acústico natural y suave. Eléctrico brillante y moderno. Órgano largo y lleno, como de iglesia.");
-_a("M4","28. Piano digital","¿Qué es Dual o capa?","Tocar dos sonidos juntos. Piano + cuerdas. Suena más lleno.");
-_a("M4","28. Piano digital","¿Qué es un Pad?","Un sonido suave de fondo, como nube. Acompaña al piano sin taparlo.");
-_a("M4","28. Piano digital","¿Para qué sirve el pedal de sustain?","El pedal derecho. Hace que el sonido dure más aunque quites el dedo.");
-_a("M4","28. Piano digital","¿Cómo elijo un sonido sin perder claridad?","Que se entienda, no muy cargado. Para acompañar suave, para melodía claro.");
-_a("M4","29. Intervalos","¿Qué es un intervalo?","La distancia entre dos notas. De Do a Mi hay un intervalo. Se mide contando notas incluyendo la primera.");
-_a("M4","29. Intervalos","¿Cómo se mide?","Contando notas incluyendo la primera. Do(1), Re(2), Mi(3) = tercera.");
-_a("M4","29. Intervalos","¿Diferencia melódico y armónico?","Melódico una por una. Armónico juntas, al mismo tiempo. Melódico es melodía, armónico es acorde.");
-_a("M4","29. Intervalos","¿Qué es una segunda?","De una nota a la de al lado. Do a Re. Suena pegado.");
-_a("M4","29. Intervalos","¿Qué es una tercera?","Saltando una. Do a Mi. Es la que dice si es mayor o menor.");
-_a("M4","29. Intervalos","¿Qué es una cuarta?","Saltando dos. Do a Fa. Es una distancia media.");
-_a("M4","29. Intervalos","¿Qué es una quinta?","Saltando tres. Do a Sol. Le da fuerza al acorde.");
-_a("M4","29. Intervalos","¿Qué es una sexta?","Saltando cuatro. Do a La. Es una distancia grande, suena abierta.");
-_a("M4","29. Intervalos","¿Qué es una séptima?","Saltando cinco. Do a Si. Es una distancia grande, suena con tensión.");
-_a("M4","29. Intervalos","¿Qué es una octava?","De una nota a la misma, 8 después. Do a Do. Suena igual, solo más agudo.");
-_a("M4","30. Ritmo","¿Qué es el pulso?","El latido de la canción. Pum, pum, pum. Lo que te hace mover el pie. Es parejo, siempre igual.");
-_a("M4","30. Ritmo","¿Diferencia pulso y ritmo?","Pulso es parejo, siempre igual. Ritmo es cómo juegas con ese pulso, con notas largas, cortas y silencios.");
-_a("M4","30. Ritmo","¿Qué significa tocar a tiempo?","Seguir el pulso, sin adelantarte ni atrasarte. Si te adelantas o te atrasas, te vas del tiempo.");
-_a("M4","30. Ritmo","¿Qué es el tempo?","Qué tan rápido o lento va la canción. Se mide en BPM, cuántos pulsos en un minuto.");
-_a("M4","30. Ritmo","¿Cómo se mide en BPM?","Cuántos pulsos en un minuto. 60 BPM = 60 pulsos en un minuto, uno por segundo.");
-_a("M4","30. Ritmo","¿Diferencia lento, moderado y rápido?","Lento tranquilo. Moderado normal. Rápido con energía. Lento es para baladas, rápido es para canciones con energía.");
-_a("M4","30. Ritmo","¿Qué es un compás?","Un grupo de pulsos. De 4 es 1,2,3,4, 1,2,3,4. La mayoría de canciones van de 4 en 4.");
-_a("M4","30. Ritmo","¿Qué es contar en grupos de 4?","Contar 1,2,3,4 y volver a empezar. La mayoría va de 4 en 4. Así sabes dónde estás.");
-_a("M4","30. Ritmo","¿Cómo mantengo pulso estable mientras cambio acordes?","Cambiando justo en el 1, sin apurarte. Mueve el pie y cambia en el tiempo.");
-_a("M4","30. Ritmo","¿Qué hace el metrónomo?","Te marca el pulso, tic, tic, tic. Te ayuda a no irte rápido ni lento. Empieza lento, 60 BPM.");
-_a("M4","31. Otras escalas","¿Diferencia menor natural, armónica y melódica?","Natural es la normal. Armónica sube la 7. Melódica sube la 6 y la 7 al subir, y baja al bajar.");
-_a("M4","31. Otras escalas","¿Qué nota cambia en la armónica?","La 7. En La menor, Sol sube a Sol#. Esa es la diferencia.");
-_a("M4","31. Otras escalas","¿Qué efecto da la 7 elevada?","Suena más tenso, más como de Medio Oriente, más que quiere resolver.");
-_a("M4","31. Otras escalas","¿Qué es una pentatónica?","Una escala de 5 notas. No tiene todas, solo 5. Por eso casi nunca suena mal. En Do mayor es Do, Re, Mi, Sol, La.");
-_a("M4","31. Otras escalas","¿Cuántas notas tiene una pentatónica común?","5 notas diferentes. No 7, solo 5. Por eso es más fácil.");
-_a("M4","31. Otras escalas","¿Por qué sirve para improvisar?","Porque tiene pocas notas y ninguna choca feo. Puedes tocar sin miedo.");
-_a("M4","31. Otras escalas","¿Qué es una escala blues?","Pentatónica menor + una nota más, la nota blues. En La menor es La, Do, Re, Mib, Mi, Sol.");
-_a("M4","31. Otras escalas","¿Qué nota se añade para blues?","La nota blues, que es la 5 bajada. En La menor, Mib. Le da el color de blues.");
-_a("M4","31. Otras escalas","¿Qué es una escala cromática?","Todas las teclas, blancas y negras, una por una. 12 notas. Suena como escalerita.");
-_a("M4","31. Otras escalas","¿Cuándo usar escalas distintas de mayor y menor?","Cuando quieres otro color. Para improvisar pentatónica, para blues la blues, para jazz los modos.");
-_a("M4","32. Círculo","¿Qué significa tocar en una tonalidad?","Que toda la canción gira en torno a una nota. En Do, todo gira en torno a Do. Esa nota es la casa.");
-_a("M4","32. Círculo","¿Relación tonalidad y nota centro?","La tonalidad es la casa. La nota centro es la tónica, el 1. Ahí descansas.");
-_a("M4","32. Círculo","¿Qué es el círculo de quintas?","Un círculo que te muestra las tonalidades ordenadas por quintas. Te dice cuáles son cercanas. De 5 en 5: Do, Sol, Re, La, Mi...");
-_a("M4","32. Círculo","¿Cómo se organiza?","De 5 en 5. Do, Sol, Re, La, Mi... Cada una tiene un # más que la anterior.");
-_a("M4","32. Círculo","¿Relación mayores y relativas menores en el círculo?","Cada mayor tiene su relativa menor al lado. Do mayor al lado de La menor. Comparten notas.");
-_a("M4","32. Círculo","¿Cómo ayuda a reconocer tonalidades cercanas?","Las que están al lado suenan parecidas. Si estás en Do, Sol y Fa son cercanas.");
-_a("M4","32. Círculo","¿Qué significa que una tonalidad tenga # o b?","Que sus notas tienen sostenidos o bemoles. Sol tiene Fa#. Fa tiene Sib.");
-_a("M4","32. Círculo","¿Cómo identifico las notas de una tonalidad sin partitura?","Con la escala de esa tonalidad. En Sol mayor, las notas son Sol, La, Si, Do, Re, Mi, Fa#.");
-_a("M4","32. Círculo","¿Relación entre tonalidades vecinas?","Comparten casi todas las notas. Solo cambia una. Por eso suenan cercanas.");
-_a("M4","32. Círculo","¿Cómo uso el círculo para transportar?","Buscas tu canción en Do, y la pasas a Sol moviendo todo una quinta. Los grados son los mismos, solo cambia la tónica.");
-_a("M4","33. Diseño sonoro","¿Cómo influye la elección del sonido en un arreglo?","Mucho. El mismo acorde con piano suena diferente que con Pad. El sonido cambia el carácter.");
-_a("M4","33. Diseño sonoro","¿Diferencia sonido seco y con reverberación?","Seco suena cerca, sin eco. Con reverb suena lejos, como en iglesia, con eco.");
-_a("M4","33. Diseño sonoro","¿Qué es la reverberación?","El eco que queda después de tocar. Hace que suene más grande, más bonito.");
-_a("M4","33. Diseño sonoro","¿Qué es el chorus?","Un efecto que hace que suene como si fueran dos pianos juntos, un poquito desafinados. Suena más ancho.");
-_a("M4","33. Diseño sonoro","¿Qué es el sustain y diferencia con el pedal?","Sustain es el efecto de que dure. Pedal es con el pie. El efecto es con botón. Los dos hacen que dure.");
-_a("M4","33. Diseño sonoro","¿Qué es una capa y cómo se equilibra?","Dos sonidos juntos. Equilibras que uno no tape al otro. Piano fuerte, Pad suave.");
-_a("M4","33. Diseño sonoro","¿Cómo combino piano y Pad sin tapar melodía?","Pad muy bajito, piano más fuerte. El Pad es fondo, no protagonista.");
-_a("M4","33. Diseño sonoro","¿Qué es Split o división?","Partir el teclado en dos. Izquierda un sonido, derecha otro. Por ejemplo, izquierda bajo, derecha piano.");
-_a("M4","33. Diseño sonoro","¿Cómo asigno sonidos a zonas?","Con el botón Split. Eliges qué sonido va a la izquierda y cuál a la derecha.");
-_a("M4","33. Diseño sonoro","¿Qué criterios para crear un sonido para una canción?","Que se entienda, que vaya con el estilo y que no tape la voz. Si es adoración, suave. Si es pop, más brillante.");
-_a("M4","34. Interpretación","¿Qué significa tocar con dinámica?","Tocar unas partes suave y otras fuerte. No todo igual. Si tocas todo igual, aburre.");
-_a("M4","34. Interpretación","¿Diferencia tocar suave, medio y fuerte?","Suave es piano, con cariño. Medio es normal. Fuerte es con energía, con fuerza.");
-_a("M4","34. Interpretación","¿Cómo controlo intensidad sin acelerar tempo?","Apretando más fuerte, pero sin ir más rápido. El pulso sigue igual, solo cambia la fuerza.");
-_a("M4","34. Interpretación","¿Qué es el fraseo?","Darle dirección a una frase. Como cuando hablas, subes y bajas la voz. En piano, subes y bajas la fuerza.");
-_a("M4","34. Interpretación","¿Cómo doy dirección sin cambiar notas?","Haciendo unas notas más fuertes y otras más suaves. La frase va hacia adelante.");
-_a("M4","34. Interpretación","¿Qué significa tocar con intención?","Tocar pensando en lo que quieres decir. No tocar por tocar. Cada acorde tiene una intención.");
-_a("M4","34. Interpretación","¿Cómo evito que todos los acordes suenen igual?","Cambiando la fuerza, el voicing, el ritmo. No toques siempre igual.");
-_a("M4","34. Interpretación","¿Relación ritmo, dinámica y emoción?","Mucha. Si tocas rápido y fuerte, suena alegre. Si tocas lento y suave, suena triste. Ritmo + fuerza = emoción.");
-_a("M4","34. Interpretación","¿Cómo uso silencios y registro para contraste?","Dejas un silencio, luego tocas en agudo. O tocas grave, luego agudo. El contraste hace que se escuche mejor.");
-_a("M4","34. Interpretación","¿Qué reviso para una interpretación equilibrada?","Que no todo sea fuerte, que no todo sea rápido, que haya silencios, que se entienda la melodía y que no te duela la mano.");
-_a("M4","35. Análisis","¿Cómo analizo una canción desde tonalidad, progresión y estructura?","Primero buscas la tonalidad, luego los acordes, luego cómo está hecha: verso, coro, puente.");
-_a("M4","35. Análisis","¿Diferencia analizar por acordes y por funciones?","Por acordes dices C-G-Am-F. Por funciones dices I-V-VI-IV. Por funciones la puedes tocar en cualquier tono.");
-_a("M4","35. Análisis","¿Cómo identifico una progresión que se repite con variaciones?","Escuchas que la base es la misma, pero un acorde cambia. La base se repite, el detalle cambia.");
-_a("M4","35. Análisis","¿Qué es una sección y relación con estructura?","Una parte de la canción: verso, coro, puente. Cada sección tiene su función. Verso cuenta, coro es lo principal.");
-_a("M4","35. Análisis","¿Cómo influyen melodía, bajo y armonía en la identidad?","Mucho. La melodía es lo que cantas. El bajo es el piso. La armonía es el color. Los tres juntos hacen que reconozcas la canción.");
-_a("M4","35. Análisis","¿Cómo decido qué acordes mantener y cuáles enriquecer?","Mantienes los principales: I, IV, V. Enriqueces los de paso, con séptimas, extensiones.");
-_a("M4","35. Análisis","¿Qué criterios para elegir extensiones?","Que suenen bien con la melodía. Si la melodía es Mi, no pongas una extensión que choque con Mi.");
-_a("M4","35. Análisis","¿Cómo reconozco cuándo una armonía está muy cargada?","Cuando ya no se entiende la melodía, suena sucio, suena a mucho ruido. Ahí te pasaste.");
-_a("M4","35. Análisis","¿Cómo combino recursos de distintas escalas sin perder coherencia?","Usas uno o dos recursos, no todos. Y vuelves rápido a la tonalidad principal.");
-_a("M4","35. Análisis","¿Cómo diseño un arreglo completo desde una idea?","Empiezas con la idea, buscas la tonalidad, buscas los acordes, haces intro, verso, coro, final. Primero simple, luego lo enriqueces.");
-_a("M4","36. Practicar","¿Cuánto practicar al día?","10 minutos bien hechos valen más que 1 hora mal hecha. Mejor poquito todos los días que mucho un día y 3 días nada.");
-_a("M4","36. Practicar","¿Qué practicar primero?","Notas, luego acordes, luego canción. En ese orden. Primero ubicas notas, luego formas acordes, luego tocas canción.");
-_a("M4","36. Practicar","¿Cómo divido 10 minutos?","2 minutos calentamiento, 5 minutos practica, 3 minutos canción. Así no te aburres.");
-_a("M4","36. Practicar","¿Cómo sé si practico bien?","Si tocas lento y te sale, vas bien. Si tocas rápido y te equivocas, vas mal.");
-_a("M4","36. Practicar","¿Qué hago si me trabo?","Paras, tocas lento ese pedazo, y lo repites 3 veces lento. Luego sigues.");
-_a("M4","36. Practicar","¿Por qué lento es más rápido?","Porque lento aprendes bien. Rápido y mal aprendes el error. Lento primero, rápido después.");
-_a("M4","36. Practicar","¿Cómo uso metrónomo sin estresarme?","Empieza lento, 60 BPM. Cuando te salga, sube a 70, luego 80. Poco a poco.");
-_a("M4","36. Practicar","¿Qué anoto después de practicar?","Qué te salió y qué no. Así mañana sabes por dónde empezar.");
-_a("M4","36. Practicar","¿Cómo mantengo constancia?","Todos los días un poquito, no un día mucho y 3 días nada. Ponlo como rutina.");
-_a("M4","36. Practicar","¿Cómo celebro un avance?","Toca una canción que te guste con lo que aprendiste. Así ves que sí avanzaste.");
-var _notas=[["C","Do"],["C#","Do#"],["D","Re"],["D#","Re#"],["E","Mi"],["F","Fa"],["F#","Fa#"],["G","Sol"],["G#","Sol#"],["A","La"],["A#","La#"],["B","Si"]];
-var _tipos=[["Mayor","Mayor"],["Menor","Menor"],["Séptima","7"],["Mayor 7","Maj7"],["Menor 7","M7"],["Sus4","Sus4"],["Disminuido","Dis"],["Aumentado","Aum"],["Sexta","6"],["9","9"],["11","11"],["13","13"],["Menor 7b5","M7b5"],["Sus2","Sus2"],["6/9","6/9"],["Add9","Add9"],["Maj9","Maj9"],["Menor 9","M9"],["Alt","Alt"],["Mayor 9","Maj9"],["Menor 11","M11"],["Sus","Sus"],["Dominante 7","7"],["Dominante 9","9"],["Dominante 13","13"],["Mayor 6","6"],["Menor 6","M6"],["Aumentada 7","Aum7"],["Disminuida 7","Dis7"],["Mayor 7#11","Maj7#11"],["Menor Maj7","Mmaj7"],["7b9","7b9"],["7#9","7#9"],["7b13","7b13"]];
-var _notasAcorde={"C":["Do","Mi","Sol"],"C#":["Do#","Fa","Sol#"],"D":["Re","Fa#","La"],"D#":["Re#","Sol","La#"],"E":["Mi","Sol#","Si"],"F":["Fa","La","Do"],"F#":["Fa#","La#","Do#"],"G":["Sol","Si","Re"],"G#":["Sol#","Do","Re#"],"A":["La","Do#","Mi"],"A#":["La#","Re","Fa"],"B":["Si","Re#","Fa#"]};
-var _teclasSel=[],_audioCtx=null;
-function mostrar(id){document.querySelectorAll('.seccion').forEach(function(s){s.classList.remove('activa')});document.getElementById(id).classList.add('activa');document.querySelectorAll('.top-pills button').forEach(function(b){b.classList.remove('activo')});if(id==='teoria-sec')document.getElementById('pill-teoria').classList.add('activo');if(id==='piano-sec')document.getElementById('pill-piano').classList.add('activo');if(id==='hoja-sec')document.getElementById('pill-hoja').classList.add('activo');if(id==='acordes')document.getElementById('pill-acordes').classList.add('activo');if(id==='juego-sec')document.getElementById('pill-juego').classList.add('activo');if(id==='retos-sec')document.getElementById('pill-retos').classList.add('activo');window.scrollTo(0,0)}
-var _moduloActual="M1";
-function renderModulos(){var h="";MODULOS.forEach(function(m){var c=TEORIA.filter(function(t){return t.modulo===m.id}).length;h+='<div class="modulo" onclick="abrirModulo(\''+m.id+'\')"><h3>'+m.titulo+'</h3><small>'+m.desc+' • '+c+' preguntas</small></div>'});document.getElementById('lista-modulos').innerHTML=h;document.getElementById('lista-teoria').innerHTML=""}
-function abrirModulo(id){_moduloActual=id;renderTeoria(id);document.getElementById('lista-modulos').innerHTML="";window.scrollTo(0,0)}
-function renderTeoria(mod){var offset={M1:0,M2:100,M3:200,M4:300}[mod]||0;var lista=TEORIA.filter(function(t){return t.modulo===mod});var h='<button class="btn-limpiar" onclick="renderModulos()">⬅️ Volver a módulos</button><h3 style="color:#F5C518">'+mod+' - Preguntas '+(offset+1)+' al '+(offset+lista.length)+'</h3>';lista.forEach(function(t,i){var num=offset+i+1;h+='<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.tema+'</small><h3>'+num+'. '+t.titulo+'</h3><small style="color:#F5C518">👆 Toca para ver respuesta</small><div class="teoria-detalle"><b style="color:#F5C518">Respuesta:</b><br>'+t.respuesta+'</div></div>'});document.getElementById('lista-teoria').innerHTML=h}
-function buscarTeoria(){var q=document.getElementById('buscador-teoria').value.toLowerCase().trim();if(!q){renderModulos();return}var lista=TEORIA.filter(function(t){return (t.titulo+" "+t.respuesta).toLowerCase().includes(q)});var h='<button class="btn-limpiar" onclick="document.getElementById(\'buscador-teoria\').value=\'\';renderModulos()">⬅️ Limpiar</button><h3>'+lista.length+' resultados</h3>';lista.forEach(function(t){var num=TEORIA.indexOf(t)+1;h+='<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.modulo+' • '+t.tema+'</small><h3>'+num+'. '+t.titulo+'</h3><small style="color:#F5C518">👆 Toca para ver respuesta</small><div class="teoria-detalle"><b style="color:#F5C518">Respuesta:</b><br>'+t.respuesta+'</div></div>'});document.getElementById('lista-modulos').innerHTML="";document.getElementById('lista-teoria').innerHTML=h}
-var _tipoSel="Mayor",_tonoSel="Todos";
-function renderFiltros(){var h="";_tipos.forEach(function(t){h+='<button class="filtro '+(_tipoSel===t[0]?'activo':'')+'" onclick="selTipo(\''+t[0]+'\')">'+t[0]+'</button>'});document.getElementById('filtros-tipo').innerHTML=h;var h2='<button class="filtro '+(_tonoSel==="Todos"?'activo':'')+'" onclick="selTono(\'Todos\')">Todos</button>';_notas.forEach(function(n){h2+='<button class="filtro '+(_tonoSel===n[0]?'activo':'')+'" onclick="selTono(\''+n[0]+'\')">'+n[1]+'</button>'});document.getElementById('filtros-tono').innerHTML=h2}
-function selTipo(t){_tipoSel=t;renderFiltros();renderAcordes()}
-function selTono(t){_tonoSel=t;renderFiltros();renderAcordes()}
-function buscar(){var q=document.getElementById('buscador').value.toLowerCase();var lista=_notas.filter(function(n){return (_tonoSel==="Todos"||n[0]===_tonoSel)});var h="";lista.forEach(function(n){var nombre=n[1]+" "+_tipoSel;if(nombre.toLowerCase().includes(q)||n[0].toLowerCase().includes(q)){h+='<div class="tarjeta"><b>'+nombre+'</b><span>'+n[0]+' - '+_tipoSel+'</span><button class="btn-sonido" onclick="escucharAcorde(\''+n[0]+'\',\''+_tipoSel+'\')">🔊 Escuchar</button><button class="btn-practicar" onclick="empezarPractica(\''+n[0]+'\')">🎯 Practicar</button></div>'}});document.getElementById('lista-acordes').innerHTML=h||"<p>No hay resultados</p>";document.getElementById('titulo-grupo').textContent=_tipoSel;document.getElementById('total').textContent="Mostrando "+lista.length+" acordes"}
-function renderAcordes(){buscar()}
-function getAudio(){if(!_audioCtx)_audioCtx=new (window.AudioContext||window.webkitAudioContext)();return _audioCtx}
-function tocarNota(nom){var ctx=getAudio();var mapa={"Do":261.63,"Do#":277.18,"Re":293.66,"Re#":311.13,"Mi":329.63,"Fa":349.23,"Fa#":369.99,"Sol":392,"Sol#":415.3,"La":440,"La#":466.16,"Si":493.88};var f=mapa[nom]||440;var o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.2);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2)}
-function escucharAcorde(tonica,tipo){var base=_notasAcorde[tonica]||["Do","Mi","Sol"];base.forEach(function(n,i){setTimeout(function(){tocarNota(n)},i*120)})}
-function cambiarEscala(){var tipo=document.getElementById('select-escala').value;var ton=document.getElementById('select-tonica').value;var nombresTipo={mayor:"Mayor natural",menor:"Menor natural",pentMayor:"Pentatónica mayor",pentMenor:"Pentatónica menor",blues:"Blues / Rock"};var esc={mayor:[0,2,4,5,7,9,11,12],menor:[0,2,3,5,7,8,10,12],pentMayor:[0,2,4,7,9,12],pentMenor:[0,3,5,7,10,12],blues:[0,3,5,6,7,10,12]}[tipo];var nombres=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];var mapaTonica={C:"Do","C#":"Do#",D:"Re","D#":"Re#",E:"Mi",F:"Fa","F#":"Fa#",G:"Sol","G#":"Sol#",A:"La","A#":"La#",B:"Si"};var tonNombre=mapaTonica[ton]||"Do";var idx=nombres.indexOf(tonNombre);var notas=esc.map(function(s){return nombres[(idx+s)%12]});document.getElementById('escala-nombre').textContent="Escala de "+tonNombre+" "+nombresTipo[tipo];document.getElementById('escala-notas').textContent=notas.join(" - ")}
-function escucharEscala(){var txt=document.getElementById('escala-notas').textContent.split(" - ");txt.forEach(function(n,i){setTimeout(function(){tocarNota(n.trim())},i*300)})}
-function crearPiano(contId,cb){var cont=document.getElementById(contId);if(!cont) return;cont.innerHTML="";var blancas=["Do","Re","Mi","Fa","Sol","La","Si","Do","Re","Mi","Fa","Sol","La","Si"];blancas.forEach(function(n){var d=document.createElement("div");d.className="tecla-blanca";d.dataset.nota=n;d.onclick=function(){cb(n,d)};cont.appendChild(d)});var negras=[[0,"Do#"],[1,"Re#"],[3,"Fa#"],[4,"Sol#"],[5,"La#"],[7,"Do#"],[8,"Re#"],[10,"Fa#"],[11,"Sol#"],[12,"La#"]];negras.forEach(function(item){var pos=item[0],nom=item[1];var d=document.createElement("div");d.className="tecla-negra";d.style.left=((pos+1)*7.14-3)+"%";d.dataset.nota=nom;d.onclick=function(e){e.stopPropagation();cb(nom,d)};cont.appendChild(d)})}
-var _practicaActivo=false,_practicaLista=[],_practicaIdx=0,_practicaAciertos=0;
-function empezarPractica(t){mostrar('piano-sec');_practicaActivo=true;document.getElementById('practica-box').style.display='block';_practicaLista=[t,"C","G","Am","F","Dm"];_practicaIdx=0;_practicaAciertos=0;actualizarPractica()}
-function actualizarPractica(){var cur=_practicaLista[_practicaIdx%_practicaLista.length];document.getElementById('practica-siguiente').textContent="Toca: "+cur;document.getElementById('practica-progreso-texto').textContent="Aciertos: "+_practicaAciertos+" / "+_practicaIdx;document.getElementById('practica-barra').style.width=Math.min(100,_practicaIdx*10)+"%";document.getElementById('practica-titulo').textContent="🎯 Practica - Toca el acorde que te pide"}
-function salirPractica(){_practicaActivo=false;document.getElementById('practica-box').style.display='none'}
-function dibujarHoja(){var tipo=document.getElementById('select-hoja').value;var ton=document.getElementById('select-hoja-tonica').value;var mapa={C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};var notas=tipo==="mayor"?["Do","Re","Mi","Fa","Sol","La","Si","Do"]:["Do","Re","Mib","Fa","Sol","Lab","Sib","Do"];document.getElementById('hoja-titulo').textContent="Hoja "+tipo+" en "+(mapa[ton]||ton);document.getElementById('hoja-notas').textContent=notas.join(" - ");crearPiano('piano-hoja',function(n,d){d.classList.toggle('tocada');tocarNota(n)})}
-function escuchar(){_teclasSel.forEach(function(n,i){setTimeout(function(){tocarNota(n)},i*120)})}
-function limpiarTeclas(){_teclasSel=[];document.querySelectorAll('#piano-detector .tocada').forEach(function(e){e.classList.remove('tocada')});document.getElementById('teclas-linea').textContent="Teclas: ninguna";document.getElementById('nombre-acorde').textContent="—";document.getElementById('titulo-teclas').textContent="Toca 3 teclas"}
-function dibujarPianoDetector(){crearPiano('piano-detector',function(n,d){if(_teclasSel.includes(n)){_teclasSel=_teclasSel.filter(function(x){return x!==n});d.classList.remove('tocada')}else{_teclasSel.push(n);d.classList.add('tocada');tocarNota(n)}var unicas=[...new Set(_teclasSel)];document.getElementById('teclas-linea').textContent="Teclas: "+(unicas.join(" - ")||"ninguna");document.getElementById('titulo-teclas').textContent="Toca "+unicas.length+" teclas";if(unicas.join("-")==="Do-Mi-Sol")document.getElementById('nombre-acorde').textContent="C - Do Mayor";else if(unicas.join("-")==="Do-Mib-Sol")document.getElementById('nombre-acorde').textContent="Cm - Do Menor";else if(unicas.length>=3)document.getElementById('nombre-acorde').textContent=unicas.join(" - ");else document.getElementById('nombre-acorde').textContent="—"})}
-var _juegoLista=[],_juegoIdx=0,_juegoPuntos=0;
-function empezarJuego(){_juegoLista=[{a:"C",r:"Do - Mi - Sol"},{a:"Am",r:"La - Do - Mi"},{a:"G",r:"Sol - Si - Re"},{a:"F",r:"Fa - La - Do"},{a:"Dm",r:"Re - Fa - La"},{a:"Em",r:"Mi - Sol - Si"},{a:"D",r:"Re - Fa# - La"},{a:"E",r:"Mi - Sol# - Si"},{a:"A",r:"La - Do# - Mi"},{a:"Bb",r:"Sib - Re - Fa"}];_juegoIdx=0;_juegoPuntos=0;mostrarPregunta()}
-function mostrarPregunta(){var q=_juegoLista[_juegoIdx];document.getElementById('juego-acorde').textContent=q.a;document.getElementById('juego-progreso').textContent="Pregunta "+(_juegoIdx+1)+" de 10 - Puntos: "+_juegoPuntos;document.getElementById('juego-barra').style.width=(_juegoIdx*10)+"%";document.getElementById('juego-input').value="";document.getElementById('juego-feedback').textContent="";document.getElementById('btn-juego-siguiente').style.display='none';document.getElementById('juego-correcta').textContent=""}
-function comprobarRespuesta(){var q=_juegoLista[_juegoIdx];var v=document.getElementById('juego-input').value.trim().toLowerCase().replace(/\s+/g," ");var ok=v===q.r.toLowerCase();if(ok){_juegoPuntos+=10;document.getElementById('juego-feedback').textContent="¡Correcto! 🎉 +10";document.getElementById('juego-feedback').style.color="#0f0"}else{document.getElementById('juego-feedback').textContent="Casi, la correcta es: "+q.r;document.getElementById('juego-feedback').style.color="#F5C518"}document.getElementById('juego-correcta').textContent="Respuesta: "+q.r;document.getElementById('btn-juego-siguiente').style.display='inline-block'}
-function siguientePregunta(){_juegoIdx++;if(_juegoIdx>=10){document.getElementById('juego-feedback').textContent="¡Juego terminado! Puntos: "+_juegoPuntos+" 🎉";return}mostrarPregunta()}
-function escucharJuego(){var q=_juegoLista[_juegoIdx];q.r.split(" - ").forEach(function(n,i){setTimeout(function(){tocarNota(n.trim())},i*200)})}
-var _caidaActivo=false,_caidaPuntos=0,_caidaVidas=3,_caidaNota="C",_caidaTimer=null;
-function empezarCaida(){_caidaPuntos=0;_caidaVidas=3;_caidaActivo=true;document.getElementById('caida-msg').textContent="Toca la nota que cae en el piano de abajo";siguienteCaida()}
-function siguienteCaida(){var notas=["C","D","E","F","G","A","B"];_caidaNota=notas[Math.floor(Math.random()*notas.length)];var el=document.getElementById('caida-nota');el.textContent=_caidaNota;el.style.display='flex';el.style.top='0px';var top=0;clearInterval(_caidaTimer);_caidaTimer=setInterval(function(){top+=3;el.style.top=top+"px";if(top>140){clearInterval(_caidaTimer);_caidaVidas--;actualizarCaida();if(_caidaVidas<=0){_caidaActivo=false;document.getElementById('caida-msg').textContent="Fin. Puntos: "+_caidaPuntos}else siguienteCaida()}},40)}
-function actualizarCaida(){document.getElementById('caida-info').textContent="Puntos: "+_caidaPuntos+" | ❤️".repeat(_caidaVidas)}
-var _ecoSeq=[],_ecoIdx=0,_ecoPuntos=0,_ecoVidas=3;
-function empezarEco(){_ecoSeq=[];_ecoIdx=0;_ecoPuntos=0;_ecoVidas=3;nuevaRondaEco()}
-function nuevaRondaEco(){var notas=["Do","Re","Mi","Fa","Sol","La","Si"];_ecoSeq.push(notas[Math.floor(Math.random()*notas.length)]);_ecoIdx=0;document.getElementById('eco-info').textContent="Puntos: "+_ecoPuntos+" | Ronda: "+_ecoSeq.length+" | ❤️".repeat(_ecoVidas);escucharEco();mostrarEco()}
-function mostrarEco(){document.getElementById('eco-seq').innerHTML=_ecoSeq.map(function(n){return '<span style="background:#F5C518;color:#000;padding:8px 12px;border-radius:50%;font-weight:bold">'+n[0]+'</span>'}).join("")}
-function escucharEco(){_ecoSeq.forEach(function(n,i){setTimeout(function(){tocarNota(n)},i*400)})}
-function tocarEco(n){if(!_ecoSeq.length)return;if(n===_ecoSeq[_ecoIdx]){_ecoIdx++;tocarNota(n);if(_ecoIdx>=_ecoSeq.length){_ecoPuntos+=10;document.getElementById('eco-msg').textContent="¡Bien! 🎉";setTimeout(nuevaRondaEco,600)}}else{_ecoVidas--;document.getElementById('eco-msg').textContent="Esa no era. Te quedan "+_ecoVidas+" vidas";if(_ecoVidas<=0)document.getElementById('eco-msg').textContent="Fin. Puntos: "+_ecoPuntos}}
-crearPiano('piano-caida',function(n,d){d.classList.add('tocada');setTimeout(function(){d.classList.remove('tocada')},300);tocarNota(n);var mapa={"Do":"C","Re":"D","Mi":"E","Fa":"F","Sol":"G","La":"A","Si":"B"};if(_caidaActivo&&mapa[n]===_caidaNota){_caidaPuntos+=10;clearInterval(_caidaTimer);document.getElementById('caida-nota').style.display='none';actualizarCaida();siguienteCaida()}});
-crearPiano('piano-eco',function(n,d){d.classList.add('tocada');setTimeout(function(){d.classList.remove('tocada')},300);tocarEco(n)});
-renderModulos();renderFiltros();renderAcordes();dibujarPianoDetector();dibujarHoja();empezarJuego();
-</script></body></html>
+function mostrar(id,btn){
+document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));
+document.getElementById(id).classList.add('activa');
+document.querySelectorAll('.nav button, .bottom button').forEach(b=>b.classList.remove('activo'));
+if(btn) btn.classList.add('activo');
+}
+// --- PIANO ---
+let ctx; function sonido(nota,oct=4){
+try{
+if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+const mapa={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
+let midi=60+mapa[nota]+(oct-4)*12; let freq=440*Math.pow(2,(midi-69)/12);
+let o=ctx.createOscillator(), g=ctx.createGain(); o.type="triangle"; o.frequency.value=freq;
+g.gain.setValueAtTime(0.25,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.9);
+o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.9);
+}catch(e){}
+}
+let notasTocadas=[], teclasTocadas=[];
+function pintarPiano(){
+const div=document.getElementById('piano-detector'); if(!div) return;
+const blancas=["C","D","E","F","G","A","B","C","D","E"];
+const negras={C:"C#",D:"D#",F:"F#",G:"G#",A:"A#"};
+let html="", pos=0;
+blancas.forEach((n,i)=>{
+let oct=i>=7?5:4; let sel=teclasTocadas.includes(n+"-"+i)?" tocada":"";
+html+=`<div class="tecla-blanca${sel}" data-nota="${n}" onclick="tocarTecla(this,'${n}-${i}','${n}',${oct})">${n}</div>`;
+if(negras[n]){ let negra=negras[n]; let left=(pos+1)*10-3; let selN=teclasTocadas.includes(negra+"-"+i)?" tocada":"";
+html+=`<div class="tecla-negra${selN}" data-nota="${negra}" style="left:${left}%" onclick="tocarTecla(this,'${negra}-${i}','${negra}',${oct})">${negra}</div>`; }
+pos++;
+});
+div.innerHTML=html;
+}
+function tocarTecla(el,id,nota,oct){
+// SIEMPRE SUENA, aunque sea para quitarla
+sonido(nota,oct);
+if(teclasTocadas.includes(id)){ teclasTocadas=teclasTocadas.filter(x=>x!==id); notasTocadas=notasTocadas.filter(x=>x!==nota); }
+else{ if(teclasTocadas.length>=4){teclasTocadas.shift(); notasTocadas.shift();} teclasTocadas.push(id); notasTocadas.push(nota); }
+document.getElementById('teclas-linea').innerText="Teclas: "+(notasTocadas.join(" - ")||"ninguna");
+document.getElementById('nombre-acorde').innerText=notasTocadas.length?detectar(notasTocadas):"Toca una tecla";
+pintarPiano();
+}
+function limpiarPiano(){ teclasTocadas=[]; notasTocadas=[]; document.getElementById('teclas-linea').innerText="Teclas: ninguna"; document.getElementById('nombre-acorde').innerText="Toca una tecla"; pintarPiano(); }
+function detectar(notas){
+const orden=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+let u=[...new Set(notas)]; if(u.length===1) return "Nota: "+u[0];
+const f=[{n:"Mayor",f:[0,4,7]},{n:"Menor",f:[0,3,7]},{n:"7",f:[0,4,7,10]},{n:"Maj7",f:[0,4,7,11]},{n:"m7",f:[0,3,7,10]},{n:"Sus4",f:[0,5,7]},{n:"Sus2",f:[0,2,7]},{n:"Disminuido",f:[0,3,6]},{n:"Aumentado",f:[0,4,8]}];
+for(let r of u){ let idx=orden.indexOf(r); let inter=u.map(n=>(orden.indexOf(n)-idx+12)%12).sort((a,b)=>a-b); let e=f.find(x=>JSON.stringify(x.f)===JSON.stringify(inter)); if(e) return r+" "+e.n; }
+return "Acordes: "+u.join(" - ");
+}
+function marcarTeclas(notas){ teclasTocadas=notas.map((n,i)=>n+"-"+i); notasTocadas=[...notas]; document.getElementById('teclas-linea').innerText="Teclas: "+notas.join(" - "); document.getElementById('nombre-acorde').innerText=detectar(notas); pintarPiano(); }
+function tocarAcordeSonido(notas){ notas.forEach((n,i)=>setTimeout(()=>sonido(n,4),i*60)); marcarTeclas(notas); }
+pintarPiano();
+// --- ACORDES ---
+const tonos=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const nombres={"C":"Do","C#":"Do#","D":"Re","D#":"Re#","E":"Mi","F":"Fa","F#":"Fa#","G":"Sol","G#":"Sol#","A":"La","A#":"La#","B":"Si"};
+const tipos=[{id:"mayor",nombre:"Mayores",sufijo:"",notas:[0,4,7]},{id:"menor",nombre:"Menores",sufijo:"m",notas:[0,3,7]},{id:"7",nombre:"7",sufijo:"7",notas:[0,4,7,10]},{id:"maj7",nombre:"Maj7",sufijo:"maj7",notas:[0,4,7,11]},{id:"m7",nombre:"m7",sufijo:"m7",notas:[0,3,7,10]},{id:"sus4",nombre:"Sus4",sufijo:"sus4",notas:[0,5,7]},{id:"sus2",nombre:"Sus2",sufijo:"sus2",notas:[0,2,7]},{id:"dim",nombre:"Dim",sufijo:"dim",notas:[0,3,6]},{id:"aug",nombre:"Aug",sufijo:"aug",notas:[0,4,8]},{id:"6",nombre:"6",sufijo:"6",notas:[0,4,7,9]},{id:"9",nombre:"9",sufijo:"9",notas:[0,4,7,10,14]},{id:"m9",nombre:"m9",sufijo:"m9",notas:[0,3,7,10,14]}];
+let tipoActual="mayor", tonoActual="Todos", acordeSel="C";
+function notaEn(t,s){ return tonos[(tonos.indexOf(t)+s)%12]; }
+function dibujarFiltros(){
+document.getElementById('filtros-tipo').innerHTML=tipos.map(t=>`<button class="filtro ${t.id===tipoActual?'activo':''}" onclick="cambiarTipo('${t.id}')">${t.nombre}</button>`).join("");
+document.getElementById('filtros-tono').innerHTML=`<button class="filtro ${tonoActual==='Todos'?'activo':''}" onclick="cambiarTono('Todos')">Todos</button>`+tonos.map(t=>`<button class="filtro ${tonoActual===t?'activo':''}" onclick="cambiarTono('${t}')">${t}</button>`).join("");
+}
+function cambiarTipo(id){ tipoActual=id; dibujarFiltros(); dibujarAcordes(); }
+function cambiarTono(t){ tonoActual=t; dibujarFiltros(); dibujarAcordes(); }
+function dibujarAcordes(){
+const tipo=tipos.find(t=>t.id===tipoActual); document.getElementById('titulo-grupo').innerText=tipo.nombre+" - "+(tonoActual==="Todos"?"Todos los tonos":tonoActual);
+const fil=tonos.filter(t=>tonoActual==="Todos"||tonoActual===t);
+document.getElementById('lista-acordes').innerHTML=fil.map(t=>{
+const notas=tipo.notas.map(s=>notaEn(t,s)); const nombre=t+tipo.sufijo; const txt=notas.map(n=>nombres[n]).join(" - ");
+return `<div class="tarjeta ${nombre===acordeSel?'sel':''}" onclick="elegirAcorde('${t}','${tipo.id}')"><b>${nombre}</b><span>${txt}</span><small>Toca para escuchar</small></div>`;
+}).join("");
+document.getElementById('total').innerText=fil.length+" acordes";
+}
+function elegirAcorde(tono,tipoId){ const tipo=tipos.find(t=>t.id===tipoId); acordeSel=tono+tipo.sufijo; dibujarAcordes(); const notas=tipo.notas.map(s=>notaEn(tono,s)); tocarAcordeSonido(notas); }
+dibujarFiltros(); dibujarAcordes();
+// --- TEORIA ---
+let moduloActual="Todos";
+function dibujarTeoria(){
+const lista=document.getElementById('lista-teoria'); const bus=(document.getElementById('buscar-teoria').value||"").toLowerCase();
+const mods=["Todos",...new Set((window.TEORIA||[]).map(x=>x.modulo))];
+document.getElementById('filtros-teoria').innerHTML=mods.map(m=>`<button class="filtro ${m===moduloActual?'activo':''}" onclick="moduloActual='${m}';dibujarTeoria()">${m}</button>`).join("");
+const fil=(window.TEORIA||[]).filter(x=>(moduloActual==="Todos"||x.modulo===moduloActual) && (x.titulo+" "+x.respuesta).toLowerCase().includes(bus));
+lista.innerHTML=fil.slice(0,50).map(x=>`<div class="tarjeta"><b>${x.titulo}</b><span>${x.respuesta}</span><small>${x.modulo} - ${x.tema}</small></div>`).join("") || "<p>No hay resultados</p>";
+}
+dibujarTeoria();
+// --- JUEGO - ARREGLADO ---
+const notasJuego={C:["Do","Mi","Sol"],"C#":["Do#","Mi#","Sol#"],"D":["Re","Fa#","La"],"D#":["Re#","Sol","La#"],"E":["Mi","Sol#","Si"],"F":["Fa","La","Do"],"F#":["Fa#","La#","Do#"],"G":["Sol","Si","Re"],"G#":["Sol#","Do","Re#"],"A":["La","Do#","Mi"],"A#":["La#","Re","Fa"],"B":["Si","Re#","Fa#"]};
+let ordenJuego=[], posJuego=0, puntos=0, yaRespondio=false;
+function iniciarJuego(){ ordenJuego=Object.keys(notasJuego).sort(()=>Math.random()-0.5).slice(0,10); posJuego=0; puntos=0; mostrarPregunta(); }
+function mostrarPregunta(){
+yaRespondio=false;
+const acorde=ordenJuego[posJuego];
+document.getElementById('acorde-juego').innerText=acorde;
+document.getElementById('info-juego').innerText=`Pregunta ${posJuego+1} de 10 - Puntos: ${puntos}`;
+document.getElementById('barra').style.width=((posJuego+1)*10)+"%";
+document.getElementById('input-juego').value=""; document.getElementById('input-juego').disabled=false;
+document.getElementById('mensaje-juego').innerText=""; document.getElementById('respuesta-juego').innerText="";
+document.getElementById('btn-siguiente-juego').style.display="none";
+document.getElementById('btn-otra-vez').style.display="none";
+}
+function normalizar(s){ return s.toLowerCase().replace(/sib/g,"a#").replace(/do#/g,"c#").replace(/re#/g,"d#").replace(/fa#/g,"f#").replace(/sol#/g,"g#").replace(/la#/g,"a#").replace(/do/g,"c").replace(/re/g,"d").replace(/mi/g,"e").replace(/fa/g,"f").replace(/sol/g,"g").replace(/la/g,"a").replace(/si/g,"b").replace(/[^a-g#b]/g,""); }
+function comprobarJuego(){
+const val=document.getElementById('input-juego').value.trim();
+if(!val){ document.getElementById('mensaje-juego').innerText="⚠️ Escribe tu respuesta primero 👆"; document.getElementById('btn-siguiente-juego').style.display="none"; return; }
+if(yaRespondio) return; yaRespondio=true;
+const acorde=ordenJuego[posJuego]; const correcta=notasJuego[acorde];
+const miResp=val.split(/[-,]+/).map(x=>x.trim());
+let bien = miResp.length===correcta.length && miResp.every((n,i)=>normalizar(n)===normalizar(correcta[i]));
+if(bien){ puntos++; document.getElementById('mensaje-juego').innerText="✅ ¡Correcto!"; }
+else{ document.getElementById('mensaje-juego').innerText=`❌ Casi, la correcta es: ${correcta.join(" - ")}`; }
+document.getElementById('respuesta-juego').innerText="Respuesta: "+correcta.join(" - ");
+document.getElementById('info-juego').innerText=`Pregunta ${posJuego+1} de 10 - Puntos: ${puntos}`;
+document.getElementById('input-juego').disabled=true;
+if(posJuego<9){ document.getElementById('btn-siguiente-juego').style.display="block"; }
+else{ document.getElementById('btn-otra-vez').style.display="block"; document.getElementById('mensaje-juego').innerText+=` - Fin! Puntos: ${puntos}/10`; }
+}
+function siguienteJuego(){ if(!yaRespondio) return; posJuego++; mostrarPregunta(); }
+function escucharJuego(){ const a=ordenJuego[posJuego]; const mapa={C:"C","C#":"C#",D:"D","D#":"D#",E:"E",F:"F","F#":"F#",G:"G","G#":"G#",A:"A","A#":"A#",B:"B"}; const notas={"C":["C","E","G"],"C#":["C#","F","G#"],"D":["D","F#","A"],"D#":["D#","G","A#"],"E":["E","G#","B"],"F":["F","A","C"],"F#":["F#","A#","C#"],"G":["G","B","D"],"G#":["G#","C","D#"],"A":["A","C#","E"],"A#":["A#","D","F"],"B":["B","D#","F#"]}[a]; notas.forEach((n,i)=>setTimeout(()=>sonido(n,4),i*120)); }
+iniciarJuego();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
+</script>
+</body>
+</html>

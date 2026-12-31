@@ -103,13 +103,14 @@ crearPiano("piano-detector",true);crearPiano("piano-hoja",false);crearPiano("pia
 dibujarFiltros();dibujarAcordes();cambiarEscala();dibujarHoja();empezarJuego();
 </script>
 <script src="teoria.js"></script>
+<script src="teoria/teoria.js"></script>
 <script>
 var filtroTeoriaActual="todo";
 var busquedaTeoriaActual="";
 function dibujarTeoria(){
   var lista=document.getElementById("lista-teoria");
   if(!lista) return;
-  if(typeof TEORIA==="undefined"||!TEORIA.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay teoría cargada - revisa teoria/teoria.js</p>";return;}
+  if(typeof TEORIA==="undefined"||!TEORIA.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay teoría cargada - revisa teoria.js</p>";return;}
   var q=busquedaTeoriaActual.toLowerCase();
   var filtradas=TEORIA.filter(function(t){
     if(filtroTeoriaActual!=="todo" && t.tema!==filtroTeoriaActual) return false;
@@ -134,5 +135,6 @@ function filtrarTeoria(tema,el){
   dibujarTeoria();
 }
 dibujarTeoria();
+setTimeout(dibujarTeoria, 500);
 </script>
 </body></html>

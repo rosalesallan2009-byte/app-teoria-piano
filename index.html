@@ -1,4 +1,5 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Biblioteca de Acordes</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">Biblioteca de Acordes</title>
 <style>
 *{ -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; }
 body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:0 16px 120px}
@@ -42,7 +43,7 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 .teoria-card.abierta .teoria-detalle{display:block}
 .modulo{background:#1a1a1a;border:2px solid #F5C518;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
 .modulo h3{margin:0;color:#F5C518}.modulo small{color:#aaa}
-</style></head><body>
+</style></head><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script><body>
 <h1>Biblioteca de Acordes</h1>
 <div class="top-pills"><button id="pill-teoria" onclick="mostrar('teoria-sec')">📚 Teoría</button><button id="pill-piano" class="activo" onclick="mostrar('piano-sec')">🎹 Piano</button><button id="pill-hoja" onclick="mostrar('hoja-sec')">📄 Hoja</button><button id="pill-acordes" onclick="mostrar('acordes')">🎸 Acordes</button><button id="pill-juego" onclick="mostrar('juego-sec')">🎮 Juego</button><button id="pill-retos" onclick="mostrar('retos-sec')">🏆 Retos</button></div>
 <div id="teoria-sec" class="seccion"><h2>📚 Teoría - 410 preguntas</h2><p style="color:#aaa">Toca un módulo. Todo libre.</p><input id="buscador-teoria" oninput="buscarTeoria()" placeholder="🔍 Busca en teoría..." style="width:100%;padding:14px;border-radius:25px;background:#1E1E1E;color:#fff;border:2px solid #F5C518;box-sizing:border-box"><div id="lista-modulos"></div><div id="lista-teoria"></div></div>

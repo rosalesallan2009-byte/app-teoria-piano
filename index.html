@@ -42,9 +42,7 @@ select{background:#2a2a2a;color:#fff;border:1px solid #F5C518;padding:12px;borde
 </style></head><body>
 <h1>Biblioteca de Acordes</h1>
 <div class="top-pills"><button id="pill-teoria" onclick="mostrar('teoria-sec')">📚 Teoría</button><button id="pill-piano" class="activo" onclick="mostrar('piano-sec')">🎹 Piano</button><button id="pill-hoja" onclick="mostrar('hoja-sec')">📄 Hoja</button><button id="pill-acordes" onclick="mostrar('acordes')">🎸 Acordes</button><button id="pill-juego" onclick="mostrar('juego-sec')">🎮 Juego</button><button id="pill-retos" onclick="mostrar('retos-sec')">🏆 Retos</button></div>
-
 <div id="teoria-sec" class="seccion"><h2>📚 Teoría</h2><p style="color:#aaa">Pregunta y aprende de a poco. Toca un tema y aparece.</p><input id="buscador-teoria" oninput="buscarTeoria()" placeholder="🔍 Busca en teoría..." style="width:100%;padding:14px;border-radius:25px;background:#1E1E1E;color:#fff;border:2px solid #F5C518;box-sizing:border-box"><div style="margin:10px 0"><span class="chip activo" onclick="filtrarTeoria('todo',this)">Todo</span><span class="chip" onclick="filtrarTeoria('notas',this)">Notas</span><span class="chip" onclick="filtrarTeoria('escalas',this)">Escalas</span><span class="chip" onclick="filtrarTeoria('acordes',this)">Acordes</span><span class="chip" onclick="filtrarTeoria('general',this)">General</span></div><div id="lista-teoria"><p style="text-align:center;color:#aaa">Cargando teoría...</p></div></div>
-
 <div id="acordes" class="seccion"><h2>Biblioteca - 35 tipos</h2><input id="buscador" oninput="buscar()" placeholder="🔍 Busca: C, Am, Re, Sib, Mib" style="width:100%;padding:13px;border-radius:25px;margin:10px 0;border:none;box-sizing:border-box"><div id="filtros-tipo"></div><div id="filtros-tono" style="margin-top:8px"></div><p id="total"></p><h3 id="titulo-grupo">Mayores</h3><div id="lista-acordes"></div></div>
 <div id="juego-sec" class="seccion"><h2>🎮 Juego</h2><div class="juego-box"><p id="juego-progreso">Pregunta 1 de 10 - Puntos: 0</p><div class="barra-progreso"><div id="juego-barra"></div></div><p>¿Cómo se forma este acorde?</p><h2 id="juego-acorde">Do</h2><p style="font-size:12px;color:#aaa">Puedes escribir Sib o A#, es lo mismo. Ej: Do - Mi - Sol - Sib</p><input id="juego-input" placeholder="Ej: Do - Mi - Sol - Sib" style="width:100%;padding:14px;border-radius:25px;background:#222;color:#fff;border:2px solid #F5C518;text-align:center;box-sizing:border-box"><p id="juego-feedback"></p><button class="btn-escuchar" onclick="comprobarRespuesta()">Comprobar ✅</button> <button class="btn-limpiar" onclick="escucharJuego()">🔊 Escuchar</button> <button class="btn-limpiar" id="btn-juego-siguiente" style="display:none" onclick="siguientePregunta()">Siguiente ➡️</button><p id="juego-correcta" style="color:#aaa"></p></div><button class="btn-practicar-grande" onclick="empezarJuego()">🔄 Jugar otra vez</button></div>
 <div id="piano-sec" class="seccion activa"><h2>🎹 Piano y escala</h2><div class="escala-box"><h3>🎼 Escalas</h3><select id="select-escala" onchange="cambiarEscala()"><option value="mayor">Mayor natural</option><option value="menor">Menor natural</option><option value="pentMayor">Pentatónica mayor</option><option value="pentMenor">Pentatónica menor</option><option value="blues">Blues / Rock</option></select><select id="select-tonica" onchange="cambiarEscala()"><option value="C">Do - C</option><option value="C#">Do# - C#</option><option value="D">Re - D</option><option value="D#">Re# - D#</option><option value="E">Mi - E</option><option value="F">Fa - F</option><option value="F#">Fa# - F#</option><option value="G">Sol - G</option><option value="G#">Sol# - G#</option><option value="A">La - A</option><option value="A#">La# - A#</option><option value="B">Si - B</option></select><h3 id="escala-nombre">Escala de Do Mayor</h3><p id="escala-notas" style="color:#F5C518;font-weight:bold">Do - Re - Mi - Fa - Sol - La - Si - Do</p><button class="btn-escuchar" onclick="escucharEscala()">🔊 Escuchar escala</button></div><div id="practica-box" class="practica-box"><p id="practica-titulo">🎯 Practica</p><h3 id="practica-siguiente">Toca: C</h3><p id="practica-progreso-texto"></p><div class="barra-progreso"><div id="practica-barra"></div></div><p id="practica-mensaje" style="color:#F5C518;font-weight:bold"></p><button class="btn-limpiar" onclick="salirPractica()">Salir</button></div><div class="card-acorde"><div class="card-left"><p>Toca</p><h3 id="titulo-teclas">Toca 3 teclas</h3></div><div class="card-right" id="nombre-acorde">—</div></div><p id="teclas-linea">Teclas: ninguna</p><div class="piano-fondo"><div class="piano-real" id="piano-detector"></div></div><p style="text-align:center;color:#aaa">Toca para prender, vuelve a tocar para apagar</p><div style="display:flex;gap:10px;justify-content:center"><button class="btn-escuchar" onclick="escuchar()">🔊 Escuchar</button><button class="btn-limpiar" onclick="limpiarTeclas()">◇ Limpiar</button></div><p id="info-acorde" style="text-align:center;color:#F5C518"></p></div>
@@ -105,5 +103,36 @@ crearPiano("piano-detector",true);crearPiano("piano-hoja",false);crearPiano("pia
 dibujarFiltros();dibujarAcordes();cambiarEscala();dibujarHoja();empezarJuego();
 </script>
 <script src="teoria/teoria.js"></script>
-<script>if(typeof dibujarTeoria==='function') dibujarTeoria();</script>
+<script>
+var filtroTeoriaActual="todo";
+var busquedaTeoriaActual="";
+function dibujarTeoria(){
+  var lista=document.getElementById("lista-teoria");
+  if(!lista) return;
+  if(typeof TEORIA==="undefined"||!TEORIA.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay teoría cargada - revisa teoria/teoria.js</p>";return;}
+  var q=busquedaTeoriaActual.toLowerCase();
+  var filtradas=TEORIA.filter(function(t){
+    if(filtroTeoriaActual!=="todo" && t.tema!==filtroTeoriaActual) return false;
+    if(!q) return true;
+    var texto=(t.titulo+" "+t.pregunta+" "+t.respuesta+" "+(t.palabras||"")).toLowerCase();
+    return texto.indexOf(q)>-1;
+  });
+  if(!filtradas.length){lista.innerHTML="<p style='text-align:center;color:#aaa'>No hay resultados</p>";return;}
+  lista.innerHTML=filtradas.map(function(t){
+    return '<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><h3>'+t.titulo+'</h3><small>'+t.tema+'</small><div class="teoria-detalle">'+t.respuesta+'</div></div>';
+  }).join("");
+}
+function buscarTeoria(){
+  var inp=document.getElementById("buscador-teoria");
+  busquedaTeoriaActual=inp?inp.value:"";
+  dibujarTeoria();
+}
+function filtrarTeoria(tema,el){
+  filtroTeoriaActual=tema;
+  document.querySelectorAll("#teoria-sec .chip").forEach(function(c){c.classList.remove("activo")});
+  if(el) el.classList.add("activo");
+  dibujarTeoria();
+}
+dibujarTeoria();
+</script>
 </body></html>

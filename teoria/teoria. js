@@ -412,3 +412,4 @@ function filtrarTeoria(tema,el){
   if(el) el.classList.add("activo");
   dibujarTeoria();
 }
+dibujarTeoria();

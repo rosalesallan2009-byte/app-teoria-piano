@@ -42,126 +42,647 @@
 <button onclick="var s=document.querySelectorAll('.seccion');for(var i=0;i<s.length;i++){s[i].classList.remove('activa')};document.getElementById('acordes').classList.add('activa');window.scrollTo(0,0)">🎸 Acordes</button>
 <button onclick="var s=document.querySelectorAll('.seccion');for(var i=0;i<s.length;i++){s[i].classList.remove('activa')};document.getElementById('retos-sec').classList.add('activa');window.scrollTo(0,0)">🏆 Retos</button>
 </nav>
-<script src="teoria.js?v=112"></script>
+<script src="teoria.js?v=113"></script>
 <script>
-// TODO EN UN SOLO PEDACITO
 var _teclasSel=[];
-function claseDe(nom){if(nom=="Do")return 0;if(nom=="Do#"||nom=="Reb")return 1;if(nom=="Re")return 2;if(nom=="Re#"||nom=="Mib")return 3;if(nom=="Mi")return 4;if(nom=="Fa")return 5;if(nom=="Fa#"||nom=="Solb")return 6;if(nom=="Sol")return 7;if(nom=="Sol#"||nom=="Lab")return 8;if(nom=="La")return 9;if(nom=="La#"||nom=="Sib")return 10;if(nom=="Si")return 11;return 0}
-function nombreDeClase(c){var n=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];return n[((c%12)+12)%12]}
-function notaAArchivo(nom){var c=claseDe(nom);if(c==0)return "C4";if(c==1)return "Cs4";if(c==2)return "D4";if(c==3)return "Ds4";if(c==4)return "E4";if(c==5)return "F4";if(c==6)return "Fs4";if(c==7)return "G4";if(c==8)return "Gs4";if(c==9)return "A4";if(c==10)return "As4";if(c==11)return "B4";return "C4"}
-function tocarSintetizador(nom){
-try{
-var ctx=null;if(window.AudioContext){ctx=new window.AudioContext()}else if(window.webkitAudioContext){ctx=new window.webkitAudioContext()}
-if(!ctx)return;
-if(ctx.state==="suspended"){ctx.resume()}
-var c=claseDe(nom);var base=[261.63,277.18,293.66,311.13,329.63,349.23,369.99,392,415.3,440,466.16,493.88];var f=base[c];
-var t=ctx.currentTime;var o=ctx.createOscillator();o.type="triangle";o.frequency.value=f;var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+1.2);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.3);
-}catch(e){}
+var _audioCtx=null;
+function claseDe(nom){
+if(nom=="Do")return 0;
+if(nom=="Do#")return 1;
+if(nom=="Reb")return 1;
+if(nom=="Re")return 2;
+if(nom=="Re#")return 3;
+if(nom=="Mib")return 3;
+if(nom=="Mi")return 4;
+if(nom=="Fa")return 5;
+if(nom=="Fa#")return 6;
+if(nom=="Solb")return 6;
+if(nom=="Sol")return 7;
+if(nom=="Sol#")return 8;
+if(nom=="Lab")return 8;
+if(nom=="La")return 9;
+if(nom=="La#")return 10;
+if(nom=="Sib")return 10;
+if(nom=="Si")return 11;
+return 0;
+}
+function nombreDeClase(c){
+var n=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
+var idx=c%12;
+if(idx<0)idx=idx+12;
+return n[idx];
 }
 function tocarNota(nom){
 try{
-var a=new Audio("https://tonejs.github.io/audio/salamander/"+notaAArchivo(nom)+".mp3");
-a.volume=1;
-a.onerror=function(){tocarSintetizador(nom)};
-var p=a.play();if(p){p.catch(function(){tocarSintetizador(nom)})}
-}catch(e){tocarSintetizador(nom)}
+if(!_audioCtx){
+if(window.AudioContext){_audioCtx=new window.AudioContext();}
+else if(window.webkitAudioContext){_audioCtx=new window.webkitAudioContext();}
 }
-function probarSonido(){var el=document.getElementById("sonido-estado");if(el)el.textContent="Sonando Do con piano real...";tocarNota("Do");setTimeout(function(){if(el)el.textContent="Si no sonó, sube volumen de multimedia y quita silencio / No molestar."},1500)}
-function tocarJunto(notas){for(var i=0;i<notas.length;i++){tocarNota(notas[i].replace(/ /g,""))}}
+if(!_audioCtx)return;
+if(_audioCtx.state=="suspended"){_audioCtx.resume();}
+var base=[261.63,277.18,293.66,311.13,329.63,349.23,369.99,392,415.3,440,466.16,493.88];
+var f=base[claseDe(nom)];
+var t=_audioCtx.currentTime;
+var o=_audioCtx.createOscillator();
+o.type="triangle";
+o.frequency.value=f;
+var g=_audioCtx.createGain();
+g.gain.setValueAtTime(0.0001,t);
+g.gain.exponentialRampToValueAtTime(0.5,t+0.01);
+g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+o.connect(g);
+g.connect(_audioCtx.destination);
+o.start(t);
+o.stop(t+1.5);
+}catch(e){}
+}
+function probarSonido(){
+var el=document.getElementById("sonido-estado");
+if(el){el.textContent="Sonando Do...";}
+tocarNota("Do");
+}
+function tocarJunto(notas){
+for(var i=0;i<notas.length;i++){tocarNota(notas[i]);}
+}
 function intervalosDe(tipo){
-if(tipo=="Mayor")return [0,4,7];if(tipo=="Menor")return [0,3,7];if(tipo=="Séptima"||tipo=="Dominante 7")return [0,4,7,10];if(tipo=="Mayor 7")return [0,4,7,11];if(tipo=="Menor 7")return [0,3,7,10];if(tipo=="Sus4"||tipo=="Sus")return [0,5,7];if(tipo=="Disminuido")return [0,3,6];if(tipo=="Aumentado")return [0,4,8];if(tipo=="Sexta"||tipo=="Mayor 6")return [0,4,7,9];if(tipo=="9"||tipo=="Dominante 9")return [0,4,7,10,14];if(tipo=="11")return [0,4,7,10,14,17];if(tipo=="13"||tipo=="Dominante 13")return [0,4,7,10,14,21];if(tipo=="Menor 7b5")return [0,3,6,10];if(tipo=="Sus2")return [0,2,7];if(tipo=="6/9")return [0,4,7,9,14];if(tipo=="Add9")return [0,4,7,14];if(tipo=="Maj9"||tipo=="Mayor 9")return [0,4,7,11,14];if(tipo=="Menor 9")return [0,3,7,10,14];if(tipo=="Alt")return [0,4,6,10,13];if(tipo=="Menor 11")return [0,3,7,10,14,17];if(tipo=="Menor 6")return [0,3,7,9];if(tipo=="Aumentada 7")return [0,4,8,10];if(tipo=="Disminuida 7")return [0,3,6,9];if(tipo=="Mayor 7#11")return [0,4,7,11,18];if(tipo=="Menor Maj7")return [0,3,7,11];if(tipo=="7b9")return [0,4,7,10,13];if(tipo=="7#9")return [0,4,7,10,15];if(tipo=="7b13")return [0,4,7,10,20];return [0,4,7];
+if(tipo=="Mayor")return [0,4,7];
+if(tipo=="Menor")return [0,3,7];
+if(tipo=="Septima")return [0,4,7,10];
+if(tipo=="Dominante 7")return [0,4,7,10];
+if(tipo=="Mayor 7")return [0,4,7,11];
+if(tipo=="Menor 7")return [0,3,7,10];
+if(tipo=="Sus4")return [0,5,7];
+if(tipo=="Sus")return [0,5,7];
+if(tipo=="Disminuido")return [0,3,6];
+if(tipo=="Aumentado")return [0,4,8];
+if(tipo=="Sexta")return [0,4,7,9];
+if(tipo=="Mayor 6")return [0,4,7,9];
+if(tipo=="9")return [0,4,7,10,14];
+if(tipo=="Dominante 9")return [0,4,7,10,14];
+if(tipo=="11")return [0,4,7,10,14,17];
+if(tipo=="13")return [0,4,7,10,14,21];
+if(tipo=="Dominante 13")return [0,4,7,10,14,21];
+if(tipo=="Menor 7b5")return [0,3,6,10];
+if(tipo=="Sus2")return [0,2,7];
+if(tipo=="6/9")return [0,4,7,9,14];
+if(tipo=="Add9")return [0,4,7,14];
+if(tipo=="Maj9")return [0,4,7,11,14];
+if(tipo=="Mayor 9")return [0,4,7,11,14];
+if(tipo=="Menor 9")return [0,3,7,10,14];
+if(tipo=="Alt")return [0,4,6,10,13];
+if(tipo=="Menor 11")return [0,3,7,10,14,17];
+if(tipo=="Menor 6")return [0,3,7,9];
+if(tipo=="Aumentada 7")return [0,4,8,10];
+if(tipo=="Disminuida 7")return [0,3,6,9];
+if(tipo=="Mayor 7#11")return [0,4,7,11,18];
+if(tipo=="Menor Maj7")return [0,3,7,11];
+if(tipo=="7b9")return [0,4,7,10,13];
+if(tipo=="7#9")return [0,4,7,10,15];
+if(tipo=="7b13")return [0,4,7,10,20];
+return [0,4,7];
 }
-function raizAClase(raiz){if(raiz=="C")return 0;if(raiz=="C#")return 1;if(raiz=="D")return 2;if(raiz=="D#")return 3;if(raiz=="E")return 4;if(raiz=="F")return 5;if(raiz=="F#")return 6;if(raiz=="G")return 7;if(raiz=="G#")return 8;if(raiz=="A")return 9;if(raiz=="A#")return 10;if(raiz=="B")return 11;return 0}
-function escucharAcorde(tipo){var m={C:["Do","Mi","Sol"],"C#":["Do#","Fa","Sol#"],D:["Re","Fa#","La"],"D#":["Re#","Sol","La#"],E:["Mi","Sol#","Si"],F:["Fa","La","Do"],"F#":["Fa#","La#","Do#"],G:["Sol","Si","Re"],"G#":["Sol#","Do","Re#"],A:["La","Do#","Mi"],"A#":["La#","Re","Fa"],B:["Si","Re#","Fa#"]};tocarJunto(m[tipo]||["Do","Mi","Sol"])}
-function escucharAcorde2(raiz,tipo){var rc=raizAClase(raiz);var ints=intervalosDe(tipo);var notas=[];for(var i=0;i<ints.length;i++){notas.push(nombreDeClase(rc+ints[i])}tocarJunto(notas)}
-function uniq(arr){var o={};var r=[];for(var i=0;i<arr.length;i++){if(!o[arr[i]]){o[arr[i]]=1;r.push(arr[i])}}return r}
+function raizAClase(raiz){
+if(raiz=="C")return 0;
+if(raiz=="C#")return 1;
+if(raiz=="D")return 2;
+if(raiz=="D#")return 3;
+if(raiz=="E")return 4;
+if(raiz=="F")return 5;
+if(raiz=="F#")return 6;
+if(raiz=="G")return 7;
+if(raiz=="G#")return 8;
+if(raiz=="A")return 9;
+if(raiz=="A#")return 10;
+if(raiz=="B")return 11;
+return 0;
+}
+function escucharAcorde(tipo){
+var notas=["Do","Mi","Sol"];
+if(tipo=="C")notas=["Do","Mi","Sol"];
+if(tipo=="D")notas=["Re","Fa#","La"];
+if(tipo=="E")notas=["Mi","Sol#","Si"];
+if(tipo=="F")notas=["Fa","La","Do"];
+if(tipo=="G")notas=["Sol","Si","Re"];
+if(tipo=="A")notas=["La","Do#","Mi"];
+if(tipo=="B")notas=["Si","Re#","Fa#"];
+tocarJunto(notas);
+}
+function escucharAcorde2(raiz,tipo){
+var rc=raizAClase(raiz);
+var ints=intervalosDe(tipo);
+var notas=[];
+for(var i=0;i<ints.length;i++){
+var nn=nombreDeClase(rc+ints[i]);
+notas.push(nn);
+}
+tocarJunto(notas);
+}
+function uniq(arr){
+var o={};
+var r=[];
+for(var i=0;i<arr.length;i++){if(!o[arr[i]]){o[arr[i]]=1;r.push(arr[i]);}}
+return r;
+}
 function pulsarTecla(el,nota,zona){
-var estaba=false;try{estaba=el.classList.contains("tocada")}catch(e){}
-try{if(estaba){el.classList.remove("tocada");el.style.background="";}else{el.classList.add("tocada");el.style.background="#F5C518";}}catch(e){}
-try{tocarNota(nota)}catch(e2){}
+var estaba=false;
+try{estaba=el.classList.contains("tocada");}catch(e){}
 try{
-if(zona==="detector"){
-var idx=_teclasSel.indexOf(nota);if(idx>=0){_teclasSel.splice(idx,1)}else{_teclasSel.push(nota)}
+if(estaba){el.classList.remove("tocada");el.style.background="";}
+else{el.classList.add("tocada");el.style.background="#F5C518";}
+}catch(e){}
+try{tocarNota(nota);}catch(e2){}
+try{
+if(zona=="detector"){
+var idx=_teclasSel.indexOf(nota);
+if(idx>=0){_teclasSel.splice(idx,1);}
+else{_teclasSel.push(nota);}
 var u=uniq(_teclasSel);
-var a=document.getElementById("teclas-linea");if(a)a.textContent="Teclas: "+(u.join(" - ")||"ninguna");
-var b=document.getElementById("titulo-teclas");if(b)b.textContent="Toca "+u.length+" teclas";
-var c=document.getElementById("nombre-acorde");if(c)c.textContent=u.length>=3?u.join(" - "):"—";
+var a=document.getElementById("teclas-linea");
+if(a){a.textContent="Teclas: "+(u.join(" - ")||"ninguna");}
+var b=document.getElementById("titulo-teclas");
+if(b){b.textContent="Toca "+u.length+" teclas";}
+var c=document.getElementById("nombre-acorde");
+if(c){c.textContent=u.length>=3?u.join(" - "):"—";}
 }
-if(zona==="caida"){caidaTocar(nota)}
-if(zona==="eco"){tocarEco(nota)}
+if(zona=="caida"){caidaTocar(nota);}
+if(zona=="eco"){tocarEco(nota);}
 }catch(e3){}
 }
-function limpiarTeclas(){_teclasSel=[];var els=document.querySelectorAll("#piano-detector .tocada");for(var i=0;i<els.length;i++){els[i].classList.remove("tocada");els[i].style.background=""}var a=document.getElementById("teclas-linea");if(a)a.textContent="Teclas: ninguna";var b=document.getElementById("nombre-acorde");if(b)b.textContent="—";var c=document.getElementById("titulo-teclas");if(c)c.textContent="Toca 3 teclas"}
-function escucharSel(){if(_teclasSel.length)tocarJunto(_teclasSel)}
-function limpiarPuntos(id){var piano=document.getElementById(id);if(!piano)return;var teclas=piano.querySelectorAll("[data-nota]");for(var i=0;i<teclas.length;i++){teclas[i].classList.remove("punto")}}
-function marcarEscala(id,notas){var piano=document.getElementById(id);if(!piano)return;var clases=[];for(var k=0;k<notas.length;k++){clases.push(claseDe(notas[k])}var teclas=piano.querySelectorAll("[data-nota]");for(var i=0;i<teclas.length;i++){var n=teclas[i].getAttribute("data-nota");var c=claseDe(n);var esta=false;for(var j=0;j<clases.length;j++){if(clases[j]==c)esta=true}if(esta){teclas[i].classList.add("punto")}else{teclas[i].classList.remove("punto")}}}
+function limpiarTeclas(){
+_teclasSel=[];
+var els=document.querySelectorAll("#piano-detector .tocada");
+for(var i=0;i<els.length;i++){els[i].classList.remove("tocada");els[i].style.background="";}
+var a=document.getElementById("teclas-linea");
+if(a){a.textContent="Teclas: ninguna";}
+var b=document.getElementById("nombre-acorde");
+if(b){b.textContent="—";}
+var c=document.getElementById("titulo-teclas");
+if(c){c.textContent="Toca 3 teclas";}
+}
+function escucharSel(){
+if(_teclasSel.length){tocarJunto(_teclasSel);}
+}
+function limpiarPuntos(id){
+var piano=document.getElementById(id);
+if(!piano)return;
+var teclas=piano.querySelectorAll("[data-nota]");
+for(var i=0;i<teclas.length;i++){teclas[i].classList.remove("punto");}
+}
+function marcarEscala(id,notas){
+var piano=document.getElementById(id);
+if(!piano)return;
+var clases=[];
+for(var k=0;k<notas.length;k++){clases.push(claseDe(notas[k]));}
+var teclas=piano.querySelectorAll("[data-nota]");
+for(var i=0;i<teclas.length;i++){
+var n=teclas[i].getAttribute("data-nota");
+var c=claseDe(n);
+var esta=false;
+for(var j=0;j<clases.length;j++){if(clases[j]==c){esta=true;}}
+if(esta){teclas[i].classList.add("punto");}
+else{teclas[i].classList.remove("punto");}
+}
+}
 function cambiarEscala(){
-var sel1=document.getElementById("select-escala");var sel2=document.getElementById("select-tonica");if(!sel1||!sel2)return;
-var tipo=sel1.value;var ton=sel2.value;
-var nombreTipo="Mayor natural";if(tipo=="menor")nombreTipo="Menor natural";if(tipo=="pentMayor")nombreTipo="Pentatónica mayor";if(tipo=="pentMenor")nombreTipo="Pentatónica menor";if(tipo=="blues")nombreTipo="Blues / Rock";
-var pasos=[];if(tipo=="mayor")pasos=[0,2,4,5,7,9,11,12];if(tipo=="menor")pasos=[0,2,3,5,7,8,10,12];if(tipo=="pentMayor")pasos=[0,2,4,7,9,12];if(tipo=="pentMenor")pasos=[0,3,5,7,10,12];if(tipo=="blues")pasos=[0,3,5,6,7,10,12];
+var sel1=document.getElementById("select-escala");
+var sel2=document.getElementById("select-tonica");
+if(!sel1||!sel2)return;
+var tipo=sel1.value;
+var ton=sel2.value;
+var nombreTipo="Mayor natural";
+if(tipo=="menor"){nombreTipo="Menor natural";}
+if(tipo=="pentMayor"){nombreTipo="Pentatónica mayor";}
+if(tipo=="pentMenor"){nombreTipo="Pentatónica menor";}
+if(tipo=="blues"){nombreTipo="Blues / Rock";}
+var pasos=[0,2,4,5,7,9,11,12];
+if(tipo=="menor"){pasos=[0,2,3,5,7,8,10,12];}
+if(tipo=="pentMayor"){pasos=[0,2,4,7,9,12];}
+if(tipo=="pentMenor"){pasos=[0,3,5,7,10,12];}
+if(tipo=="blues"){pasos=[0,3,5,6,7,10,12];}
 var nombres=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
-var tonNombre="Do";if(ton=="C")tonNombre="Do";if(ton=="C#")tonNombre="Do#";if(ton=="D")tonNombre="Re";if(ton=="D#")tonNombre="Re#";if(ton=="E")tonNombre="Mi";if(ton=="F")tonNombre="Fa";if(ton=="F#")tonNombre="Fa#";if(ton=="G")tonNombre="Sol";if(ton=="G#")tonNombre="Sol#";if(ton=="A")tonNombre="La";if(ton=="A#")tonNombre="La#";if(ton=="B")tonNombre="Si";
-var idx=nombres.indexOf(tonNombre);var notas=[];for(var i=0;i<pasos.length;i++){notas.push(nombres[(idx+pasos[i])%12])}
-var t1=document.getElementById("escala-nombre");if(t1)t1.textContent="Escala de "+tonNombre+" "+nombreTipo;
-var t2=document.getElementById("escala-notas");if(t2)t2.textContent=notas.join(" - ");
+var tonNombre="Do";
+if(ton=="C"){tonNombre="Do";}
+if(ton=="C#"){tonNombre="Do#";}
+if(ton=="D"){tonNombre="Re";}
+if(ton=="D#"){tonNombre="Re#";}
+if(ton=="E"){tonNombre="Mi";}
+if(ton=="F"){tonNombre="Fa";}
+if(ton=="F#"){tonNombre="Fa#";}
+if(ton=="G"){tonNombre="Sol";}
+if(ton=="G#"){tonNombre="Sol#";}
+if(ton=="A"){tonNombre="La";}
+if(ton=="A#"){tonNombre="La#";}
+if(ton=="B"){tonNombre="Si";}
+var idx=nombres.indexOf(tonNombre);
+var notas=[];
+for(var i=0;i<pasos.length;i++){notas.push(nombres[(idx+pasos[i])%12]);}
+var t1=document.getElementById("escala-nombre");
+if(t1){t1.textContent="Escala de "+tonNombre+" "+nombreTipo;}
+var t2=document.getElementById("escala-notas");
+if(t2){t2.textContent=notas.join(" - ");}
 marcarEscala("piano-detector",notas);
 }
-function escucharEscala(){var txt=document.getElementById("escala-notas").textContent.split(" - ");if(txt.length==1&&txt[0]=="—")return;for(var i=0;i<txt.length;i++){(function(n,j){setTimeout(function(){tocarNota(n)},j*450)})(txt[i].replace(/ /g,""),i)}}
+function escucharEscala(){
+var el=document.getElementById("escala-notas");
+if(!el)return;
+if(el.textContent=="—")return;
+var txt=el.textContent.split(" - ");
+for(var i=0;i<txt.length;i++){
+(function(n,j){setTimeout(function(){tocarNota(n);},j*450);})(txt[i],i);
+}
+}
 function dibujarHoja(){
-var sel1=document.getElementById("select-hoja");var sel2=document.getElementById("select-hoja-tonica");if(!sel1||!sel2)return;
-var tipo=sel1.value;var ton=sel2.value;
-var tonNombre="Do";if(ton=="C")tonNombre="Do";if(ton=="D")tonNombre="Re";if(ton=="E")tonNombre="Mi";if(ton=="F")tonNombre="Fa";if(ton=="G")tonNombre="Sol";if(ton=="A")tonNombre="La";if(ton=="B")tonNombre="Si";
-var pasos=[];if(tipo=="mayor")pasos=[0,2,4,5,7,9,11,12];else pasos=[0,2,3,5,7,8,10,12];
+var sel1=document.getElementById("select-hoja");
+var sel2=document.getElementById("select-hoja-tonica");
+if(!sel1||!sel2)return;
+var tipo=sel1.value;
+var ton=sel2.value;
+var tonNombre="Do";
+if(ton=="C"){tonNombre="Do";}
+if(ton=="D"){tonNombre="Re";}
+if(ton=="E"){tonNombre="Mi";}
+if(ton=="F"){tonNombre="Fa";}
+if(ton=="G"){tonNombre="Sol";}
+if(ton=="A"){tonNombre="La";}
+if(ton=="B"){tonNombre="Si";}
+var pasos=[0,2,4,5,7,9,11,12];
+if(tipo!="mayor"){pasos=[0,2,3,5,7,8,10,12];}
 var nombres=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
-var idx=nombres.indexOf(tonNombre);var notas=[];for(var i=0;i<pasos.length;i++){var n=nombres[(idx+pasos[i])%12];if(ton=="F"&&n=="La#"){if(tipo=="mayor")n="Sib";else n="Lab"}notas.push(n)}
-var t1=document.getElementById("hoja-titulo");if(t1)t1.textContent="Hoja "+tipo+" en "+tonNombre;
-var t2=document.getElementById("hoja-notas");if(t2)t2.textContent=notas.join(" - ");
+var idx=nombres.indexOf(tonNombre);
+var notas=[];
+for(var i=0;i<pasos.length;i++){
+var n=nombres[(idx+pasos[i])%12];
+if(ton=="F"&&n=="La#"){
+if(tipo=="mayor"){n="Sib";}
+else{n="Lab";}
+}
+notas.push(n);
+}
+var t1=document.getElementById("hoja-titulo");
+if(t1){t1.textContent="Hoja "+tipo+" en "+tonNombre;}
+var t2=document.getElementById("hoja-notas");
+if(t2){t2.textContent=notas.join(" - ");}
 marcarEscala("piano-hoja",notas);
 }
-var _caidaActivo=false;var _caidaPuntos=0;var _caidaVidas=3;var _caidaNota="C";var _caidaTimer=null;
-function empezarCaida(){_caidaPuntos=0;_caidaVidas=3;_caidaActivo=true;var m=document.getElementById("caida-msg");if(m)m.textContent="Toca la nota que cae";var inf=document.getElementById("caida-info");if(inf)inf.textContent="Puntos: 0 | Vidas: 3";tocarNota("Do");siguienteCaida()}
-function siguienteCaida(){var notas=["C","D","E","F","G","A","B"];_caidaNota=notas[Math.floor(Math.random()*notas.length)];var el=document.getElementById("caida-nota");if(!el)return;el.textContent=_caidaNota;el.style.display="flex";el.style.top="0px";var top=0;clearInterval(_caidaTimer);_caidaTimer=setInterval(function(){top+=3;el.style.top=top+"px";if(top>140){clearInterval(_caidaTimer);_caidaVidas--;var inf=document.getElementById("caida-info");if(inf)inf.textContent="Puntos: "+_caidaPuntos+" | Vidas: "+_caidaVidas;if(_caidaVidas<=0){_caidaActivo=false;var mm=document.getElementById("caida-msg");if(mm)mm.textContent="Fin. Puntos: "+_caidaPuntos}else{siguienteCaida()}}},40)}
-function caidaTocar(nota){var letra="C";if(nota=="Do")letra="C";if(nota=="Re")letra="D";if(nota=="Mi")letra="E";if(nota=="Fa")letra="F";if(nota=="Sol")letra="G";if(nota=="La")letra="A";if(nota=="Si")letra="B";if(!_caidaActivo)return;var mm=document.getElementById("caida-msg");if(letra===_caidaNota){_caidaPuntos+=10;clearInterval(_caidaTimer);var el=document.getElementById("caida-nota");if(el)el.style.display="none";var inf=document.getElementById("caida-info");if(inf)inf.textContent="Puntos: "+_caidaPuntos+" | Vidas: "+_caidaVidas;if(mm)mm.textContent="Bien! +10";setTimeout(siguienteCaida,400)}else{if(mm)mm.textContent="Esa no era, era "+_caidaNota}}
-var _ecoSeq=[];var _ecoIdx=0;var _ecoPuntos=0;var _ecoVidas=3;
-function empezarEco(){_ecoSeq=[];_ecoIdx=0;_ecoPuntos=0;_ecoVidas=3;tocarNota("Do");nuevaRondaEco()}
-function nuevaRondaEco(){var notas=["Do","Re","Mi","Fa","Sol","La","Si"];_ecoSeq.push(notas[Math.floor(Math.random()*notas.length)]);_ecoIdx=0;var inf=document.getElementById("eco-info");if(inf)inf.textContent="Puntos: "+_ecoPuntos+" | Ronda: "+_ecoSeq.length+" | Vidas: "+_ecoVidas;escucharEco();mostrarEco()}
-function mostrarEco(){var h="";for(var i=0;i<_ecoSeq.length;i++){h+='<span style="background:#F5C518;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold">'+_ecoSeq[i]+'</span>'}var e=document.getElementById("eco-seq");if(e)e.innerHTML=h}
-function escucharEco(){for(var i=0;i<_ecoSeq.length;i++){(function(n,j){setTimeout(function(){tocarNota(n)},j*450)})(_ecoSeq[i],i)}}
-function tocarEco(n){if(!_ecoSeq.length)return;var mm=document.getElementById("eco-msg");if(n===_ecoSeq[_ecoIdx]){_ecoIdx++;if(_ecoIdx>=_ecoSeq.length){_ecoPuntos+=10;if(mm)mm.textContent="Bien! +10";setTimeout(nuevaRondaEco,600)}}else{_ecoVidas--;if(mm)mm.textContent="Esa no era. Te quedan "+_ecoVidas+" vidas";if(_ecoVidas<=0&&mm)mm.textContent="Fin. Puntos: "+_ecoPuntos}}
+var _caidaActivo=false;
+var _caidaPuntos=0;
+var _caidaVidas=3;
+var _caidaNota="C";
+var _caidaTimer=null;
+function empezarCaida(){
+_caidaPuntos=0;
+_caidaVidas=3;
+_caidaActivo=true;
+var m=document.getElementById("caida-msg");
+if(m){m.textContent="Toca la nota que cae";}
+var inf=document.getElementById("caida-info");
+if(inf){inf.textContent="Puntos: 0 | Vidas: 3";}
+tocarNota("Do");
+siguienteCaida();
+}
+function siguienteCaida(){
+var notas=["C","D","E","F","G","A","B"];
+_caidaNota=notas[Math.floor(Math.random()*notas.length)];
+var el=document.getElementById("caida-nota");
+if(!el)return;
+el.textContent=_caidaNota;
+el.style.display="flex";
+el.style.top="0px";
+var top=0;
+clearInterval(_caidaTimer);
+_caidaTimer=setInterval(function(){
+top=top+3;
+el.style.top=top+"px";
+if(top>140){
+clearInterval(_caidaTimer);
+_caidaVidas--;
+var inf=document.getElementById("caida-info");
+if(inf){inf.textContent="Puntos: "+_caidaPuntos+" | Vidas: "+_caidaVidas;}
+if(_caidaVidas<=0){
+_caidaActivo=false;
+var mm=document.getElementById("caida-msg");
+if(mm){mm.textContent="Fin. Puntos: "+_caidaPuntos;}
+}else{siguienteCaida();}
+}
+},40);
+}
+function caidaTocar(nota){
+var letra="C";
+if(nota=="Do"){letra="C";}
+if(nota=="Re"){letra="D";}
+if(nota=="Mi"){letra="E";}
+if(nota=="Fa"){letra="F";}
+if(nota=="Sol"){letra="G";}
+if(nota=="La"){letra="A";}
+if(nota=="Si"){letra="B";}
+if(!_caidaActivo)return;
+var mm=document.getElementById("caida-msg");
+if(letra==_caidaNota){
+_caidaPuntos=_caidaPuntos+10;
+clearInterval(_caidaTimer);
+var el=document.getElementById("caida-nota");
+if(el){el.style.display="none";}
+var inf=document.getElementById("caida-info");
+if(inf){inf.textContent="Puntos: "+_caidaPuntos+" | Vidas: "+_caidaVidas;}
+if(mm){mm.textContent="Bien! +10";}
+setTimeout(siguienteCaida,400);
+}else{
+if(mm){mm.textContent="Esa no era, era "+_caidaNota;}
+}
+}
+var _ecoSeq=[];
+var _ecoIdx=0;
+var _ecoPuntos=0;
+var _ecoVidas=3;
+function empezarEco(){
+_ecoSeq=[];
+_ecoIdx=0;
+_ecoPuntos=0;
+_ecoVidas=3;
+tocarNota("Do");
+nuevaRondaEco();
+}
+function nuevaRondaEco(){
+var notas=["Do","Re","Mi","Fa","Sol","La","Si"];
+_ecoSeq.push(notas[Math.floor(Math.random()*notas.length)]);
+_ecoIdx=0;
+var inf=document.getElementById("eco-info");
+if(inf){inf.textContent="Puntos: "+_ecoPuntos+" | Ronda: "+_ecoSeq.length+" | Vidas: "+_ecoVidas;}
+escucharEco();
+mostrarEco();
+}
+function mostrarEco(){
+var h="";
+for(var i=0;i<_ecoSeq.length;i++){h=h+'<span style="background:#F5C518;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold">'+_ecoSeq[i]+'</span>';}
+var e=document.getElementById("eco-seq");
+if(e){e.innerHTML=h;}
+}
+function escucharEco(){
+for(var i=0;i<_ecoSeq.length;i++){
+(function(n,j){setTimeout(function(){tocarNota(n);},j*450);})(_ecoSeq[i],i);
+}
+}
+function tocarEco(n){
+if(!_ecoSeq.length)return;
+var mm=document.getElementById("eco-msg");
+if(n==_ecoSeq[_ecoIdx]){
+_ecoIdx++;
+if(_ecoIdx>=_ecoSeq.length){
+_ecoPuntos=_ecoPuntos+10;
+if(mm){mm.textContent="Bien! +10";}
+setTimeout(nuevaRondaEco,600);
+}
+}else{
+_ecoVidas--;
+if(mm){mm.textContent="Esa no era. Te quedan "+_ecoVidas+" vidas";}
+if(_ecoVidas<=0&&mm){mm.textContent="Fin. Puntos: "+_ecoPuntos;}
+}
+}
 var MODULOS=[{id:"M1",titulo:"M1 - Lo básico para tocar",desc:"1. Dedos, Do, Naturales - 2. Escalas y Grados - 3. Primeros acordes"},{id:"M2",titulo:"M2 - Cifrado, progresiones y séptimas",desc:"Conecta con M1: ya sabes acordes, ahora cifrado, tonalidad y progresiones"},{id:"M3",titulo:"M3 - Ya acompañas, ahora suenas bonito",desc:"Conecta con M2: ya sabes progresiones, ahora voicings, dominantes y modos"},{id:"M4",titulo:"M4 - Sonido, interpretación y cierre",desc:"Conecta con M3: ya suenas bonito, ahora sonido, ritmo y practicar"}];
 var _notas=[["C","Do"],["C#","Do#"],["D","Re"],["D#","Re#"],["E","Mi"],["F","Fa"],["F#","Fa#"],["G","Sol"],["G#","Sol#"],["A","La"],["A#","La#"],["B","Si"]];
 var _tipos=[["Mayor","Mayor"],["Menor","Menor"],["Séptima","7"],["Mayor 7","Maj7"],["Menor 7","M7"],["Sus4","Sus4"],["Disminuido","Dis"],["Aumentado","Aum"],["Sexta","6"],["9","9"],["11","11"],["13","13"],["Menor 7b5","M7b5"],["Sus2","Sus2"],["6/9","6/9"],["Add9","Add9"],["Maj9","Maj9"],["Menor 9","M9"],["Alt","Alt"],["Mayor 9","Maj9"],["Menor 11","M11"],["Sus","Sus"],["Dominante 7","7"],["Dominante 9","9"],["Dominante 13","13"],["Mayor 6","6"],["Menor 6","M6"],["Aumentada 7","Aum7"],["Disminuida 7","Dis7"],["Mayor 7#11","Maj7#11"],["Menor Maj7","Mmaj7"],["7b9","7b9"],["7#9","7#9"],["7b13","7b13"]];
-function renderModulos(){if(typeof TEORIA==="undefined"){return}document.getElementById("teoria-titulo").textContent="📚 Teoría - "+TEORIA.length+" preguntas";var h="";for(var i=0;i<MODULOS.length;i++){var m=MODULOS[i];var c=0;for(var j=0;j<TEORIA.length;j++){if(TEORIA[j].modulo===m.id)c++}h+='<div class="modulo" onclick="abrirModulo(\''+m.id+'\')"><h3>'+m.titulo+'</h3><small>'+m.desc+' • '+c+' preguntas</small></div>'}document.getElementById("lista-modulos").innerHTML=h;document.getElementById("lista-teoria").innerHTML=""}
-function abrirModulo(id){renderTeoria(id);document.getElementById("lista-modulos").innerHTML="";window.scrollTo(0,0)}
-function renderTeoria(mod){var h='<button class="btn-limpiar" onclick="renderModulos()">Volver a módulos</button><h3 style="color:#F5C518">'+mod+'</h3>';for(var i=0;i<TEORIA.length;i++){if(TEORIA[i].modulo!==mod)continue;var t=TEORIA[i];var num=i+1;h+='<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.tema+'</small><h3>'+num+'. '+t.titulo+'</h3><small style="color:#F5C518">Toca para ver respuesta</small><div class="teoria-detalle"><b style="color:#F5C518">Respuesta:</b><br>'+t.respuesta+'</div></div>'}document.getElementById("lista-teoria").innerHTML=h}
-function buscarTeoria(){if(typeof TEORIA==="undefined")return;var q=document.getElementById("buscador-teoria").value.toLowerCase();if(!q){renderModulos();return}var h='<button class="btn-limpiar" onclick="document.getElementById(\'buscador-teoria\').value=\'\';renderModulos()">Limpiar</button>';for(var i=0;i<TEORIA.length;i++){var t=TEORIA[i];if((t.titulo+" "+t.respuesta).toLowerCase().indexOf(q)===-1)continue;h+='<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.modulo+' • '+t.tema+'</small><h3>'+(i+1)+'. '+t.titulo+'</h3><div class="teoria-detalle">'+t.respuesta+'</div></div>'}document.getElementById("lista-modulos").innerHTML="";document.getElementById("lista-teoria").innerHTML=h}
-var _tipoSel="Mayor";var _tonoSel="Todos";
-function renderFiltros(){var btns=document.querySelectorAll("#filtros-tipo .filtro");for(var i=0;i<btns.length;i++){if(btns[i].textContent===_tipoSel){btns[i].classList.add("activo")}else{btns[i].classList.remove("activo")}}var btns2=document.querySelectorAll("#filtros-tono .filtro");for(var j=0;j<btns2.length;j++){var txt=btns2[j].textContent;var esTodos=txt==="Todos"&&_tonoSel==="Todos";var mapa2={Do:"C","Do#":"C#",Re:"D","Re#":"D#",Mi:"E",Fa:"F","Fa#":"F#",Sol:"G","Sol#":"G#",La:"A","La#":"A#",Si:"B"};if(esTodos||mapa2[txt]===_tonoSel){btns2[j].classList.add("activo")}else{btns2[j].classList.remove("activo")}}}
-function selTipo(t){_tipoSel=t;document.getElementById("buscador").value="";renderFiltros();renderAcordes()}function selTono(t){_tonoSel=t;document.getElementById("buscador").value="";renderFiltros();renderAcordes()}
-function buscar(){var q=document.getElementById("buscador").value.toLowerCase().replace(/ /g,"");var h="";var count=0;if(q){for(var ti=0;ti<_tipos.length;ti++){var tipo=_tipos[ti][0];for(var ni=0;ni<_notas.length;ni++){var nombre=_notas[ni][1]+" "+tipo;var clave=(_notas[ni][1]+tipo).toLowerCase().replace(/ /g,"");var clave2=(_notas[ni][0]+tipo).toLowerCase().replace(/ /g,"");if(clave.indexOf(q)!==-1||clave2.indexOf(q)!==-1||nombre.toLowerCase().replace(/ /g,"").indexOf(q)!==-1){h+='<div class="tarjeta"><b>'+nombre+'</b><span>'+_notas[ni][0]+' - '+tipo+'</span><button class="btn-sonido" onclick="escucharAcorde2(\''+_notas[ni][0]+'\',\''+tipo+'\')">Escuchar</button><button class="btn-practicar" onclick="empezarPractica(\''+_notas[ni][0]+'\')">Practicar</button></div>';count++}}}document.getElementById("titulo-grupo").textContent="Resultados para "+document.getElementById("buscador").value}else{for(var i=0;i<_notas.length;i++){if(_tonoSel!=="Todos"&&_notas[i][0]!==_tonoSel)continue;var nombre2=_notas[i][1]+" "+_tipoSel;h+='<div class="tarjeta"><b>'+nombre2+'</b><span>'+_notas[i][0]+' - '+_tipoSel+'</span><button class="btn-sonido" onclick="escucharAcorde2(\''+_notas[i][0]+'\',\''+_tipoSel+'\')">Escuchar</button><button class="btn-practicar" onclick="empezarPractica(\''+_notas[i][0]+'\')">Practicar</button></div>';count++}document.getElementById("titulo-grupo").textContent=_tipoSel}document.getElementById("lista-acordes").innerHTML=h||"<p>No hay resultados</p>";document.getElementById("total").textContent="Mostrando "+count+" acordes"}
-function renderAcordes(){buscar()}
-var _practicaLista=[];var _practicaIdx=0;var _practicaAciertos=0;var _practicaActivo2=false;
-function empezarPractica(t){var s=document.querySelectorAll('.seccion');for(var i=0;i<s.length;i++){s[i].classList.remove('activa')};document.getElementById('piano-sec').classList.add('activa');document.getElementById("practica-box").style.display="block";_practicaLista=[t,"C","G","F"];_practicaIdx=0;_practicaAciertos=0;_practicaActivo2=true;actualizarPractica();window.scrollTo(0,0)}
-function actualizarPractica(){var cur=_practicaLista[_practicaIdx%_practicaLista.length];document.getElementById("practica-siguiente").textContent="Toca: "+cur;document.getElementById("practica-progreso-texto").textContent="Aciertos: "+_practicaAciertos+" / "+_practicaIdx;document.getElementById("practica-barra").style.width=Math.min(100,_practicaIdx*10)+"%";document.getElementById("practica-mensaje").textContent="Toca las notas de "+cur+" en el piano";limpiarTeclas()}
-function salirPractica(){document.getElementById("practica-box").style.display="none";_practicaActivo2=false}
-var _nivel="facil";var _juegoLista=[];var _juegoIdx=0;var _juegoPuntos=0;var _ultimoAcorde="";
-function listaFacil(){return [{a:"C",es:["Do","Mi","Sol"],en:["C","E","G"]},{a:"C#",es:["Do#","Fa","Sol#"],en:["C#","F","G#"]},{a:"D",es:["Re","Fa#","La"],en:["D","F#","A"]},{a:"Eb",es:["Mib","Sol","Sib"],en:["Eb","G","Bb"]},{a:"E",es:["Mi","Sol#","Si"],en:["E","G#","B"]},{a:"F",es:["Fa","La","Do"],en:["F","A","C"]},{a:"F#",es:["Fa#","La#","Do#"],en:["F#","A#","C#"]},{a:"G",es:["Sol","Si","Re"],en:["G","B","D"]},{a:"Ab",es:["Lab","Do","Mib"],en:["Ab","C","Eb"]},{a:"A",es:["La","Do#","Mi"],en:["A","C#","E"]},{a:"Bb",es:["Sib","Re","Fa"],en:["Bb","D","F"]},{a:"B",es:["Si","Re#","Fa#"],en:["B","D#","F#"]},{a:"Cm",es:["Do","Mib","Sol"],en:["C","Eb","G"]},{a:"C#m",es:["Do#","Mi","Sol#"],en:["C#","E","G#"]},{a:"Dm",es:["Re","Fa","La"],en:["D","F","A"]},{a:"Ebm",es:["Mib","Solb","Sib"],en:["Eb","Gb","Bb"]},{a:"Em",es:["Mi","Sol","Si"],en:["E","G","B"]},{a:"Fm",es:["Fa","Lab","Do"],en:["F","Ab","C"]},{a:"F#m",es:["Fa#","La","Do#"],en:["F#","A","C#"]},{a:"Gm",es:["Sol","Sib","Re"],en:["G","Bb","D"]},{a:"Abm",es:["Lab","Si","Mib"],en:["Ab","B","Eb"]},{a:"Am",es:["La","Do","Mi"],en:["A","C","E"]},{a:"Bbm",es:["Sib","Reb","Fa"],en:["Bb","Db","F"]},{a:"Bm",es:["Si","Re","Fa#"],en:["B","D","F#"]}]}
-function listaMedio(){return [{a:"C7",es:["Do","Mi","Sol","Sib"],en:["C","E","G","Bb"]},{a:"Cmaj7",es:["Do","Mi","Sol","Si"],en:["C","E","G","B"]},{a:"Cm7",es:["Do","Mib","Sol","Sib"],en:["C","Eb","G","Bb"]},{a:"G7",es:["Sol","Si","Re","Fa"],en:["G","B","D","F"]},{a:"Gmaj7",es:["Sol","Si","Re","Fa#"],en:["G","B","D","F#"]},{a:"Gm7",es:["Sol","Sib","Re","Fa"],en:["G","Bb","D","F"]},{a:"D7",es:["Re","Fa#","La","Do"],en:["D","F#","A","C"]},{a:"Dm7",es:["Re","Fa","La","Do"],en:["D","F","A","C"]},{a:"A7",es:["La","Do#","Mi","Sol"],en:["A","C#","E","G"]},{a:"Am7",es:["La","Do","Mi","Sol"],en:["A","C","E","G"]},{a:"E7",es:["Mi","Sol#","Si","Re"],en:["E","G#","B","D"]},{a:"Em7",es:["Mi","Sol","Si","Re"],en:["E","G","B","D"]},{a:"F7",es:["Fa","La","Do","Mib"],en:["F","A","C","Eb"]},{a:"Fmaj7",es:["Fa","La","Do","Mi"],en:["F","A","C","E"]},{a:"Bm7b5",es:["Si","Re","Fa","La"],en:["B","D","F","A"]},{a:"Cdim7",es:["Do","Mib","Solb","Sib"],en:["C","Eb","Gb","Bb"]}]}
-function listaDificil(){return [{a:"C9",es:["Do","Mi","Sol","Sib","Re"],en:["C","E","G","Bb","D"]},{a:"Cmaj9",es:["Do","Mi","Sol","Si","Re"],en:["C","E","G","B","D"]},{a:"Cm9",es:["Do","Mib","Sol","Sib","Re"],en:["C","Eb","G","Bb","D"]},{a:"C11",es:["Do","Mi","Sol","Sib","Re","Fa"],en:["C","E","G","Bb","D","F"]},{a:"C13",es:["Do","Mi","Sol","Sib","Re","La"],en:["C","E","G","Bb","D","A"]},{a:"C7#9",es:["Do","Mi","Sol","Sib","Re#"],en:["C","E","G","Bb","D#"]},{a:"C7b9",es:["Do","Mi","Sol","Sib","Reb"],en:["C","E","G","Bb","Db"]},{a:"C7b13",es:["Do","Mi","Sol","Sib","Lab"],en:["C","E","G","Bb","Ab"]},{a:"G13",es:["Sol","Si","Re","Fa","Mi"],en:["G","B","D","F","E"]},{a:"Dm9",es:["Re","Fa","La","Do","Mi"],en:["D","F","A","C","E"]},{a:"Am11",es:["La","Do","Mi","Sol","Si"],en:["A","C","E","G","B"]},{a:"Fmaj7#11",es:["Fa","La","Do","Mi","Si"],en:["F","A","C","E","B"]},{a:"C6/9",es:["Do","Mi","Sol","La","Re"],en:["C","E","G","A","D"]},{a:"Calt",es:["Do","Mi","Solb","Sib","Reb"],en:["C","E","Gb","Bb","Db"]},{a:"Ebmaj7",es:["Mib","Sol","Sib","Re"],en:["Eb","G","Bb","D"]},{a:"Ab13",es:["Lab","Do","Mib","Solb","Fa"],en:["Ab","C","Eb","Gb","F"]}]}
-function cambiarNivel(n){_nivel=n;document.getElementById("btn-nivel-facil").className=n==="facil"?"btn-escuchar":"btn-limpiar";document.getElementById("btn-nivel-medio").className=n==="medio"?"btn-escuchar":"btn-limpiar";document.getElementById("btn-nivel-dificil").className=n==="dificil"?"btn-escuchar":"btn-limpiar";var txt=n==="facil"?"Nivel Fácil: Mayores y Menores, naturales y sostenidos":n==="medio"?"Nivel Medio: acordes con 7, maj7, m7, m7b5":"Nivel Difícil: acordes extensos 9, 11, 13, #9, b13";document.getElementById("juego-nivel-texto").textContent=txt;empezarJuego()}
-function empezarJuego(){var base=_nivel==="facil"?listaFacil():_nivel==="medio"?listaMedio():listaDificil();_juegoLista=[];for(var i=0;i<10;i++){var cand=null;var intentos=0;do{cand=base[Math.floor(Math.random()*base.length)];intentos++}while(cand.a===_ultimoAcorde&&intentos<20);if(i>0&&cand.a===_juegoLista[i-1].a){cand=base[(base.indexOf(cand)+1)%base.length]}_juegoLista.push(cand);_ultimoAcorde=cand.a} _juegoIdx=0;_juegoPuntos=0;mostrarPregunta()}
-function mostrarPregunta(){var q=_juegoLista[_juegoIdx];document.getElementById("juego-acorde").textContent=q.a;document.getElementById("juego-progreso").textContent="Pregunta "+(_juegoIdx+1)+" de 10 - Puntos: "+_juegoPuntos;document.getElementById("juego-input").value="";document.getElementById("juego-feedback").textContent="";document.getElementById("btn-juego-siguiente").style.display="none";document.getElementById("juego-correcta").textContent=""}
-function analizarEntrada(s){var original=s.trim();if(!original)return {error:"Escribe tu respuesta primero"};var tokens=original.replace(/,/g," ").replace(/-/g," ").split(/\s+/);var tmp=[];for(var k=0;k<tokens.length;k++){if(tokens[k])tmp.push(tokens[k])}tokens=tmp;var espMap={do:"Do",re:"Re",mi:"Mi",fa:"Fa",sol:"Sol",la:"La",si:"Si","do#":"Do#","re#":"Re#","fa#":"Fa#","sol#":"Sol#","la#":"La#",mib:"Mib",sib:"Sib",lab:"Lab",solb:"Solb",reb:"Reb"};var engMap={c:"C",d:"D",e:"E",f:"F",g:"G",a:"A",b:"B","c#":"C#","d#":"D#","f#":"F#","g#":"G#","a#":"A#",eb:"Eb",bb:"Bb",ab:"Ab",gb:"Gb",db:"Db"};var esCount=0;var enCount=0;var norm=[];for(var i=0;i<tokens.length;i++){var tl=tokens[i].toLowerCase();if(espMap[tl]){esCount++;norm.push(espMap[tl])}else if(engMap[tl]){enCount++;norm.push(engMap[tl])}else{norm.push(tokens[i])}}if(esCount>0&&enCount>0){return {error:"No mezcles. O todo en español (Do Mi Sol) o todo en inglés (C E G), no los dos."}}var idioma=esCount>0?"es":"en";return {tokens:norm,idioma:idioma}}
-function comprobarRespuesta(){var q=_juegoLista[_juegoIdx];var an=analizarEntrada(document.getElementById("juego-input").value);if(an.error){document.getElementById("juego-feedback").textContent=an.error;return}var correcta=q.es;var correctaEn=q.en;var user=an.tokens;var setCorrecto=(an.idioma==="es"?correcta:correctaEn).slice().sort();var setUser=user.slice().sort();var esIgual=setCorrecto.join("-")===setUser.join("-");if(!esIgual){document.getElementById("juego-feedback").textContent="Casi, la correcta es: "+(an.idioma==="es"?correcta.join(" - "):correctaEn.join(" - "));document.getElementById("juego-correcta").textContent="Respuesta: "+(an.idioma==="es"?correcta.join(" - "):correctaEn.join(" - "));document.getElementById("btn-juego-siguiente").style.display="inline-block";return}var esNormal=user[0]===(an.idioma==="es"?correcta[0]:correctaEn[0]);_juegoPuntos+=10;if(esNormal){document.getElementById("juego-feedback").textContent="Correcto! En posición normal. +10"}else{var pos=setCorrecto.indexOf(user[0]);var inv=pos===1?"1ra inversión":pos===2?"2da inversión":pos===3?"3ra inversión":"inversión";document.getElementById("juego-feedback").textContent="Correcto, pero en "+inv+" (bajo en "+user[0]+"). +10"}document.getElementById("juego-correcta").textContent="Respuesta: "+(an.idioma==="es"?correcta.join(" - "):correctaEn.join(" - "))+" | Tu respuesta: "+user.join(" - ");document.getElementById("btn-juego-siguiente").style.display="inline-block"}
-function siguientePregunta(){_juegoIdx++;if(_juegoIdx>=10){document.getElementById("juego-feedback").textContent="Juego terminado! Puntos: "+_juegoPuntos;return}mostrarPregunta()}
-function escucharJuego(){var q=_juegoLista[_juegoIdx];tocarJunto(q.es)}
+function renderModulos(){
+if(typeof TEORIA=="undefined"){return;}
+document.getElementById("teoria-titulo").textContent="📚 Teoría - "+TEORIA.length+" preguntas";
+var h="";
+for(var i=0;i<MODULOS.length;i++){
+var m=MODULOS[i];
+var c=0;
+for(var j=0;j<TEORIA.length;j++){if(TEORIA[j].modulo==m.id){c++;}}
+h=h+'<div class="modulo" onclick="abrirModulo(\''+m.id+'\')"><h3>'+m.titulo+'</h3><small>'+m.desc+' • '+c+' preguntas</small></div>';
+}
+document.getElementById("lista-modulos").innerHTML=h;
+document.getElementById("lista-teoria").innerHTML="";
+}
+function abrirModulo(id){
+renderTeoria(id);
+document.getElementById("lista-modulos").innerHTML="";
+window.scrollTo(0,0);
+}
+function renderTeoria(mod){
+var h='<button class="btn-limpiar" onclick="renderModulos()">Volver a módulos</button><h3 style="color:#F5C518">'+mod+'</h3>';
+for(var i=0;i<TEORIA.length;i++){
+if(TEORIA[i].modulo!==mod)continue;
+var t=TEORIA[i];
+var num=i+1;
+h=h+'<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.tema+'</small><h3>'+num+'. '+t.titulo+'</h3><small style="color:#F5C518">Toca para ver respuesta</small><div class="teoria-detalle"><b style="color:#F5C518">Respuesta:</b><br>'+t.respuesta+'</div></div>';
+}
+document.getElementById("lista-teoria").innerHTML=h;
+}
+function buscarTeoria(){
+if(typeof TEORIA=="undefined")return;
+var q=document.getElementById("buscador-teoria").value.toLowerCase();
+if(!q){renderModulos();return;}
+var h='<button class="btn-limpiar" onclick="document.getElementById(\'buscador-teoria\').value=\'\';renderModulos()">Limpiar</button>';
+for(var i=0;i<TEORIA.length;i++){
+var t=TEORIA[i];
+if((t.titulo+" "+t.respuesta).toLowerCase().indexOf(q)==-1)continue;
+h=h+'<div class="teoria-card" onclick="this.classList.toggle(\'abierta\')"><small>'+t.modulo+' • '+t.tema+'</small><h3>'+(i+1)+'. '+t.titulo+'</h3><div class="teoria-detalle">'+t.respuesta+'</div></div>';
+}
+document.getElementById("lista-modulos").innerHTML="";
+document.getElementById("lista-teoria").innerHTML=h;
+}
+var _tipoSel="Mayor";
+var _tonoSel="Todos";
+function renderFiltros(){
+var btns=document.querySelectorAll("#filtros-tipo .filtro");
+for(var i=0;i<btns.length;i++){
+if(btns[i].textContent==_tipoSel){btns[i].classList.add("activo");}
+else{btns[i].classList.remove("activo");}
+}
+var btns2=document.querySelectorAll("#filtros-tono .filtro");
+for(var j=0;j<btns2.length;j++){
+var txt=btns2[j].textContent;
+var esTodos=txt=="Todos"&&_tonoSel=="Todos";
+var mapa2={Do:"C","Do#":"C#",Re:"D","Re#":"D#",Mi:"E",Fa:"F","Fa#":"F#",Sol:"G","Sol#":"G#",La:"A","La#":"A#",Si:"B"};
+if(esTodos||mapa2[txt]==_tonoSel){btns2[j].classList.add("activo");}
+else{btns2[j].classList.remove("activo");}
+}
+}
+function selTipo(t){_tipoSel=t;document.getElementById("buscador").value="";renderFiltros();renderAcordes();}
+function selTono(t){_tonoSel=t;document.getElementById("buscador").value="";renderFiltros();renderAcordes();}
+function buscar(){
+var q=document.getElementById("buscador").value.toLowerCase().replace(/ /g,"");
+var h="";
+var count=0;
+if(q){
+for(var ti=0;ti<_tipos.length;ti++){
+var tipo=_tipos[ti][0];
+for(var ni=0;ni<_notas.length;ni++){
+var nombre=_notas[ni][1]+" "+tipo;
+var clave=(_notas[ni][1]+tipo).toLowerCase().replace(/ /g,"");
+var clave2=(_notas[ni][0]+tipo).toLowerCase().replace(/ /g,"");
+if(clave.indexOf(q)!==-1||clave2.indexOf(q)!==-1||nombre.toLowerCase().replace(/ /g,"").indexOf(q)!==-1){
+h=h+'<div class="tarjeta"><b>'+nombre+'</b><span>'+_notas[ni][0]+' - '+tipo+'</span><button class="btn-sonido" onclick="escucharAcorde2(\''+_notas[ni][0]+'\',\''+tipo+'\')">Escuchar</button><button class="btn-practicar" onclick="empezarPractica(\''+_notas[ni][0]+'\')">Practicar</button></div>';
+count++;
+}
+}
+}
+document.getElementById("titulo-grupo").textContent="Resultados para "+document.getElementById("buscador").value;
+}else{
+for(var i=0;i<_notas.length;i++){
+if(_tonoSel!=="Todos"&&_notas[i][0]!==_tonoSel)continue;
+var nombre2=_notas[i][1]+" "+_tipoSel;
+h=h+'<div class="tarjeta"><b>'+nombre2+'</b><span>'+_notas[i][0]+' - '+_tipoSel+'</span><button class="btn-sonido" onclick="escucharAcorde2(\''+_notas[i][0]+'\',\''+_tipoSel+'\')">Escuchar</button><button class="btn-practicar" onclick="empezarPractica(\''+_notas[i][0]+'\')">Practicar</button></div>';
+count++;
+}
+document.getElementById("titulo-grupo").textContent=_tipoSel;
+}
+document.getElementById("lista-acordes").innerHTML=h||"<p>No hay resultados</p>";
+document.getElementById("total").textContent="Mostrando "+count+" acordes";
+}
+function renderAcordes(){buscar();}
+var _practicaLista=[];
+var _practicaIdx=0;
+var _practicaAciertos=0;
+var _practicaActivo2=false;
+function empezarPractica(t){
+var s=document.querySelectorAll('.seccion');
+for(var i=0;i<s.length;i++){s[i].classList.remove('activa');}
+document.getElementById('piano-sec').classList.add('activa');
+document.getElementById("practica-box").style.display="block";
+_practicaLista=[t,"C","G","F"];
+_practicaIdx=0;
+_practicaAciertos=0;
+_practicaActivo2=true;
+actualizarPractica();
+window.scrollTo(0,0);
+}
+function actualizarPractica(){
+var cur=_practicaLista[_practicaIdx%_practicaLista.length];
+document.getElementById("practica-siguiente").textContent="Toca: "+cur;
+document.getElementById("practica-progreso-texto").textContent="Aciertos: "+_practicaAciertos+" / "+_practicaIdx;
+document.getElementById("practica-barra").style.width=Math.min(100,_practicaIdx*10)+"%";
+document.getElementById("practica-mensaje").textContent="Toca las notas de "+cur+" en el piano";
+limpiarTeclas();
+}
+function salirPractica(){
+document.getElementById("practica-box").style.display="none";
+_practicaActivo2=false;
+}
+var _nivel="facil";
+var _juegoLista=[];
+var _juegoIdx=0;
+var _juegoPuntos=0;
+var _ultimoAcorde="";
+function listaFacil(){
+return [{a:"C",es:["Do","Mi","Sol"],en:["C","E","G"]},{a:"C#",es:["Do#","Fa","Sol#"],en:["C#","F","G#"]},{a:"D",es:["Re","Fa#","La"],en:["D","F#","A"]},{a:"Eb",es:["Mib","Sol","Sib"],en:["Eb","G","Bb"]},{a:"E",es:["Mi","Sol#","Si"],en:["E","G#","B"]},{a:"F",es:["Fa","La","Do"],en:["F","A","C"]},{a:"F#",es:["Fa#","La#","Do#"],en:["F#","A#","C#"]},{a:"G",es:["Sol","Si","Re"],en:["G","B","D"]},{a:"Ab",es:["Lab","Do","Mib"],en:["Ab","C","Eb"]},{a:"A",es:["La","Do#","Mi"],en:["A","C#","E"]},{a:"Bb",es:["Sib","Re","Fa"],en:["Bb","D","F"]},{a:"B",es:["Si","Re#","Fa#"],en:["B","D#","F#"]},{a:"Cm",es:["Do","Mib","Sol"],en:["C","Eb","G"]},{a:"C#m",es:["Do#","Mi","Sol#"],en:["C#","E","G#"]},{a:"Dm",es:["Re","Fa","La"],en:["D","F","A"]},{a:"Ebm",es:["Mib","Solb","Sib"],en:["Eb","Gb","Bb"]},{a:"Em",es:["Mi","Sol","Si"],en:["E","G","B"]},{a:"Fm",es:["Fa","Lab","Do"],en:["F","Ab","C"]},{a:"F#m",es:["Fa#","La","Do#"],en:["F#","A","C#"]},{a:"Gm",es:["Sol","Sib","Re"],en:["G","Bb","D"]},{a:"Abm",es:["Lab","Si","Mib"],en:["Ab","B","Eb"]},{a:"Am",es:["La","Do","Mi"],en:["A","C","E"]},{a:"Bbm",es:["Sib","Reb","Fa"],en:["Bb","Db","F"]},{a:"Bm",es:["Si","Re","Fa#"],en:["B","D","F#"]}];
+}
+function listaMedio(){
+return [{a:"C7",es:["Do","Mi","Sol","Sib"],en:["C","E","G","Bb"]},{a:"Cmaj7",es:["Do","Mi","Sol","Si"],en:["C","E","G","B"]},{a:"Cm7",es:["Do","Mib","Sol","Sib"],en:["C","Eb","G","Bb"]},{a:"G7",es:["Sol","Si","Re","Fa"],en:["G","B","D","F"]},{a:"Gmaj7",es:["Sol","Si","Re","Fa#"],en:["G","B","D","F#"]},{a:"Gm7",es:["Sol","Sib","Re","Fa"],en:["G","Bb","D","F"]},{a:"D7",es:["Re","Fa#","La","Do"],en:["D","F#","A","C"]},{a:"Dm7",es:["Re","Fa","La","Do"],en:["D","F","A","C"]},{a:"A7",es:["La","Do#","Mi","Sol"],en:["A","C#","E","G"]},{a:"Am7",es:["La","Do","Mi","Sol"],en:["A","C","E","G"]},{a:"E7",es:["Mi","Sol#","Si","Re"],en:["E","G#","B","D"]},{a:"Em7",es:["Mi","Sol","Si","Re"],en:["E","G","B","D"]},{a:"F7",es:["Fa","La","Do","Mib"],en:["F","A","C","Eb"]},{a:"Fmaj7",es:["Fa","La","Do","Mi"],en:["F","A","C","E"]},{a:"Bm7b5",es:["Si","Re","Fa","La"],en:["B","D","F","A"]},{a:"Cdim7",es:["Do","Mib","Solb","Sib"],en:["C","Eb","Gb","Bb"]}];
+}
+function listaDificil(){
+return [{a:"C9",es:["Do","Mi","Sol","Sib","Re"],en:["C","E","G","Bb","D"]},{a:"Cmaj9",es:["Do","Mi","Sol","Si","Re"],en:["C","E","G","B","D"]},{a:"Cm9",es:["Do","Mib","Sol","Sib","Re"],en:["C","Eb","G","Bb","D"]},{a:"C11",es:["Do","Mi","Sol","Sib","Re","Fa"],en:["C","E","G","Bb","D","F"]},{a:"C13",es:["Do","Mi","Sol","Sib","Re","La"],en:["C","E","G","Bb","D","A"]},{a:"C7#9",es:["Do","Mi","Sol","Sib","Re#"],en:["C","E","G","Bb","D#"]},{a:"C7b9",es:["Do","Mi","Sol","Sib","Reb"],en:["C","E","G","Bb","Db"]},{a:"C7b13",es:["Do","Mi","Sol","Sib","Lab"],en:["C","E","G","Bb","Ab"]},{a:"G13",es:["Sol","Si","Re","Fa","Mi"],en:["G","B","D","F","E"]},{a:"Dm9",es:["Re","Fa","La","Do","Mi"],en:["D","F","A","C","E"]},{a:"Am11",es:["La","Do","Mi","Sol","Si"],en:["A","C","E","G","B"]},{a:"Fmaj7#11",es:["Fa","La","Do","Mi","Si"],en:["F","A","C","E","B"]},{a:"C6/9",es:["Do","Mi","Sol","La","Re"],en:["C","E","G","A","D"]},{a:"Calt",es:["Do","Mi","Solb","Sib","Reb"],en:["C","E","Gb","Bb","Db"]},{a:"Ebmaj7",es:["Mib","Sol","Sib","Re"],en:["Eb","G","Bb","D"]},{a:"Ab13",es:["Lab","Do","Mib","Solb","Fa"],en:["Ab","C","Eb","Gb","F"]}];
+}
+function cambiarNivel(n){
+_nivel=n;
+document.getElementById("btn-nivel-facil").className=n=="facil"?"btn-escuchar":"btn-limpiar";
+document.getElementById("btn-nivel-medio").className=n=="medio"?"btn-escuchar":"btn-limpiar";
+document.getElementById("btn-nivel-dificil").className=n=="dificil"?"btn-escuchar":"btn-limpiar";
+var txt="Nivel Fácil: Mayores y Menores, naturales y sostenidos";
+if(n=="medio"){txt="Nivel Medio: acordes con 7, maj7, m7, m7b5";}
+if(n=="dificil"){txt="Nivel Difícil: acordes extensos 9, 11, 13, #9, b13";}
+document.getElementById("juego-nivel-texto").textContent=txt;
+empezarJuego();
+}
+function empezarJuego(){
+var base=listaFacil();
+if(_nivel=="medio"){base=listaMedio();}
+if(_nivel=="dificil"){base=listaDificil();}
+_juegoLista=[];
+for(var i=0;i<10;i++){
+var cand=base[Math.floor(Math.random()*base.length)];
+if(i>0&&cand.a==_juegoLista[i-1].a){cand=base[(base.indexOf(cand)+1)%base.length];}
+_juegoLista.push(cand);
+}
+_juegoIdx=0;
+_juegoPuntos=0;
+mostrarPregunta();
+}
+function mostrarPregunta(){
+var q=_juegoLista[_juegoIdx];
+document.getElementById("juego-acorde").textContent=q.a;
+document.getElementById("juego-progreso").textContent="Pregunta "+(_juegoIdx+1)+" de 10 - Puntos: "+_juegoPuntos;
+document.getElementById("juego-input").value="";
+document.getElementById("juego-feedback").textContent="";
+document.getElementById("btn-juego-siguiente").style.display="none";
+document.getElementById("juego-correcta").textContent="";
+}
+function analizarEntrada(s){
+var original=s.trim();
+if(!original){return {error:"Escribe tu respuesta primero"};}
+var tokens=original.replace(/,/g," ").replace(/-/g," ").split(/\s+/);
+var tmp=[];
+for(var k=0;k<tokens.length;k++){if(tokens[k]){tmp.push(tokens[k]);}}
+tokens=tmp;
+var espMap={do:"Do",re:"Re",mi:"Mi",fa:"Fa",sol:"Sol",la:"La",si:"Si","do#":"Do#","re#":"Re#","fa#":"Fa#","sol#":"Sol#","la#":"La#",mib:"Mib",sib:"Sib",lab:"Lab",solb:"Solb",reb:"Reb"};
+var engMap={c:"C",d:"D",e:"E",f:"F",g:"G",a:"A",b:"B","c#":"C#","d#":"D#","f#":"F#","g#":"G#","a#":"A#",eb:"Eb",bb:"Bb",ab:"Ab",gb:"Gb",db:"Db"};
+var esCount=0;
+var enCount=0;
+var norm=[];
+for(var i=0;i<tokens.length;i++){
+var tl=tokens[i].toLowerCase();
+if(espMap[tl]){esCount++;norm.push(espMap[tl]);}
+else if(engMap[tl]){enCount++;norm.push(engMap[tl]);}
+else{norm.push(tokens[i]);}
+}
+if(esCount>0&&enCount>0){return {error:"No mezcles. O todo en español (Do Mi Sol) o todo en inglés (C E G), no los dos."};}
+var idioma="en";
+if(esCount>0){idioma="es";}
+return {tokens:norm,idioma:idioma};
+}
+function comprobarRespuesta(){
+var q=_juegoLista[_juegoIdx];
+var an=analizarEntrada(document.getElementById("juego-input").value);
+if(an.error){document.getElementById("juego-feedback").textContent=an.error;return;}
+var correcta=q.es;
+var correctaEn=q.en;
+var user=an.tokens;
+var setCorrecto=correcta.slice().sort();
+if(an.idioma!="es"){setCorrecto=correctaEn.slice().sort();}
+var setUser=user.slice().sort();
+var esIgual=setCorrecto.join("-")==setUser.join("-");
+if(!esIgual){
+var txt1=correcta.join(" - ");
+if(an.idioma!="es"){txt1=correctaEn.join(" - ");}
+document.getElementById("juego-feedback").textContent="Casi, la correcta es: "+txt1;
+document.getElementById("juego-correcta").textContent="Respuesta: "+txt1;
+document.getElementById("btn-juego-siguiente").style.display="inline-block";
+return;
+}
+var primero=correcta[0];
+if(an.idioma!="es"){primero=correctaEn[0];}
+var esNormal=user[0]==primero;
+_juegoPuntos=_juegoPuntos+10;
+if(esNormal){document.getElementById("juego-feedback").textContent="Correcto! En posición normal. +10";}
+else{
+var pos=setCorrecto.indexOf(user[0]);
+var inv="inversión";
+if(pos==1){inv="1ra inversión";}
+if(pos==2){inv="2da inversión";}
+if(pos==3){inv="3ra inversión";}
+document.getElementById("juego-feedback").textContent="Correcto, pero en "+inv+" (bajo en "+user[0]+"). +10";
+}
+var txt2=correcta.join(" - ");
+if(an.idioma!="es"){txt2=correctaEn.join(" - ");}
+document.getElementById("juego-correcta").textContent="Respuesta: "+txt2+" | Tu respuesta: "+user.join(" - ");
+document.getElementById("btn-juego-siguiente").style.display="inline-block";
+}
+function siguientePregunta(){
+_juegoIdx++;
+if(_juegoIdx>=10){document.getElementById("juego-feedback").textContent="Juego terminado! Puntos: "+_juegoPuntos;return;}
+mostrarPregunta();
+}
+function escucharJuego(){
+var q=_juegoLista[_juegoIdx];
+tocarJunto(q.es);
+}
 limpiarPuntos("piano-detector");
 limpiarPuntos("piano-hoja");
-try{renderFiltros()}catch(e){}
-try{renderAcordes()}catch(e){}
-try{renderModulos()}catch(e){}
-try{empezarJuego()}catch(e){}
+try{renderFiltros();}catch(e){}
+try{renderAcordes();}catch(e){}
+try{renderModulos();}catch(e){}
+try{empezarJuego();}catch(e){}
 </script>
 </body>
 </html>

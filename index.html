@@ -42,7 +42,7 @@
 <button onclick="var s=document.querySelectorAll('.seccion');for(var i=0;i<s.length;i++){s[i].classList.remove('activa')};document.getElementById('acordes').classList.add('activa');window.scrollTo(0,0)">🎸 Acordes</button>
 <button onclick="var s=document.querySelectorAll('.seccion');for(var i=0;i<s.length;i++){s[i].classList.remove('activa')};document.getElementById('retos-sec').classList.add('activa');window.scrollTo(0,0)">🏆 Retos</button>
 </nav>
-<script src="teoria.js?v=117"></script>
+<script src="teoria.js?v=118"></script>
 <script>
 var _teclasSel=[];
 var _audioCtx=null;
@@ -263,21 +263,32 @@ for(var j=0;j<clases.length;j++){if(clases[j]==cl){ya=true;}}
 if(!ya){clases.push(cl);}
 }
 var tipos=["Mayor","Menor","Sus2","Sus4","Sus","Disminuido","Aumentado","Séptima","Dominante 7","Mayor 7","Menor 7","Menor 7b5","Sexta","Mayor 6","Menor 6","6/9","Add9","Maj9","Mayor 9","Menor 9","9","Dominante 9","11","Menor 11","13","Dominante 13","Aumentada 7","Disminuida 7","Mayor 7#11","Menor Maj7","7b9","7#9","7b13","Alt"];
+var bajo=claseDe(notas[0]);
+var setC=clases.slice().sort().join("-");
+for(var t1=0;t1<tipos.length;t1++){
+var tipo1=tipos[t1];
+var ints1=intervalosDe(tipo1);
+if(ints1.length!=clases.length)continue;
+var set1=[];
+for(var k1=0;k1<ints1.length;k1++){set1.push((bajo+ints1[k1])%12);}
+if(set1.slice().sort().join("-")==setC){
+var nombreRaiz1=nombreDeClase(bajo);
+return nombreRaiz1+" "+abrevTipo(tipo1)+" - Normal";
+}
+}
 for(var r=0;r<12;r++){
+if(r==bajo)continue;
 for(var t=0;t<tipos.length;t++){
 var tipo=tipos[t];
 var ints=intervalosDe(tipo);
 if(ints.length!=clases.length)continue;
 var setEsperado=[];
 for(var k=0;k<ints.length;k++){setEsperado.push((r+ints[k])%12);}
-var setE=setEsperado.slice().sort().join("-");
-var setC=clases.slice().sort().join("-");
-if(setE==setC){
+if(setEsperado.slice().sort().join("-")==setC){
 var nombreRaiz=nombreDeClase(r);
 var abrev=abrevTipo(tipo);
 var base=nombreRaiz+" "+abrev;
-var primerClase=claseDe(notas[0]);
-if(primerClase==r){return base+" - Normal";}
+var primerClase=bajo;
 var pos=-1;
 for(var p=0;p<setEsperado.length;p++){if(setEsperado[p]==primerClase){pos=p;}}
 if(pos==1){return base+" - 1ra inv";}

@@ -1,6 +1,7 @@
 {
   "name": "Biblioteca de Acordes",
   "short_name": "Acordes",
+  "description": "Biblioteca de Acordes y Piano para practicar teoria musical",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#121212",

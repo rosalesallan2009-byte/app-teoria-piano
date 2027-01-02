@@ -1,395 +1,143 @@
-var TEORIA=[];
-function _a(m,t,q,r){TEORIA.push({modulo:m,tema:t,titulo:q,respuesta:r,palabras:q+" "+r})}
-_a("M1","1. Dedos","¿Cómo se numeran los dedos?","Pulgar 1, índice 2, medio 3, anular 4, meñique 5. En las dos manos igual. Así cuando te digo toca con el 1, ya sabes que es el pulgar.");
-_a("M1","1. Dedos","¿Para qué sirve numerarlos?","Para saber qué dedo va en cada tecla sin pensar y sin trabarte. Tu mano se acomoda sola.");
-_a("M1","1. Dedos","¿Qué dedo va en Do?","Normalmente el pulgar, el 1. Es el más fuerte y te deja la mano bien puesta.");
-_a("M1","1. Dedos","¿Las manos van duras?","No. Relajadas, como si tuvieras una pelotita en la mano, curva y suelta. Si aprietas, te cansas.");
-_a("M1","1. Dedos","¿Si me equivoco de dedo?","No pasa nada. Paras, lo intentas otra vez lento y sigues. Lo importante es que sea cómodo.");
-_a("M1","2. Do","¿Por qué grupos de 2 y 3 negras?","Para no perderte. Donde hay 2 negras abajo está Do. Donde hay 3 negras abajo está Fa.");
-_a("M1","2. Do","¿Cómo me oriento sin partitura?","Buscando los grupos de 2 y 3 negras. Encuentras el Do y de ahí cuentas todo.");
-_a("M1","2. Do","¿Cómo localizo todos los Do?","Busca cada grupo de 2 negras. El Do es la blanca justo antes de esas 2.");
-_a("M1","2. Do","¿Qué significa que las notas se repiten?","Que Do, Re, Mi se repiten en grave, medio y agudo. Es la misma nota, solo cambia la altura.");
-_a("M1","2. Do","¿Qué es grave, media o aguda?","Grave es baja y gruesa. Media es normal. Aguda es alta y finita. Izquierda grave, derecha agudo.");
-_a("M1","2. Do","¿Cómo se distribuyen las zonas?","Izquierda grave, medio medio, derecha agudo. De izquierda a derecha va subiendo.");
-_a("M1","2. Do","¿Diferencia entre grave y aguda?","Grave se siente pesada y baja. Aguda se siente ligera y brillante.");
-_a("M1","2. Do","¿Qué es una octava?","De una nota a la misma nota, 8 notas después. De Do a Do. Suena igual, solo más agudo.");
-_a("M1","2. Do","¿Cómo encuentro una nota una octava más arriba?","Cuentas 8 blancas desde esa nota. O buscas el mismo Do 7 blancas más a la derecha.");
-_a("M1","2. Do","¿Diferencia tocar en grave y agudo?","Grave gruesa y baja. Aguda finita y alta. Misma nota, cambia la altura.");
-_a("M1","3. Naturales","¿Cuáles son las 7 notas naturales?","Do, Re, Mi, Fa, Sol, La, Si. Después se repiten otra vez en el mismo orden. Esas 7 son las teclas blancas.");
-_a("M1","3. Naturales","¿En qué orden se repiten?","Siempre igual: Do, Re, Mi, Fa, Sol, La, Si, Do, Re, Mi... Nunca cambia el orden.");
-_a("M1","3. Naturales","¿Qué nota va después de Si?","Va Do otra vez, pero más agudo. Después de Si siempre viene Do.");
-_a("M1","3. Naturales","¿Relación notas naturales y teclas blancas?","Las naturales SON las blancas. Cada tecla blanca es una nota natural.");
-_a("M1","3. Naturales","¿Por qué una nota aparece en varias zonas?","Porque hay muchos Do, muchos Re, en grave, medio y agudo. Es la misma nota, solo cambia la altura.");
-_a("M1","3. Naturales","¿Mismo nombre pero distinta altura?","Sí. Es el mismo Do, uno grave y otro agudo. Como la misma voz grave y aguda.");
-_a("M1","3. Naturales","¿Cómo identifico las blancas sin memorizar todo?","Ubicas el Do con el grupo de 2 negras y de ahí cuentas Do, Re, Mi... Solo buscas el Do.");
-_a("M1","3. Naturales","¿Ejercicio para reconocer las 7 notas?","Toca todos los Do de izquierda a derecha, luego todos los Re, luego todos los Mi. Así te aprendes dónde está cada nota.");
-_a("M1","3. Naturales","¿Por qué aprender ubicación antes de acordes?","Porque un acorde está formado por notas. Si no sabes dónde está Do, Mi y Sol, no puedes formar Do mayor.");
-_a("M1","4. Sostenidos","¿Qué es un sostenido?","Es el símbolo #. Sube la nota un semitono, a la tecla de al lado a la derecha. Do + # = Do#.");
-_a("M1","4. Sostenidos","¿Qué es un bemol?","Es el símbolo b. Baja la nota un semitono, a la tecla de al lado a la izquierda. Mi + b = Mib.");
-_a("M1","4. Sostenidos","¿Qué hace un sostenido?","Sube a la tecla de al lado a la derecha. Do + # = Do#.");
-_a("M1","4. Sostenidos","¿Qué hace un bemol?","Baja a la tecla de al lado a la izquierda. Mi + b = Mib.");
-_a("M1","4. Sostenidos","¿Qué tecla es Do#?","La negra justo después de Do, a la derecha. Es la primera negra del grupo de 2 negras.");
-_a("M1","4. Sostenidos","¿Qué tecla es Reb?","La misma negra de antes. Esa tecla es Do# y también Reb. Si llegas subiendo es Do#, si llegas bajando es Reb.");
-_a("M1","4. Sostenidos","¿Por qué una tecla tiene dos nombres?","Porque puedes llegar subiendo desde Do o bajando desde Re. Misma tecla, dos nombres.");
-_a("M1","4. Sostenidos","¿Qué son notas enarmónicas?","Que suenan igual pero se escriben diferente. Como Do# y Reb.");
-_a("M1","4. Sostenidos","¿Todas las negras tienen dos nombres?","Sí, casi todas. Cada negra tiene un nombre con # y otro con b.");
-_a("M1","4. Sostenidos","¿Cómo reconozco # y b en el teclado?","# es la negra a la derecha de la blanca. b es la negra a la izquierda de la blanca.");
-_a("M1","5. Escala","¿Qué es una escala?","Un conjunto de notas en orden, subiendo o bajando. Como una escalera de notas. Te dice qué notas usar para que suene bien.");
-_a("M1","5. Escala","¿Para qué sirve para melodías y acordes?","Para saber qué notas usar para que suene bien. Si usas las de la escala, no suenas raro.");
-_a("M1","5. Escala","¿Ascendente y descendente?","Ascendente sube, grave a agudo. Descendente baja, agudo a grave.");
-_a("M1","5. Escala","¿Cómo se construye con tonos y semitonos?","Siguiendo una fórmula. La mayor es: Tono, Tono, Semitono, Tono, Tono, Tono, Semitono.");
-_a("M1","5. Escala","¿Qué es un semitono?","La distancia más chiquita, de una tecla a la de al lado. De Do a Do# hay un semitono.");
-_a("M1","5. Escala","¿Qué es un tono?","Dos semitonos juntos. De Do a Re hay un tono, porque pasas por Do#.");
-_a("M1","5. Escala","¿Cuántos semitonos forman un tono?","Dos. Siempre. Un tono es igual a dos semitonos.");
-_a("M1","5. Escala","¿Distancia entre dos teclas consecutivas?","Un semitono. Siempre. De una tecla a la de al lado, sea blanca o negra.");
-_a("M1","5. Escala","¿Entre qué naturales no hay negra?","Entre Mi-Fa y entre Si-Do. Van pegadas, sin negra en medio.");
-_a("M1","5. Escala","¿Por qué Mi y Fa están a un semitono?","Porque entre ellos no hay negra. Van pegadas. Lo mismo pasa con Si y Do.");
-_a("M1","5. Escala","¿Por qué Si y Do están a un semitono?","Por lo mismo, no hay negra entre ellos. Van pegadas.");
-_a("M1","5. Escala","¿Cómo ayuda esto para escalas y acordes?","Porque escalas y acordes se construyen con tonos y semitonos. Si sabes eso, puedes construir cualquiera.");
-_a("M1","5. Escala","¿Qué tiene la escala mayor?","Suena alegre. Es la escala normal, la de Do.");
-_a("M1","5. Escala","¿Fórmula de la escala mayor?","Tono, Tono, Semitono, Tono, Tono, Tono, Semitono. Esa fórmula no cambia nunca.");
-_a("M1","5. Escala","¿Cómo se construye Do mayor?","Empiezas en Do y sigues la fórmula solo con blancas: Do, Re, Mi, Fa, Sol, La, Si, Do.");
-_a("M1","5. Escala","¿Cómo construyo una mayor desde otra nota?","Empiezas en esa nota y aplicas la misma fórmula. En Re: Re, Mi, Fa#, Sol, La, Si, Do#, Re.");
-_a("M1","5. Escala","¿Qué sensación da la mayor?","Alegre, brillante, como de día.");
-_a("M1","5. Escala","¿Qué acordes salen de la escala mayor?","Si usas solo sus notas, te salen los acordes que suenan bien juntos.");
-_a("M1","5. Escala","¿Por qué la mayor es referencia?","Porque de ella se entienden todas las demás escalas y acordes.");
-_a("M1","5. Escala","¿Cómo transporto una mayor a otra tonalidad?","Usas la misma fórmula pero empezando en otra nota. La fórmula no cambia, solo cambia la tónica.");
-_a("M1","6. Grados","¿Qué es la tónica?","La nota principal, la primera. En Do mayor, la tónica es Do. Es el grado 1. Es la casa.");
-_a("M1","6. Grados","¿Qué significa que una escala tenga 7 grados?","Que tiene 7 notas diferentes. 1=Do, 2=Re, 3=Mi, 4=Fa, 5=Sol, 6=La, 7=Si. El 8 es otra vez el 1 pero más agudo.");
-_a("M1","6. Grados","¿Cómo encuentro la octava de la inicial?","Cuentas 8 notas desde la tónica. De Do a Do.");
-_a("M1","6. Grados","¿Qué significa numerar los grados con números romanos?","Es otra forma de escribir los grados: I, II, III, IV, V, VI, VII. I es Do, V es Sol.");
-_a("M1","6. Grados","¿Qué tiene la escala menor natural?","Suena triste, más suave. Fórmula: Tono, Semitono, Tono, Tono, Semitono, Tono, Tono.");
-_a("M1","6. Grados","¿Diferencia mayor y menor natural?","La mayor suena alegre, la menor suena triste. Cambian 3 notas.");
-_a("M1","6. Grados","¿Fórmula de la menor natural?","Tono, Semitono, Tono, Tono, Semitono, Tono, Tono.");
-_a("M1","6. Grados","¿Cómo se construye La menor natural?","Empiezas en La y sigues su fórmula solo con blancas: La, Si, Do, Re, Mi, Fa, Sol, La.");
-_a("M1","6. Grados","¿Relación Do mayor y La menor?","Tienen las mismas notas, solo que una empieza en Do y otra en La. Por eso se llaman relativas.");
-_a("M1","6. Grados","¿Qué son tonalidades relativas?","Que comparten las mismas notas, solo cambia la tónica. Do mayor y La menor son relativas.");
-_a("M1","7. Acordes","¿Qué es un acorde?","Un conjunto formado por tres notas que suenan juntas. Do mayor es Do - Mi - Sol.");
-_a("M1","7. Acordes","¿Diferencia tocar notas por separado y juntas como acorde?","Por separado es melodía. Juntas es acorde.");
-_a("M1","7. Acordes","¿Qué es una tríada?","Un acorde de 3 notas. Es el acorde más básico.");
-_a("M1","7. Acordes","¿Cuántas notas forman una tríada?","3 notas diferentes.");
-_a("M1","7. Acordes","¿Qué significa construir apilando terceras?","Vas saltando de 2 en 2. Do (1), saltas Re, llegas a Mi (3), saltas Fa, llegas a Sol (5). Así sale 1-3-5.");
-_a("M1","7. Acordes","¿Qué es la fundamental?","Es el grado 1. La nota que le da el nombre al acorde. En Do mayor, la fundamental es Do.");
-_a("M1","7. Acordes","¿Qué es la tercera?","Es el grado 3. La que dice si es mayor o menor. En Do mayor, la tercera es Mi.");
-_a("M1","7. Acordes","¿Qué es la quinta?","Es el grado 5. La que le da fuerza. En Do mayor, la quinta es Sol.");
-_a("M1","7. Acordes","¿Cómo localizo 1, 3 y 5 en el teclado?","Ubicas Do (1), cuentas 2 y llegas a Mi (3), cuentas 2 y llegas a Sol (5).");
-_a("M1","7. Acordes","¿Por qué la combinación de intervalos determina el tipo?","Porque si la tercera es mayor suena alegre, si es menor suena triste. La tercera manda.");
-_a("M1","7. Acordes","¿Cómo se construye un acorde mayor?","Con 1 - 3 mayor - 5. Ejemplo: Do - Mi - Sol = C.");
-_a("M1","7. Acordes","¿Cómo se construye un acorde menor?","Con 1 - 3 menor - 5. Ejemplo: Do - Mib - Sol = Cm. La tercera baja un semitono.");
-_a("M1","7. Acordes","¿Distancia fundamental a tercera en mayor?","2 tonos. De Do a Mi hay 2 tonos.");
-_a("M1","7. Acordes","¿Distancia fundamental a tercera en menor?","1 tono y medio. De Do a Mib hay 1 tono y medio.");
-_a("M1","7. Acordes","¿Diferencia tercera mayor y menor?","La mayor es más abierta, suena alegre. La menor es más cerrada, suena triste. Solo cambia un semitono.");
-_a("M1","7. Acordes","¿Qué notas forman Do mayor?","Do - Mi - Sol. Grados 1-3-5.");
-_a("M1","7. Acordes","¿Qué notas forman Do menor?","Do - Mib - Sol. Grados 1-3 menor-5.");
-_a("M1","7. Acordes","¿Qué cambia al convertir mayor en menor?","Solo bajas la tercera un semitono. Mi baja a Mib.");
-_a("M1","7. Acordes","¿Cómo construyo mayores y menores desde cualquier nota?","Tomas esa nota como 1, cuentas su 3 y su 5. Si la 3 es mayor, es mayor. Si la bajas, es menor.");
-_a("M1","7. Acordes","¿Cómo influye la tercera en el carácter?","Mucho. La tercera dice si suena alegre o triste.");
-_a("M1","7. Acordes","¿Qué es un acorde disminuido?","Es 1 - 3 menor - 5 disminuida. Do - Mib - Solb. Suena tenso, como que quiere resolver.");
-_a("M1","7. Acordes","¿Qué es un acorde aumentado?","Es 1 - 3 mayor - 5 aumentada. Do - Mi - Sol#. Suena raro, como de sueño.");
-_a("M1","7. Acordes","¿Diferencia mayor, menor, disminuida y aumentada?","Mayor: 1-3-5 alegre. Menor: 1-3b-5 triste. Disminuida: 1-3b-5b tensa. Aumentada: 1-3-5# extraña.");
-_a("M1","7. Acordes","¿Qué intervalos forman la disminuida?","Tercera menor + quinta disminuida. 1-3b-5b.");
-_a("M1","7. Acordes","¿Qué intervalos forman la aumentada?","Tercera mayor + quinta aumentada. 1-3-5#.");
-_a("M1","7. Acordes","¿Qué es la posición fundamental?","Cuando el 1 está abajo. Do abajo, Mi en medio, Sol arriba. 1-3-5 en orden.");
-_a("M1","7. Acordes","¿Qué es la primera inversión?","Cuando el 3 está abajo. Mi abajo, Sol en medio, Do arriba. 3-5-1.");
-_a("M1","7. Acordes","¿Qué es la segunda inversión?","Cuando el 5 está abajo. Sol abajo, Do en medio, Mi arriba. 5-1-3.");
-_a("M1","7. Acordes","¿Qué nota queda en el bajo en cada inversión?","Fundamental: 1 abajo. Primera: 3 abajo. Segunda: 5 abajo.");
-_a("M1","7. Acordes","¿Cambia de nombre cuando se invierte?","No. Sigue siendo el mismo acorde. Solo cambia qué nota está abajo.");
-_a("M1","7. Acordes","¿Diferencia cambiar inversión y cambiar tonalidad?","Inversión es cambiar el orden, sigue siendo el mismo acorde. Cambiar tonalidad es cambiar de Do a Re, ya es otro acorde.");
-_a("M1","7. Acordes","¿Cómo reconozco una inversión mirando las notas?","Mira cuál está abajo. Si abajo está el 1 es fundamental. Si está el 3 es primera. Si está el 5 es segunda.");
-_a("M1","7. Acordes","¿Por qué las inversiones ayudan a mover menos la mano?","Porque no tienes que saltar tanto. Cambias el orden y tu mano se mueve poquito.");
-_a("M1","7. Acordes","¿Cómo elijo una inversión que conecte suave?","Busca la que deje tu mano cerca del acorde anterior. Que no tengas que saltar.");
-_a("M1","7. Acordes","¿Diferencia sonora entre posiciones del mismo acorde?","Suena un poquito diferente, más grave o más agudo, pero sigue siendo el mismo acorde.");
-_a("M1","7. Acordes","¿Qué es 1-3-5?","Acorde completo. Do - Mi - Sol = C.");
-_a("M1","7. Acordes","¿Qué es 1-5-8?","Sin tercera, más fuerte. Do - Sol - Do. No dice si es mayor o menor.");
-_a("M1","7. Acordes","¿Qué es 1-5?","Solo fundamental y quinta. Do - Sol. Para acompañar rápido.");
-_a("M1","7. Acordes","¿Qué es 1-8?","Octava. Do - Do. Misma nota más aguda. Para darle fuerza al bajo.");
-_a("M2","8. Cifrado","¿Qué es el cifrado americano?","Nombrar acordes con letras y símbolos. C es Do mayor, Cm es Do menor. Es la forma rápida de escribir acordes.");
-_a("M2","8. Cifrado","¿Qué letra representa cada nota?","C=Do, D=Re, E=Mi, F=Fa, G=Sol, A=La, B=Si.");
-_a("M2","8. Cifrado","¿Qué significa la letra C como acorde?","Que toques Do mayor: Do - Mi - Sol. La letra sola ya es mayor.");
-_a("M2","8. Cifrado","¿Cómo se indica que es menor?","Con una m chiquita. Cm = Do menor. C = mayor, Cm = menor.");
-_a("M2","8. Cifrado","¿Diferencia C y Cm?","C es Do - Mi - Sol, alegre. Cm es Do - Mib - Sol, triste. Solo cambia la tercera.");
-_a("M2","8. Cifrado","¿Qué significa # dentro de un cifrado?","Que la nota sube. C# es Do#. F# es Fa#.");
-_a("M2","8. Cifrado","¿Qué información da un número junto al acorde?","Que lleva una nota extra. C7 lleva la séptima. C9 lleva la novena.");
-_a("M2","8. Cifrado","¿Qué significa una barra entre dos notas?","Que abajo va otra nota. C/E significa acorde de Do, pero abajo va Mi. Es el bajo.");
-_a("M2","8. Cifrado","¿Por qué es útil leer cifrados?","Porque así tocas cualquier canción moderna sin partitura. Ves C, G, Am, F y ya sabes qué tocar.");
-_a("M2","8. Cifrado","¿Cómo paso de cifrado a teclas?","Lees la letra, esa es tu 1. Buscas su 3 y su 5. C = Do, busca Mi y Sol.");
-_a("M2","9. Tonalidad","¿Qué significa armonizar una escala?","Formar un acorde en cada grado de la escala. En Do mayor, en Do haces C, en Re haces Dm, y así.");
-_a("M2","9. Tonalidad","¿Cómo se construye un acorde en cada grado?","Tomas ese grado como 1 y haces 1-3-5 con las notas de la escala. Sin salirte de la escala.");
-_a("M2","9. Tonalidad","¿Qué tríadas salen en una escala mayor?","Mayor, menor, menor, mayor, mayor, menor, disminuido. En Do: C, Dm, Em, F, G, Am, Bdim.");
-_a("M2","9. Tonalidad","¿Qué es numerar grados con romanos?","I, II, III, IV, V, VI, VII. I es Do, IV es Fa, V es Sol.");
-_a("M2","9. Tonalidad","¿Diferencia grado mayor, menor y disminuido?","Mayor suena alegre, menor triste, disminuido tenso.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del primer grado?","El I. Es el principal, el de reposo. En Do mayor es C.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del cuarto grado?","El IV. En Do es F. Suena como que va a otro lado, pero suave.");
-_a("M2","9. Tonalidad","¿Qué es el acorde del quinto grado?","El V. En Do es G. Suena con tensión, quiere volver al I.");
-_a("M2","9. Tonalidad","¿Cómo identifico los acordes de una tonalidad?","Si todas sus notas están en la escala, pertenece. Si tiene una nota fuera, no pertenece.");
-_a("M2","9. Tonalidad","¿Por qué conocer los acordes de una tonalidad facilita acompañar?","Porque ya sabes qué acordes puedes usar sin que suene raro. No tienes que adivinar.");
-_a("M2","10. Progresiones","¿Qué es una progresión?","Un conjunto de acordes en orden. Como una frase. Ejemplo: C - G - Am - F.");
-_a("M2","10. Progresiones","¿Qué significa que los acordes tengan orden?","Que no van por poner. Van en un orden que suena bien, como una historia.");
-_a("M2","10. Progresiones","¿Qué es una progresión de 4 acordes?","La más usada. 4 acordes que se repiten. C - G - Am - F. Con esa tocas muchas canciones.");
-_a("M2","10. Progresiones","¿Cómo reconozco el acorde de reposo?","Es el que suena a final, a descanso. Normalmente es el I. En Do, es C.");
-_a("M2","10. Progresiones","¿Qué sensación da una progresión que termina en tónica?","De que ya terminó, de descanso. Como llegar a casa.");
-_a("M2","10. Progresiones","¿Qué es una cadencia?","El final de una progresión. Es como el punto final de una frase.");
-_a("M2","10. Progresiones","¿Diferencia progresión estable y con expectativa?","Estable suena a que ya terminó. Con expectativa suena a que falta algo, quiere seguir.");
-_a("M2","10. Progresiones","¿Cómo creo una progresión sencilla con grados?","Usa I - V - VI - IV. En Do: C - G - Am - F.");
-_a("M2","10. Progresiones","¿Por qué la misma progresión aparece en muchas canciones?","Porque esa combinación suena bien. Muchos usan la misma base y cambian la melodía.");
-_a("M2","10. Progresiones","¿Cómo varío una progresión sin perder su idea?","Cambias un acorde por otro del mismo grado o inviertes uno. La idea sigue, pero suena diferente.");
-_a("M2","11. Funciones","¿Qué significa función de tónica?","Que es el acorde de reposo, de casa. Es el I. Ahí descansas.");
-_a("M2","11. Funciones","¿Qué significa función de subdominante o predominante?","Que es el acorde que prepara. Es el IV. Te lleva hacia el V.");
-_a("M2","11. Funciones","¿Qué significa función de dominante?","Que es el acorde de tensión. Es el V. Quiere resolver al I.");
-_a("M2","11. Funciones","¿Relación funciones y reposo o tensión?","Tónica = reposo. Subdominante = camino. Dominante = tensión. Tónica otra vez = reposo.");
-_a("M2","11. Funciones","¿Por qué el quinto grado genera deseo de resolver?","Porque suena tenso, incompleto. Tu oído quiere que vuelva al I.");
-_a("M2","11. Funciones","¿Qué es una resolución?","Cuando el V va al I. G va a C. Es como soltar la tensión.");
-_a("M2","11. Funciones","¿Diferencia cadencia auténtica y plagal?","Auténtica es V - I. G a C. Suena fuerte, final. Plagal es IV - I. F a C. Suena suave, como de iglesia.");
-_a("M2","11. Funciones","¿Qué es una cadencia rota o engañosa?","Cuando esperas que vaya a I, pero va a otro, como a VI. V - VI. Te engaña, no termina.");
-_a("M2","11. Funciones","¿Cómo reconozco una función escuchando?","Si suena a descanso, es tónica. Si suena a tensión, es dominante. Si suena en medio, es subdominante.");
-_a("M2","11. Funciones","¿Cómo uso funciones para crear progresión coherente?","Empiezas en tónica, vas a subdominante, luego a dominante y vuelves a tónica. I - IV - V - I.");
-_a("M2","12. Acompañar","¿Qué hace la mano izquierda al acompañar?","Normalmente el bajo. Toca la fundamental, el 1. Le da peso a la canción.");
-_a("M2","12. Acompañar","¿Qué hace la mano derecha?","Normalmente el acorde. Toca 1-3-5 o 1-5-8. Le da el color.");
-_a("M2","12. Acompañar","¿Qué es tocar la fundamental en el bajo?","Tocar solo el 1 con la izquierda. En C, tocas Do grave. Simple y suena bien.");
-_a("M2","12. Acompañar","¿Diferencia tocar acorde completo y solo su bajo?","Completo suena lleno. Solo bajo suena vacío pero deja espacio para cantar.");
-_a("M2","12. Acompañar","¿Cómo combino nota grave con acorde en medio?","Izquierda toca Do grave, derecha toca Mi - Sol en medio. Así suena completo sin chocar.");
-_a("M2","12. Acompañar","¿Qué es un patrón de acompañamiento?","Una forma de tocar que repites. Por ejemplo: bajo, acorde, acorde, acorde.");
-_a("M2","12. Acompañar","¿Cómo mantengo el pulso mientras cambio acordes?","Cambiando justo en el 1, sin apurarte. Mueve el pie al pulso y cambia en el tiempo.");
-_a("M2","12. Acompañar","¿Qué es un acompañamiento arpegiado?","Tocar las notas del acorde una por una, no juntas. Do, Mi, Sol, Mi, Do... Suena más suave.");
-_a("M2","12. Acompañar","¿Diferencia bloqueado y desplegado?","Bloqueado es todas juntas. Desplegado es una por una, arpegiado. Bloqueado suena fuerte, desplegado suena suave.");
-_a("M2","12. Acompañar","¿Cómo adapto el acompañamiento a la energía?","Si es suave, tocas suave y arpegiado. Si es con energía, tocas bloqueado y fuerte.");
-_a("M2","13. Ritmos","¿Qué caracteriza un acompañamiento de balada?","Lento, suave, arpegiado. Con mucho espacio. No corre.");
-_a("M2","13. Ritmos","¿Diferencia balada y pop rítmico?","Balada es lenta y suave. Pop rítmico es más rápido, más marcado, con más pulso.");
-_a("M2","13. Ritmos","¿Qué es un patrón de octavas en la izquierda?","Tocar 1 y 8 juntos en la izquierda. Do grave y Do agudo. Le da fuerza.");
-_a("M2","13. Ritmos","¿Qué es un patrón de bajo y acorde?","Izquierda toca bajo, derecha toca acorde. Bajo, acorde, bajo, acorde. Es el más usado.");
-_a("M2","13. Ritmos","¿Cómo creo un acompañamiento suave para adoración?","Lento, con Pad, con acordes arpegiados, sin golpear. Que deje respirar.");
-_a("M2","13. Ritmos","¿Qué elementos rítmicos dan movimiento a una progresión sencilla?","Hacer el bajo en el 1 y el acorde en el 2 y 3, o hacer silencios. No tocar siempre igual.");
-_a("M2","13. Ritmos","¿Cómo influye la subdivisión del pulso?","Si divides el pulso en 2, suena normal. Si lo divides en 4, suena más movido.");
-_a("M2","13. Ritmos","¿Qué es la síncopa?","Tocar fuera del pulso fuerte. Tocas un poquito antes o después del 1. Suena con groove.");
-_a("M2","13. Ritmos","¿Cómo uso silencios para que respire?","No toques todo el tiempo. Deja un tiempo en silencio. Así la canción respira y no cansa.");
-_a("M2","13. Ritmos","¿Cómo adapto los mismos acordes a distintos estilos?","Con el ritmo. C - G - Am - F en balada suena suave. Los mismos en pop suenan con más pulso.");
-_a("M2","14. Conducción","¿Qué significa conducir las voces?","Mover cada nota del acorde con cuidado, sin saltos grandes. Que cada nota vaya suave a la siguiente.");
-_a("M2","14. Conducción","¿Qué es el movimiento mínimo?","Mover lo menos posible entre un acorde y otro. Si puedes dejar una nota igual, la dejas.");
-_a("M2","14. Conducción","¿Por qué mantener notas comunes?","Porque suena más suave. Si C y Am comparten Mi, dejas Mi quieto y solo mueves las demás.");
-_a("M2","14. Conducción","¿Diferencia mover todas y mover solo algunas?","Mover todas suena a salto. Mover solo algunas suena suave, conectado.");
-_a("M2","14. Conducción","¿Cómo influye la inversión en la conexión?","Mucho. Con inversión puedes dejar tu mano cerca. De C a F, si usas inversión, no saltas tanto.");
-_a("M2","14. Conducción","¿Qué es una nota común?","Una nota que tienen dos acordes. C y Am comparten Mi y Do.");
-_a("M2","14. Conducción","¿Qué es movimiento por grado conjunto?","Mover la nota a la de al lado. De Mi a Fa, no de Mi a Sol. Pasito, no salto.");
-_a("M2","14. Conducción","¿Cómo evito saltos innecesarios?","Usando inversiones y dejando notas comunes quietas. No muevas todo si no hace falta.");
-_a("M2","14. Conducción","¿Relación conducción y acompañamiento fluido?","Si conduces bien, tu acompañamiento suena fluido, profesional. Si no, suena a saltos.");
-_a("M2","14. Conducción","¿Cómo analizo y mejoro la conexión?","Toca la progresión lento y mira: ¿qué nota se repite? Déjala. ¿Qué nota salta mucho? Búscale inversión.");
-_a("M2","15. Séptimas","¿Qué es un acorde de séptima?","Una tríada + la séptima. Es 1-3-5-7. Tiene 4 notas. Suena más completo, más moderno.");
-_a("M2","15. Séptimas","¿Qué nota se añade a la tríada para séptima?","El grado 7. A C le agregas Si y tienes Cmaj7: Do-Mi-Sol-Si.");
-_a("M2","15. Séptimas","¿Diferencia séptima mayor y menor?","Mayor es 7 natural, Si. Menor es 7 bajada, Sib. Cmaj7 lleva Si, C7 lleva Sib.");
-_a("M2","15. Séptimas","¿Cómo se construye maj7?","1-3-5-7 mayor. Do-Mi-Sol-Si = Cmaj7. Suena suave, bonito.");
-_a("M2","15. Séptimas","¿Cómo se construye m7?","1-3 menor-5-7 menor. Do-Mib-Sol-Sib = Cm7. Suena suave pero triste.");
-_a("M2","15. Séptimas","¿Qué notas forman dominante 7?","1-3 mayor-5-7 menor. Do-Mi-Sol-Sib = C7. Suena con tensión, quiere resolver.");
-_a("M2","15. Séptimas","¿Qué es un acorde semidisminuido?","1-3 menor-5 disminuida-7 menor. Do-Mib-Solb-Sib = Cm7b5. Suena muy tenso.");
-_a("M2","15. Séptimas","¿Qué es un acorde disminuido de séptima?","1-3 menor-5 disminuida-7 disminuida. Do-Mib-Solb-Sibb. Suena aún más tenso.");
-_a("M2","15. Séptimas","¿Diferencia sonora maj7, m7 y 7?","Maj7 suave y bonito. M7 suave y triste. 7 tenso, con ganas de resolver.");
-_a("M2","15. Séptimas","¿Cómo incorporo séptimas a una progresión sencilla?","Cambia C por Cmaj7, Am por Am7, G por G7. La misma progresión, pero suena más moderna.");
-_a("M2","16. Extensiones","¿Qué es una extensión?","Una nota extra arriba del acorde, después del 7. 9, 11, 13. Le da color.");
-_a("M2","16. Extensiones","¿Qué significan 9, 11 y 13 en cifrado?","9 es la segunda una octava arriba. 11 es la cuarta una octava arriba. 13 es la sexta una octava arriba.");
-_a("M2","16. Extensiones","¿Diferencia nota de acorde y extensión?","Nota de acorde es 1-3-5-7, lo básico. Extensión es lo de arriba, 9-11-13, lo que le da color.");
-_a("M2","16. Extensiones","¿Qué es una novena mayor?","El grado 2 una octava arriba. En Do, Re arriba. Suena bonito, abierto.");
-_a("M2","16. Extensiones","¿Qué es una oncena?","El grado 4 una octava arriba. En Do, Fa arriba.");
-_a("M2","16. Extensiones","¿Qué es una trecena?","El grado 6 una octava arriba. En Do, La arriba.");
-_a("M2","16. Extensiones","¿Diferencia añadir novena y usar add9?","Añadir novena en un acorde con 7 es C9: lleva 7 y 9. Add9 es sin 7: Cadd9 es Do-Mi-Sol-Re, sin Sib.");
-_a("M2","16. Extensiones","¿Qué significa maj9?","Que lleva maj7 + 9. Cmaj9 = Do-Mi-Sol-Si-Re. Suena muy bonito.");
-_a("M2","16. Extensiones","¿Qué significa m9?","Que lleva m7 + 9. Cm9 = Do-Mib-Sol-Sib-Re. Suave y triste, pero con color.");
-_a("M2","16. Extensiones","¿Cómo añado extensiones sin perder claridad?","No pongas todas. Pon una o dos. Si pones muchas, suena sucio. Menos es más.");
-_a("M2","17. Suspendidos","¿Qué es un acorde sus2?","Es 1-2-5. En vez de 3, lleva 2. C sus2 = Do-Re-Sol. Suena abierto, sin decir si es mayor o menor.");
-_a("M2","17. Suspendidos","¿Qué es un acorde sus4?","Es 1-4-5. En vez de 3, lleva 4. C sus4 = Do-Fa-Sol. Suena como que quiere resolver al 3.");
-_a("M2","17. Suspendidos","¿Diferencia suspendido y mayor o menor?","Suspendido no tiene 3, por eso no sabes si es mayor o menor. Mayor y menor sí tienen 3.");
-_a("M2","17. Suspendidos","¿Qué significa add9?","Que agregas la 9 sin el 7. Cadd9 = Do-Mi-Sol-Re.");
-_a("M2","17. Suspendidos","¿Diferencia add9 y 9?","Add9 no lleva 7. 9 sí lleva 7. Cadd9 no tiene Sib, C9 sí tiene Sib.");
-_a("M2","17. Suspendidos","¿Qué es un acorde con quinta aumentada?","Que la 5 sube. C+ = Do-Mi-Sol#. Suena extraño, tenso.");
-_a("M2","17. Suspendidos","¿Qué significa b5?","Que la 5 baja. C7b5 = Do-Mi-Solb-Sib.");
-_a("M2","17. Suspendidos","¿Qué significa #5?","Que la 5 sube. C7#5 = Do-Mi-Sol#-Sib.");
-_a("M2","17. Suspendidos","¿Qué es una alteración en un dominante?","Que cambias la 5 o la 9. Por ejemplo, C7b9, C7#9. Le da más tensión.");
-_a("M2","17. Suspendidos","¿Cómo cambian las tensiones el color?","Mucho. Una tensión hace que suene más tenso, con más ganas de resolver. Sin tensión suena más tranquilo.");
-_a("M3","18. Voicings","¿Qué significa tocar un acorde con una nota distinta en el bajo?","Que abajo no va el 1. Por ejemplo, C/E: acorde de Do, pero abajo va Mi.");
-_a("M3","18. Voicings","¿Cómo se interpreta C/E?","Lees: acorde de Do, bajo en Mi. Derecha toca Do-Mi-Sol, izquierda toca Mi grave.");
-_a("M3","18. Voicings","¿Diferencia inversión y acorde con bajo ajeno?","Inversión es cuando el bajo es 3 o 5 del mismo acorde. Bajo ajeno es cuando el bajo ni siquiera es del acorde.");
-_a("M3","18. Voicings","¿Qué es un voicing?","La forma en que repartes las notas del acorde en el teclado. Mismo acorde, diferente orden y posición.");
-_a("M3","18. Voicings","¿Diferencia estructura y distribución?","Estructura es qué notas lleva: Do-Mi-Sol. Distribución es dónde las pones.");
-_a("M3","18. Voicings","¿Qué es un voicing cerrado?","Las notas juntas, pegadas. Do-Mi-Sol juntas. Suena compacto.");
-_a("M3","18. Voicings","¿Qué es un voicing abierto?","Las notas separadas. Do grave, Sol en medio, Mi arriba. Suena más amplio.");
-_a("M3","18. Voicings","¿Cómo distribuyo las notas entre ambas manos?","Izquierda el bajo y un poquito, derecha el resto. Izquierda Do grave, derecha Mi-Sol-Si.");
-_a("M3","18. Voicings","¿Qué son las notas guía?","Son la 3 y la 7. Son las que dicen si es mayor o menor, y si es tenso o no.");
-_a("M3","18. Voicings","¿Cómo creo voicings amplios sin que suene confuso?","No pongas muchas notas juntas abajo. Abajo pocas, arriba más.");
-_a("M3","19. Dominantes","¿Qué es un acorde dominante?","El V, el que tiene tensión y quiere resolver al I. En Do, G es dominante.");
-_a("M3","19. Dominantes","¿Qué es un dominante secundario?","Un dominante que no va al I, va a otro acorde. Por ejemplo, A7 va a Dm.");
-_a("M3","19. Dominantes","¿Por qué un dominante secundario dirige a otro acorde?","Porque hace que ese otro acorde suene como si fuera el I por un momento.");
-_a("M3","19. Dominantes","¿Cómo reconozco la resolución de un dominante secundario?","Mira a dónde va. Si A7 va a Dm, A7 era dominante de Dm.");
-_a("M3","19. Dominantes","¿Qué es un acorde de paso?","Un acorde que pones entre dos acordes principales para conectar. Es el puente.");
-_a("M3","19. Dominantes","¿Diferencia diatónico y cromático de paso?","Diatónico usa notas de la escala. Cromático usa notas fuera, con # o b.");
-_a("M3","19. Dominantes","¿Qué es un acorde disminuido de paso?","Un acorde disminuido que pones entre dos acordes para conectar. Entre C y Dm pones C#dim.");
-_a("M3","19. Dominantes","¿Cómo conecta un acorde de paso dos principales?","Se pone en medio y hace que el cambio no sea brusco. Es como un escalón.");
-_a("M3","19. Dominantes","¿Qué riesgos hay si pones muchos de paso?","Que se pierde la idea principal. Menos es más.");
-_a("M3","19. Dominantes","¿Cómo enriquezco una progresión sin perder su dirección?","Pones uno o dos de paso, no todos. La progresión sigue siendo C-G-Am-F.");
-_a("M3","20. Intercambio","¿Qué significa tomar prestado un acorde de otra escala paralela?","Que estás en Do mayor y tomas un acorde de Do menor. Por ejemplo, tomas Ab de Do menor.");
-_a("M3","20. Intercambio","¿Diferencia relativas y paralelas?","Relativas comparten notas: Do mayor y La menor. Paralelas comparten tónica: Do mayor y Do menor.");
-_a("M3","20. Intercambio","¿Qué es el intercambio modal?","Usar acordes de la paralela. Estás en mayor y usas acordes de menor, o al revés.");
-_a("M3","20. Intercambio","¿Qué acordes se toman prestados de la menor paralela?","Normalmente bVI, bVII, iv. En Do mayor, tomas Ab, Bb, Fm de Do menor.");
-_a("M3","20. Intercambio","¿Qué efecto produce un acorde menor tomado de la mayor paralela?","Suena más triste, más oscuro, en medio de algo alegre. Le da emoción.");
-_a("M3","20. Intercambio","¿Qué es una mezcla entre modos mayor y menor?","Usar los dos juntos. Un rato mayor, un rato menor. Como mezclar alegre y triste.");
-_a("M3","20. Intercambio","¿Cómo reconozco un acorde prestado?","Si tiene una nota fuera de tu escala, es prestado. En Do mayor, si ves Ab, es prestado.");
-_a("M3","20. Intercambio","¿Diferencia intercambio modal y modulación?","Intercambio es tomar un acorde prestado, sigues en la misma tonalidad. Modulación es cambiar de tonalidad completa.");
-_a("M3","20. Intercambio","¿Cómo uso prestados sin perder el centro?","Usa uno o dos, y vuelve rápido al I. Si usas muchos, ya te cambiaste de tonalidad.");
-_a("M3","20. Intercambio","¿Qué función expresiva tiene en música actual?","Darle emoción. Muchas baladas y worship usan prestados para que suene más profundo.");
-_a("M3","21. Modos","¿Qué es un modo musical?","Es una escala con otro color, porque empieza en otro grado. Es como la misma escala, pero con otro centro.");
-_a("M3","21. Modos","¿Diferencia escala mayor y modo jónico?","Ninguna. Jónico ES la escala mayor. Es el mismo. Jónico = mayor.");
-_a("M3","21. Modos","¿Qué caracteriza al dórico?","Es como menor, pero con la 6 mayor. Suena menor, pero más brillante. Se usa mucho en jazz y worship.");
-_a("M3","21. Modos","¿Qué distingue al frigio?","Tiene la 2 bajada. Suena oscuro, español, flamenco. Muy tenso.");
-_a("M3","21. Modos","¿Qué sonido caracteriza al lidio?","Tiene la 4 aumentada. Suena brillante, como de sueño, como de película.");
-_a("M3","21. Modos","¿Diferencia mixolidio y escala mayor?","Mixolidio es como mayor, pero con la 7 bajada. Suena mayor, pero más relajado, más de rock.");
-_a("M3","21. Modos","¿Qué caracteriza al eólico?","Es la menor natural. Eólico = menor natural. Suena triste, normal.");
-_a("M3","21. Modos","¿Diferencia locrio y los demás?","Tiene la 5 disminuida. Suena muy tenso, inestable. Casi no se usa solo.");
-_a("M3","21. Modos","¿Cómo escucho el color de un modo manteniendo una nota central?","Toca siempre el mismo bajo, por ejemplo Do, y arriba toca cada modo. Vas a escuchar cómo cambia el color.");
-_a("M3","21. Modos","¿En qué estilos se usan los modos?","Dórico en jazz y worship. Mixolidio en rock. Lidio en música de película. Frigio en flamenco.");
-_a("M3","22. Modulación","¿Qué significa modular en una canción?","Cambiar de tonalidad en medio de la canción. Empezaste en Do y terminas en Re.");
-_a("M3","22. Modulación","¿Diferencia cambiar de acorde y cambiar de tonalidad?","Cambiar de acorde es pasar de C a G, sigues en Do. Cambiar de tonalidad es pasar de Do a Re, ya todo cambia.");
-_a("M3","22. Modulación","¿Qué es una tonalidad de destino?","A dónde vas. Si modulas de Do a Sol, Sol es tu destino. Es la nueva casa.");
-_a("M3","22. Modulación","¿Qué es un acorde pivote?","Un acorde que está en las dos tonalidades. Te sirve de puente. Por ejemplo, Am está en Do y en Sol.");
-_a("M3","22. Modulación","¿Cómo puede un acorde pertenecer a dos tonalidades?","Porque hay acordes que están en varias escalas. Am está en Do mayor y en Sol mayor.");
-_a("M3","22. Modulación","¿Qué es una modulación directa?","Cambiar de golpe, sin preparar. Terminas en Do y de repente empiezas en Re. Suena fuerte.");
-_a("M3","22. Modulación","¿Qué es una modulación preparada?","Cambiar con un acorde pivote y un dominante. Suena suave, no te das cuenta.");
-_a("M3","22. Modulación","¿Cómo reconozco que cambió de tonalidad?","Porque de repente todo suena más agudo o más grave, y el acorde de reposo ya no es el mismo.");
-_a("M3","22. Modulación","¿Qué recursos hay para hacer transición?","Usar acorde pivote, usar dominante del nuevo tono, o subir poco a poco.");
-_a("M3","22. Modulación","¿Cómo transporto una canción y conservo relaciones?","Si la canción era I-V-VI-IV en Do, en Re es D-A-Bm-G. Los grados son los mismos, solo cambia la tónica.");
-_a("M3","23. Oído","¿Cómo reconozco si un acorde suena mayor o menor?","Mayor suena alegre, abierto. Menor suena triste, cerrado. Escucha la tercera.");
-_a("M3","23. Oído","¿Cómo distingo tríada de séptima de oído?","La séptima suena más llena, más completa. La tríada suena más simple.");
-_a("M3","23. Oído","¿Qué significa identificar la fundamental de oído?","Escuchar cuál es el bajo, el 1. Si tocan C, el bajo es Do.");
-_a("M3","23. Oído","¿Cómo comparo dos intervalos escuchándolos?","Escucha si el segundo está más cerca o más lejos del primero. Segunda suena pegado, quinta suena abierta.");
-_a("M3","23. Oído","¿Qué es reconocer una progresión por función y no por nombres?","No decir C-G-Am-F, sino decir I-V-VI-IV. Así la puedes tocar en cualquier tono.");
-_a("M3","23. Oído","¿Cómo entreno el oído para detectar cambios de bajo?","Escucha solo el bajo, ignora lo demás. El bajo es el que más se mueve.");
-_a("M3","23. Oído","¿Qué significa reconocer una tonalidad de oído?","Escuchar cuál es el acorde de reposo. Donde descansa la canción, esa es la tonalidad.");
-_a("M3","23. Oído","¿Cómo compruebo en el piano una melodía que escucho?","La cantas, luego buscas nota por nota en el piano. Empiezas por la primera y vas buscando.");
-_a("M3","23. Oído","¿Qué ejercicios ayudan a relacionar lo que escucho con teclas?","Tocar un acorde, taparte los ojos y adivinar si es mayor o menor.");
-_a("M3","23. Oído","¿Cómo desarrollo el oído sin partituras?","Escuchando canciones y tratando de sacar los acordes de oído. No mirando, escuchando.");
-_a("M3","24. Improvisar","¿Qué significa improvisar?","Crear en el momento, sin tenerlo escrito. Como hablar sin leer. Tocas lo que te sale con las notas de la escala.");
-_a("M3","24. Improvisar","¿Cómo creo una melodía solo con notas de una escala?","Usas solo las notas de esa escala. En Do mayor, solo blancas. Así todo suena bien.");
-_a("M3","24. Improvisar","¿Qué relación debe haber entre melodía y acordes?","La melodía tiene que usar notas del acorde que está sonando. Si suena C, tu melodía usa Do, Mi, Sol.");
-_a("M3","24. Improvisar","¿Qué es una nota objetivo?","La nota a la que quieres llegar. Como el final de tu frase.");
-_a("M3","24. Improvisar","¿Cómo uso notas largas y cortas para dar forma?","Largas para descansar, cortas para moverte. Si todo es igual, aburre. Combina largas y cortas.");
-_a("M3","24. Improvisar","¿Qué es una frase musical?","Como una frase hablando. Tiene principio y final. No es tocar notas por tocar, es decir algo.");
-_a("M3","24. Improvisar","¿Cómo creo pregunta y respuesta melódica?","Tocas una frase que suena a pregunta, que queda en tensión. Luego tocas otra que suena a respuesta, que resuelve.");
-_a("M3","24. Improvisar","¿Qué función tienen las pausas?","Dejar respirar. Si tocas todo el tiempo, cansa. La pausa hace que lo que viene suene mejor.");
-_a("M3","24. Improvisar","¿Cómo uso la pentatónica sobre una progresión?","La pentatónica tiene 5 notas, no choca casi nunca. En Do mayor, usas Do, Re, Mi, Sol, La.");
-_a("M3","24. Improvisar","¿Cómo desarrollo una idea sin repetir siempre lo mismo?","Tomas una idea chiquita y la cambias poquito: la haces más aguda, más grave, más rápida, más lenta.");
-_a("M3","25. Rearmonizar","¿Qué significa rearmonizar?","Cambiar los acordes de una canción, sin cambiar la melodía. La melodía es la misma, los acordes son otros.");
-_a("M3","25. Rearmonizar","¿Diferencia cambiar melodía y cambiar armonía?","Cambiar melodía es cambiar lo que cantas. Cambiar armonía es cambiar lo que acompaña.");
-_a("M3","25. Rearmonizar","¿Cómo sustituyo un acorde por otro de función parecida?","Si el acorde era tónica, lo cambias por otro tónica. Por ejemplo, C por Am, los dos son tónica en Do.");
-_a("M3","25. Rearmonizar","¿Qué es una sustitución de acorde?","Cambiar un acorde por otro que suena parecido y cumple lo mismo. Como cambiar C por Em.");
-_a("M3","25. Rearmonizar","¿Qué es la sustitución por tritono?","Cambiar un dominante por otro que está a 6 semitonos. G7 por Db7. Suenan diferente pero resuelven igual.");
-_a("M3","25. Rearmonizar","¿Qué relación hay entre melodía y acordes que la acompañan?","La melodía tiene que estar en el acorde. Si la melodía es Mi, el acorde tiene que tener Mi. Si no, choca.");
-_a("M3","25. Rearmonizar","¿Cómo añado dominantes secundarios a una progresión conocida?","Antes de cada acorde, pones su dominante. Antes de Dm, pones A7. Así suena más interesante.");
-_a("M3","25. Rearmonizar","¿Cómo uso prestados para cambiar el color?","Tomas un acorde de la menor y lo pones en la mayor. En C, pones Ab. Suena más profundo.");
-_a("M3","25. Rearmonizar","¿Qué criterios me dicen si una rearmonización sigue funcionando?","Si la melodía sigue sonando bien y la canción se sigue reconociendo. Si suena raro, te pasaste.");
-_a("M3","25. Rearmonizar","¿Cómo creo una versión distinta sin perder la identidad?","Cambias algunos acordes, no todos. Dejas los principales y cambias los de en medio.");
-_a("M3","26. Arreglos","¿Cómo identifico la tonalidad de una canción?","Busca dónde descansa. El acorde donde termina y suena a final, esa es la tonalidad.");
-_a("M3","26. Arreglos","¿Cómo encuentro los acordes principales de oído?","Escucha el bajo. El bajo te dice el acorde. Sigue el bajo y ya tienes los acordes.");
-_a("M3","26. Arreglos","¿Qué analizo antes de crear un acompañamiento?","La tonalidad, los acordes, el ritmo y el estilo. Si es balada o pop, no acompañas igual.");
-_a("M3","26. Arreglos","¿Cómo simplifico una progresión compleja para tocarla?","Quitas las extensiones y los de paso. Te quedas con los principales: I, IV, V.");
-_a("M3","26. Arreglos","¿Cómo enriquezco después esa misma progresión?","Le agregas séptimas, extensiones, inversiones, prestados. La misma base, pero más bonita.");
-_a("M3","26. Arreglos","¿Qué es un arreglo para piano?","Tu versión de una canción para piano solo. Tú decides bajo, acordes, melodía, intro, final.");
-_a("M3","26. Arreglos","¿Diferencia acompañar y hacer versión instrumental?","Acompañar es tocar atrás de alguien que canta. Versión instrumental es tocar tú todo: melodía + bajo + acordes.");
-_a("M3","26. Arreglos","¿Cómo distribuyo melodía, bajo y acordes?","Melodía arriba con la derecha, acordes en medio, bajo abajo con la izquierda. Cada cosa en su zona.");
-_a("M3","26. Arreglos","¿Cómo creo una introducción con la armonía?","Tocas los acordes de la canción, pero sin melodía, suave. Así ya se escucha de qué canción es.");
-_a("M3","26. Arreglos","¿Cómo construyo un final que se sienta completo?","Terminas en el I, con un acorde largo, y dejas que suene. No cortes de golpe.");
-_a("M3","27. Jazz","¿Qué características tiene el jazz?","Usa séptimas, extensiones, II-V-I, sustituciones, mucho color. No es solo tríadas.");
-_a("M3","27. Jazz","¿Qué es una progresión II-V-I?","La progresión del jazz. En Do: Dm7 - G7 - Cmaj7. II, V, I. Es la base del jazz.");
-_a("M3","27. Jazz","¿Qué función cumple cada acorde en II-V-I?","II prepara, V tiene tensión, I resuelve. Dm prepara, G tensa, C resuelve.");
-_a("M3","27. Jazz","¿Qué es un dominante alterado?","Un dominante con la 5 o la 9 alterada. G7b9, G7#9. Suena más tenso, más jazz.");
-_a("M3","27. Jazz","¿Qué es sustitución por tritono en II-V-I?","Cambias G7 por Db7. Dm7 - Db7 - Cmaj7. Suena más moderno.");
-_a("M3","27. Jazz","¿Qué es un acorde de sexta?","Que lleva la 6. C6 = Do-Mi-Sol-La. Suena suave, como de jazz viejo.");
-_a("M3","27. Jazz","¿Qué es un acorde de sexta añadida?","Lo mismo, 6 añadida. C6 es lo mismo que decir sexta añadida.");
-_a("M3","27. Jazz","¿Qué son los acordes cuartales?","Acordes hechos con cuartas, no con terceras. Do-Fa-Sib. Suenan abiertos, modernos.");
-_a("M3","27. Jazz","¿Qué significa armonizar una melodía con acordes por encima de cada nota?","Poner un acorde debajo de cada nota de la melodía. Cada nota tiene su acorde. Suena muy lleno.");
-_a("M3","27. Jazz","¿Cómo uso tensiones y resoluciones para crear movimiento?","Pones tensión con un dominante, luego resuelves al I. Tensión-resolución, tensión-resolución.");
-_a("M4","28. Piano digital","¿Qué ventajas tiene un piano digital?","Audífonos, cambiar sonidos, no afinar. Para practicar sin molestar. Puedes practicar de noche.");
-_a("M4","28. Piano digital","¿Qué es el volumen maestro?","El que sube o baja todo. Como el volumen de la tele. Si lo subes, todo suena más fuerte.");
-_a("M4","28. Piano digital","¿Diferencia volumen del instrumento y de audífonos?","Instrumento es bocinas. Audífonos es solo lo que tú escuchas.");
-_a("M4","28. Piano digital","¿Para qué sirven los audífonos?","Para practicar sin que nadie te escuche y escuchar mejor cada nota.");
-_a("M4","28. Piano digital","¿Qué es un sonido o preset?","El sonido que eliges: piano, órgano, guitarra. Cambias de instrumento sin cambiar de piano.");
-_a("M4","28. Piano digital","¿Diferencia piano acústico, eléctrico y órgano?","Acústico natural y suave. Eléctrico brillante y moderno. Órgano largo y lleno, como de iglesia.");
-_a("M4","28. Piano digital","¿Qué es Dual o capa?","Tocar dos sonidos juntos. Piano + cuerdas. Suena más lleno.");
-_a("M4","28. Piano digital","¿Qué es un Pad?","Un sonido suave de fondo, como nube. Acompaña al piano sin taparlo.");
-_a("M4","28. Piano digital","¿Para qué sirve el pedal de sustain?","El pedal derecho. Hace que el sonido dure más aunque quites el dedo.");
-_a("M4","28. Piano digital","¿Cómo elijo un sonido sin perder claridad?","Que se entienda, no muy cargado. Para acompañar suave, para melodía claro.");
-_a("M4","29. Intervalos","¿Qué es un intervalo?","La distancia entre dos notas. De Do a Mi hay un intervalo. Se mide contando notas incluyendo la primera.");
-_a("M4","29. Intervalos","¿Cómo se mide?","Contando notas incluyendo la primera. Do(1), Re(2), Mi(3) = tercera.");
-_a("M4","29. Intervalos","¿Diferencia melódico y armónico?","Melódico una por una. Armónico juntas, al mismo tiempo. Melódico es melodía, armónico es acorde.");
-_a("M4","29. Intervalos","¿Qué es una segunda?","De una nota a la de al lado. Do a Re. Suena pegado.");
-_a("M4","29. Intervalos","¿Qué es una tercera?","Saltando una. Do a Mi. Es la que dice si es mayor o menor.");
-_a("M4","29. Intervalos","¿Qué es una cuarta?","Saltando dos. Do a Fa. Es una distancia media.");
-_a("M4","29. Intervalos","¿Qué es una quinta?","Saltando tres. Do a Sol. Le da fuerza al acorde.");
-_a("M4","29. Intervalos","¿Qué es una sexta?","Saltando cuatro. Do a La. Es una distancia grande, suena abierta.");
-_a("M4","29. Intervalos","¿Qué es una séptima?","Saltando cinco. Do a Si. Es una distancia grande, suena con tensión.");
-_a("M4","29. Intervalos","¿Qué es una octava?","De una nota a la misma, 8 después. Do a Do. Suena igual, solo más agudo.");
-_a("M4","30. Ritmo","¿Qué es el pulso?","El latido de la canción. Pum, pum, pum. Lo que te hace mover el pie. Es parejo, siempre igual.");
-_a("M4","30. Ritmo","¿Diferencia pulso y ritmo?","Pulso es parejo, siempre igual. Ritmo es cómo juegas con ese pulso, con notas largas, cortas y silencios.");
-_a("M4","30. Ritmo","¿Qué significa tocar a tiempo?","Seguir el pulso, sin adelantarte ni atrasarte. Si te adelantas o te atrasas, te vas del tiempo.");
-_a("M4","30. Ritmo","¿Qué es el tempo?","Qué tan rápido o lento va la canción. Se mide en BPM, cuántos pulsos en un minuto.");
-_a("M4","30. Ritmo","¿Cómo se mide en BPM?","Cuántos pulsos en un minuto. 60 BPM = 60 pulsos en un minuto, uno por segundo.");
-_a("M4","30. Ritmo","¿Diferencia lento, moderado y rápido?","Lento tranquilo. Moderado normal. Rápido con energía. Lento es para baladas, rápido es para canciones con energía.");
-_a("M4","30. Ritmo","¿Qué es un compás?","Un grupo de pulsos. De 4 es 1,2,3,4, 1,2,3,4. La mayoría de canciones van de 4 en 4.");
-_a("M4","30. Ritmo","¿Qué es contar en grupos de 4?","Contar 1,2,3,4 y volver a empezar. La mayoría va de 4 en 4. Así sabes dónde estás.");
-_a("M4","30. Ritmo","¿Cómo mantengo pulso estable mientras cambio acordes?","Cambiando justo en el 1, sin apurarte. Mueve el pie y cambia en el tiempo.");
-_a("M4","30. Ritmo","¿Qué hace el metrónomo?","Te marca el pulso, tic, tic, tic. Te ayuda a no irte rápido ni lento. Empieza lento, 60 BPM.");
-_a("M4","31. Otras escalas","¿Diferencia menor natural, armónica y melódica?","Natural es la normal. Armónica sube la 7. Melódica sube la 6 y la 7 al subir, y baja al bajar.");
-_a("M4","31. Otras escalas","¿Qué nota cambia en la armónica?","La 7. En La menor, Sol sube a Sol#. Esa es la diferencia.");
-_a("M4","31. Otras escalas","¿Qué efecto da la 7 elevada?","Suena más tenso, más como de Medio Oriente, más que quiere resolver.");
-_a("M4","31. Otras escalas","¿Qué es una pentatónica?","Una escala de 5 notas. No tiene todas, solo 5. Por eso casi nunca suena mal. En Do mayor es Do, Re, Mi, Sol, La.");
-_a("M4","31. Otras escalas","¿Cuántas notas tiene una pentatónica común?","5 notas diferentes. No 7, solo 5. Por eso es más fácil.");
-_a("M4","31. Otras escalas","¿Por qué sirve para improvisar?","Porque tiene pocas notas y ninguna choca feo. Puedes tocar sin miedo.");
-_a("M4","31. Otras escalas","¿Qué es una escala blues?","Pentatónica menor + una nota más, la nota blues. En La menor es La, Do, Re, Mib, Mi, Sol.");
-_a("M4","31. Otras escalas","¿Qué nota se añade para blues?","La nota blues, que es la 5 bajada. En La menor, Mib. Le da el color de blues.");
-_a("M4","31. Otras escalas","¿Qué es una escala cromática?","Todas las teclas, blancas y negras, una por una. 12 notas. Suena como escalerita.");
-_a("M4","31. Otras escalas","¿Cuándo usar escalas distintas de mayor y menor?","Cuando quieres otro color. Para improvisar pentatónica, para blues la blues, para jazz los modos.");
-_a("M4","32. Círculo","¿Qué significa tocar en una tonalidad?","Que toda la canción gira en torno a una nota. En Do, todo gira en torno a Do. Esa nota es la casa.");
-_a("M4","32. Círculo","¿Relación tonalidad y nota centro?","La tonalidad es la casa. La nota centro es la tónica, el 1. Ahí descansas.");
-_a("M4","32. Círculo","¿Qué es el círculo de quintas?","Un círculo que te muestra las tonalidades ordenadas por quintas. Te dice cuáles son cercanas. De 5 en 5: Do, Sol, Re, La, Mi...");
-_a("M4","32. Círculo","¿Cómo se organiza?","De 5 en 5. Do, Sol, Re, La, Mi... Cada una tiene un # más que la anterior.");
-_a("M4","32. Círculo","¿Relación mayores y relativas menores en el círculo?","Cada mayor tiene su relativa menor al lado. Do mayor al lado de La menor. Comparten notas.");
-_a("M4","32. Círculo","¿Cómo ayuda a reconocer tonalidades cercanas?","Las que están al lado suenan parecidas. Si estás en Do, Sol y Fa son cercanas.");
-_a("M4","32. Círculo","¿Qué significa que una tonalidad tenga # o b?","Que sus notas tienen sostenidos o bemoles. Sol tiene Fa#. Fa tiene Sib.");
-_a("M4","32. Círculo","¿Cómo identifico las notas de una tonalidad sin partitura?","Con la escala de esa tonalidad. En Sol mayor, las notas son Sol, La, Si, Do, Re, Mi, Fa#.");
-_a("M4","32. Círculo","¿Relación entre tonalidades vecinas?","Comparten casi todas las notas. Solo cambia una. Por eso suenan cercanas.");
-_a("M4","32. Círculo","¿Cómo uso el círculo para transportar?","Buscas tu canción en Do, y la pasas a Sol moviendo todo una quinta. Los grados son los mismos, solo cambia la tónica.");
-_a("M4","33. Diseño sonoro","¿Cómo influye la elección del sonido en un arreglo?","Mucho. El mismo acorde con piano suena diferente que con Pad. El sonido cambia el carácter.");
-_a("M4","33. Diseño sonoro","¿Diferencia sonido seco y con reverberación?","Seco suena cerca, sin eco. Con reverb suena lejos, como en iglesia, con eco.");
-_a("M4","33. Diseño sonoro","¿Qué es la reverberación?","El eco que queda después de tocar. Hace que suene más grande, más bonito.");
-_a("M4","33. Diseño sonoro","¿Qué es el chorus?","Un efecto que hace que suene como si fueran dos pianos juntos, un poquito desafinados. Suena más ancho.");
-_a("M4","33. Diseño sonoro","¿Qué es el sustain y diferencia con el pedal?","Sustain es el efecto de que dure. Pedal es con el pie. El efecto es con botón. Los dos hacen que dure.");
-_a("M4","33. Diseño sonoro","¿Qué es una capa y cómo se equilibra?","Dos sonidos juntos. Equilibras que uno no tape al otro. Piano fuerte, Pad suave.");
-_a("M4","33. Diseño sonoro","¿Cómo combino piano y Pad sin tapar melodía?","Pad muy bajito, piano más fuerte. El Pad es fondo, no protagonista.");
-_a("M4","33. Diseño sonoro","¿Qué es Split o división?","Partir el teclado en dos. Izquierda un sonido, derecha otro. Por ejemplo, izquierda bajo, derecha piano.");
-_a("M4","33. Diseño sonoro","¿Cómo asigno sonidos a zonas?","Con el botón Split. Eliges qué sonido va a la izquierda y cuál a la derecha.");
-_a("M4","33. Diseño sonoro","¿Qué criterios para crear un sonido para una canción?","Que se entienda, que vaya con el estilo y que no tape la voz. Si es adoración, suave. Si es pop, más brillante.");
-_a("M4","34. Interpretación","¿Qué significa tocar con dinámica?","Tocar unas partes suave y otras fuerte. No todo igual. Si tocas todo igual, aburre.");
-_a("M4","34. Interpretación","¿Diferencia tocar suave, medio y fuerte?","Suave es piano, con cariño. Medio es normal. Fuerte es con energía, con fuerza.");
-_a("M4","34. Interpretación","¿Cómo controlo intensidad sin acelerar tempo?","Apretando más fuerte, pero sin ir más rápido. El pulso sigue igual, solo cambia la fuerza.");
-_a("M4","34. Interpretación","¿Qué es el fraseo?","Darle dirección a una frase. Como cuando hablas, subes y bajas la voz. En piano, subes y bajas la fuerza.");
-_a("M4","34. Interpretación","¿Cómo doy dirección sin cambiar notas?","Haciendo unas notas más fuertes y otras más suaves. La frase va hacia adelante.");
-_a("M4","34. Interpretación","¿Qué significa tocar con intención?","Tocar pensando en lo que quieres decir. No tocar por tocar. Cada acorde tiene una intención.");
-_a("M4","34. Interpretación","¿Cómo evito que todos los acordes suenen igual?","Cambiando la fuerza, el voicing, el ritmo. No toques siempre igual.");
-_a("M4","34. Interpretación","¿Relación ritmo, dinámica y emoción?","Mucha. Si tocas rápido y fuerte, suena alegre. Si tocas lento y suave, suena triste. Ritmo + fuerza = emoción.");
-_a("M4","34. Interpretación","¿Cómo uso silencios y registro para contraste?","Dejas un silencio, luego tocas en agudo. O tocas grave, luego agudo. El contraste hace que se escuche mejor.");
-_a("M4","34. Interpretación","¿Qué reviso para una interpretación equilibrada?","Que no todo sea fuerte, que no todo sea rápido, que haya silencios, que se entienda la melodía y que no te duela la mano.");
-_a("M4","35. Análisis","¿Cómo analizo una canción desde tonalidad, progresión y estructura?","Primero buscas la tonalidad, luego los acordes, luego cómo está hecha: verso, coro, puente.");
-_a("M4","35. Análisis","¿Diferencia analizar por acordes y por funciones?","Por acordes dices C-G-Am-F. Por funciones dices I-V-VI-IV. Por funciones la puedes tocar en cualquier tono.");
-_a("M4","35. Análisis","¿Cómo identifico una progresión que se repite con variaciones?","Escuchas que la base es la misma, pero un acorde cambia. La base se repite, el detalle cambia.");
-_a("M4","35. Análisis","¿Qué es una sección y relación con estructura?","Una parte de la canción: verso, coro, puente. Cada sección tiene su función. Verso cuenta, coro es lo principal.");
-_a("M4","35. Análisis","¿Cómo influyen melodía, bajo y armonía en la identidad?","Mucho. La melodía es lo que cantas. El bajo es el piso. La armonía es el color. Los tres juntos hacen que reconozcas la canción.");
-_a("M4","35. Análisis","¿Cómo decido qué acordes mantener y cuáles enriquecer?","Mantienes los principales: I, IV, V. Enriqueces los de paso, con séptimas, extensiones.");
-_a("M4","35. Análisis","¿Qué criterios para elegir extensiones?","Que suenen bien con la melodía. Si la melodía es Mi, no pongas una extensión que choque con Mi.");
-_a("M4","35. Análisis","¿Cómo reconozco cuándo una armonía está muy cargada?","Cuando ya no se entiende la melodía, suena sucio, suena a mucho ruido. Ahí te pasaste.");
-_a("M4","35. Análisis","¿Cómo combino recursos de distintas escalas sin perder coherencia?","Usas uno o dos recursos, no todos. Y vuelves rápido a la tonalidad principal.");
-_a("M4","35. Análisis","¿Cómo diseño un arreglo completo desde una idea?","Empiezas con la idea, buscas la tonalidad, buscas los acordes, haces intro, verso, coro, final. Primero simple, luego lo enriqueces.");
-_a("M4","36. Practicar","¿Cuánto practicar al día?","10 minutos bien hechos valen más que 1 hora mal hecha. Mejor poquito todos los días que mucho un día y 3 días nada.");
-_a("M4","36. Practicar","¿Qué practicar primero?","Notas, luego acordes, luego canción. En ese orden. Primero ubicas notas, luego formas acordes, luego tocas canción.");
-_a("M4","36. Practicar","¿Cómo divido 10 minutos?","2 minutos calentamiento, 5 minutos practica, 3 minutos canción. Así no te aburres.");
-_a("M4","36. Practicar","¿Cómo sé si practico bien?","Si tocas lento y te sale, vas bien. Si tocas rápido y te equivocas, vas mal.");
-_a("M4","36. Practicar","¿Qué hago si me trabo?","Paras, tocas lento ese pedazo, y lo repites 3 veces lento. Luego sigues.");
-_a("M4","36. Practicar","¿Por qué lento es más rápido?","Porque lento aprendes bien. Rápido y mal aprendes el error. Lento primero, rápido después.");
-_a("M4","36. Practicar","¿Cómo uso metrónomo sin estresarme?","Empieza lento, 60 BPM. Cuando te salga, sube a 70, luego 80. Poco a poco.");
-_a("M4","36. Practicar","¿Qué anoto después de practicar?","Qué te salió y qué no. Así mañana sabes por dónde empezar.");
-_a("M4","36. Practicar","¿Cómo mantengo constancia?","Todos los días un poquito, no un día mucho y 3 días nada. Ponlo como rutina.");
-_a("M4","36. Practicar","¿Cómo celebro un avance?","Toca una canción que te guste con lo que aprendiste. Así ves que sí avanzaste.");
+var TEORIA=[
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"1. ¿Qué es el piano y cómo produce sus sonidos?",respuesta:"El piano produce sonidos de diferentes alturas al presionar sus teclas. En uno acústico, las teclas golpean cuerdas; en uno digital, el sonido se reproduce con sistemas electrónicos. <div class='teoria-ejemplo'>💡 Ejemplo: Tecla de la izquierda = grave, tecla de la derecha = agudo.</div>"},
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"2. ¿Cómo está organizado el teclado del piano?",respuesta:"Está formado por teclas blancas y negras con un patrón repetitivo. Las negras aparecen en grupos de dos y tres, lo que permite orientarnos. <div class='teoria-ejemplo'>💡 Ejemplo: A la izquierda de un grupo de dos negras está Do.</div>"},
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"3. ¿Cuáles son los nombres de las siete notas musicales?",respuesta:"Do, Re, Mi, Fa, Sol, La y Si. Después de Si, vuelve a empezar en Do pero más agudo. <div class='teoria-ejemplo'>💡 Ejemplo: Do - Re - Mi - Fa - Sol - La - Si - Do.</div>"},
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"4. ¿Cómo podemos encontrar las notas Do y Fa en el teclado?",respuesta:"Do está a la izquierda de un grupo de dos negras. Fa está a la izquierda de un grupo de tres negras. <div class='teoria-ejemplo'>💡 Ejemplo: Todas las blancas a la izquierda de los grupos de dos negras son Do.</div>"},
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"5. ¿Qué son los registros graves, medios y agudos del piano?",respuesta:"Indican la altura. Grave = sonidos bajos, medio = zona intermedia, agudo = sonidos altos. Permiten distribuir melodías, acordes y bajos. <div class='teoria-ejemplo'>💡 Ejemplo: Un Do de la izquierda es más grave que un Do de la derecha.</div>"},
+{modulo:"M1",tema:"Módulo 1 - Conociendo el teclado",titulo:"6. ¿Qué es una octava?",respuesta:"Es la distancia entre una nota y la siguiente con el mismo nombre, pero más alta o más baja. Equivale a 12 semitonos. <div class='teoria-ejemplo'>💡 Ejemplo: De Do a Do hay una octava. El segundo suena más agudo.</div>"},
+{modulo:"M2",tema:"Módulo 2 - Primeros conocimientos sobre las manos",titulo:"7. ¿Cómo se numeran los dedos para tocar el piano?",respuesta:"Del 1 al 5 en ambas manos. 1 pulgar, 2 índice, 3 medio, 4 anular, 5 meñique. <div class='teoria-ejemplo'>💡 Ejemplo: 1-3-5 = pulgar, medio y meñique.</div>"},
+{modulo:"M2",tema:"Módulo 2 - Primeros conocimientos sobre las manos",titulo:"8. ¿Cómo deben colocarse las manos al tocar el piano?",respuesta:"Relajadas, dedos ligeramente curvados, sin tensión. La muñeca cómoda. La posición puede cambiar según las notas. <div class='teoria-ejemplo'>💡 Ejemplo: Al tocar 3 teclas cercanas, los dedos caen natural, sin estirar.</div>"},
+{modulo:"M2",tema:"Módulo 2 - Primeros conocimientos sobre las manos",titulo:"9. ¿Qué función cumple cada mano al tocar el piano?",respuesta:"Pueden trabajar juntas o diferente. Normalmente la izquierda toca graves o bajo, la derecha acordes o melodía, pero no es regla obligatoria. <div class='teoria-ejemplo'>💡 Ejemplo: Izquierda Do grave, derecha acorde de Do mayor.</div>"},
+{modulo:"M3",tema:"Módulo 3 - El piano digital y sus funciones",titulo:"10. ¿Qué es un piano digital y qué diferencias tiene con uno acústico?",respuesta:"Es electrónico, reproduce sonidos de piano y otros instrumentos, sin cuerdas. Permite audífonos, volumen, sonidos y conexión. <div class='teoria-ejemplo'>💡 Ejemplo: Puede tener sonidos de piano, órgano, cuerdas y sintetizador.</div>"},
+{modulo:"M3",tema:"Módulo 3 - El piano digital y sus funciones",titulo:"11. ¿Para qué sirven los audífonos en un piano digital?",respuesta:"Para escuchar directo sin altavoces, practicar sin ruido y concentrarte. <div class='teoria-ejemplo'>💡 Ejemplo: Con audífonos escuchas el piano sin que salga por los parlantes.</div>"},
+{modulo:"M3",tema:"Módulo 3 - El piano digital y sus funciones",titulo:"12. ¿Qué es el pedal de sustain?",respuesta:"Prolonga el sonido después de soltar las teclas. Ayuda a conectar sonidos. No lo dejes presionado mucho tiempo o se mezclan notas. <div class='teoria-ejemplo'>💡 Ejemplo: Tocas Do mayor, presionas pedal y sigue sonando al levantar dedos.</div>"},
+{modulo:"M3",tema:"Módulo 3 - El piano digital y sus funciones",titulo:"13. ¿Qué son los sonidos o voces de un teclado digital?",respuesta:"Son las configuraciones de sonido que ofrece: piano acústico, eléctrico, órgano, cuerdas, sintetizador. <div class='teoria-ejemplo'>💡 Ejemplo: Voz de piano eléctrico para una canción moderna.</div>"},
+{modulo:"M3",tema:"Módulo 3 - El piano digital y sus funciones",titulo:"14. ¿Qué significa combinar dos sonidos mediante la función Dual?",respuesta:"Superponer dos sonidos en la misma tecla, para texturas más completas. <div class='teoria-ejemplo'>💡 Ejemplo: Piano suave + pad = acompañamiento ambiental.</div>"},
+{modulo:"M4",tema:"Módulo 4 - Tonos, semitonos y alteraciones",titulo:"15. ¿Qué es un semitono en el piano?",respuesta:"La distancia más pequeña entre dos teclas consecutivas, blancas y negras. <div class='teoria-ejemplo'>💡 Ejemplo: De Mi a Fa hay un semitono, no hay tecla entre ellas.</div>"},
+{modulo:"M4",tema:"Módulo 4 - Tonos, semitonos y alteraciones",titulo:"16. ¿Qué es un tono?",respuesta:"Dos semitonos. Aparece en muchas escalas. <div class='teoria-ejemplo'>💡 Ejemplo: De Do a Re hay un tono, entre ellas está Do#.</div>"},
+{modulo:"M4",tema:"Módulo 4 - Tonos, semitonos y alteraciones",titulo:"17. ¿Qué son los sostenidos y los bemoles?",respuesta:"# sube un semitono, b baja un semitono. Modifican notas naturales. <div class='teoria-ejemplo'>💡 Ejemplo: Do# es un semitono más alto que Do. Sib es un semitono más bajo que Si.</div>"},
+{modulo:"M4",tema:"Módulo 4 - Tonos, semitonos y alteraciones",titulo:"18. ¿Qué significa que dos notas sean enarmónicas?",respuesta:"Mismo sonido, diferente nombre. El nombre depende del contexto. <div class='teoria-ejemplo'>💡 Ejemplo: Do# y Reb se tocan en la misma tecla.</div>"},
+{modulo:"M4",tema:"Módulo 4 - Tonos, semitonos y alteraciones",titulo:"19. ¿Todas las teclas negras tienen dos nombres?",respuesta:"Muchas sí, uno con # y otro con b. El nombre correcto depende de la escala, acorde o tonalidad. <div class='teoria-ejemplo'>💡 Ejemplo: Entre Do y Re puede ser Do# o Reb.</div>"},
+{modulo:"M5",tema:"Módulo 5 - Los intervalos musicales",titulo:"20. ¿Qué es un intervalo musical?",respuesta:"La distancia entre dos notas. Se identifica por número y calidad: mayor, menor, justo, aumentado o disminuido. <div class='teoria-ejemplo'>💡 Ejemplo: Do a Mi es una tercera mayor.</div>"},
+{modulo:"M5",tema:"Módulo 5 - Los intervalos musicales",titulo:"21. ¿Cómo se clasifican los intervalos según su número?",respuesta:"Según cuántos nombres de notas abarcan, contando primera y última: segunda, tercera, cuarta, quinta, sexta, séptima, octava. <div class='teoria-ejemplo'>💡 Ejemplo: Do a Mi contamos Do, Re, Mi = tercera.</div>"},
+{modulo:"M5",tema:"Módulo 5 - Los intervalos musicales",titulo:"22. ¿Cuál es la diferencia entre un intervalo mayor y uno menor?",respuesta:"El menor tiene un semitono menos que el mayor. Es para segundas, terceras, sextas y séptimas. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Mi = tercera mayor, Do-Mib = tercera menor.</div>"},
+{modulo:"M5",tema:"Módulo 5 - Los intervalos musicales",titulo:"23. ¿Qué son los intervalos justos?",respuesta:"Unísonas, cuartas, quintas y octavas. Funcionan diferente a mayores y menores. También pueden ser aumentados o disminuidos. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Sol es una quinta justa.</div>"},
+{modulo:"M5",tema:"Módulo 5 - Los intervalos musicales",titulo:"24. ¿Por qué son importantes los intervalos para construir acordes?",respuesta:"Permiten identificar la distancia entre notas de un acorde y entender por qué es mayor, menor, disminuido o aumentado, sin solo memorizar. <div class='teoria-ejemplo'>💡 Ejemplo: Tercera mayor + tercera menor forman estructuras diferentes.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"25. ¿Qué es una escala musical?",respuesta:"Conjunto de notas organizadas con un patrón de distancias. Base para melodías, acordes y tonalidad. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor: Do, Re, Mi, Fa, Sol, La, Si.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"26. ¿Qué es una escala mayor?",respuesta:"Siete notas con un patrón de tonos y semitonos. Muy usada, referencia para armonía. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor = Do, Re, Mi, Fa, Sol, La, Si.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"27. ¿Cuál es la fórmula de tonos y semitonos de una escala mayor?",respuesta:"Tono, tono, semitono, tono, tono, tono, semitono. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Re tono, Re-Mi tono, Mi-Fa semitono, Fa-Sol tono, Sol-La tono, La-Si tono, Si-Do semitono.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"28. ¿Cómo podemos construir una escala mayor desde cualquier nota?",respuesta:"Eliges nota inicial y aplicas la fórmula. Si las naturales no cumplen, usas # o b. <div class='teoria-ejemplo'>💡 Ejemplo: Sol mayor = Sol, La, Si, Do, Re, Mi, Fa#.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"29. ¿Qué son los grados de una escala?",respuesta:"Las posiciones del 1 al 7 que ocupan las notas. Cada uno cumple una función. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Do es 1, Re es 2, Mi es 3.</div>"},
+{modulo:"M6",tema:"Módulo 6 - Fundamentos de las escalas",titulo:"30. ¿Qué es la tónica de una escala?",respuesta:"El primer grado, centro de referencia, sensación de estabilidad, a donde regresa la música. <div class='teoria-ejemplo'>💡 Ejemplo: En Sol mayor, la tónica es Sol.</div>"},
+{modulo:"M7",tema:"Módulo 7 - Escalas menores y tonalidades relativas",titulo:"31. ¿Qué es una escala menor natural?",respuesta:"Siete notas con patrón diferente a la mayor. Sonoridad característica. <div class='teoria-ejemplo'>💡 Ejemplo: La menor natural = La, Si, Do, Re, Mi, Fa, Sol.</div>"},
+{modulo:"M7",tema:"Módulo 7 - Escalas menores y tonalidades relativas",titulo:"32. ¿Cuál es la fórmula de la escala menor natural?",respuesta:"Tono, semitono, tono, tono, semitono, tono, tono. <div class='teoria-ejemplo'>💡 Ejemplo: La-Si, Si-Do, Do-Re, Re-Mi, Mi-Fa, Fa-Sol, Sol-La.</div>"},
+{modulo:"M7",tema:"Módulo 7 - Escalas menores y tonalidades relativas",titulo:"33. ¿Qué son las tonalidades relativas?",respuesta:"Mayor y menor que comparten las mismas notas, pero diferente tónica. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor y La menor comparten Do, Re, Mi, Fa, Sol, La, Si.</div>"},
+{modulo:"M7",tema:"Módulo 7 - Escalas menores y tonalidades relativas",titulo:"34. ¿Qué diferencia existe entre una escala menor natural, armónica y melódica?",respuesta:"Natural conserva estructura. Armónica sube el 7mo grado. Melódica ascendente sube 6to y 7mo. <div class='teoria-ejemplo'>💡 Ejemplo: La menor natural tiene Sol, la armónica usa Sol#.</div>"},
+{modulo:"M7",tema:"Módulo 7 - Escalas menores y tonalidades relativas",titulo:"35. ¿Qué otras escalas existen además de las mayores y menores?",respuesta:"Pentatónicas, cromáticas, blues, modos y otras. Cada una da posibilidades para melodías e improvisación. <div class='teoria-ejemplo'>💡 Ejemplo: Pentatónica menor de La = La, Do, Re, Mi, Sol.</div>"},
+{modulo:"M8",tema:"Módulo 8 - Primeros conceptos de acordes",titulo:"36. ¿Qué es un acorde?",respuesta:"Combinación de notas que suenan juntas y crean armonía. Base para acompañar y progresiones. <div class='teoria-ejemplo'>💡 Ejemplo: Do, Mi y Sol juntos = Do mayor.</div>"},
+{modulo:"M8",tema:"Módulo 8 - Primeros conceptos de acordes",titulo:"37. ¿Qué es la fundamental de un acorde?",respuesta:"La nota que da nombre al acorde y punto de partida. Aunque no sea la más grave, es la referencia. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Do es la fundamental.</div>"},
+{modulo:"M8",tema:"Módulo 8 - Primeros conceptos de acordes",titulo:"38. ¿Qué son la tercera y la quinta de un acorde?",respuesta:"Contando desde la fundamental. La tercera define mayor o menor, la quinta completa la tríada. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Do fundamental, Mi tercera, Sol quinta.</div>"},
+{modulo:"M8",tema:"Módulo 8 - Primeros conceptos de acordes",titulo:"39. ¿Qué es una tríada?",respuesta:"Acorde de 3 notas por terceras. Base para acordes más complejos. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Mi-Sol es una tríada.</div>"},
+{modulo:"M9",tema:"Módulo 9 - Tipos de acordes básicos",titulo:"40. ¿Qué es un acorde mayor?",respuesta:"Fundamental + tercera mayor + quinta justa. Estructura 1-3-5. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor = Do, Mi, Sol.</div>"},
+{modulo:"M9",tema:"Módulo 9 - Tipos de acordes básicos",titulo:"41. ¿Qué es un acorde menor?",respuesta:"Fundamental + tercera menor + quinta justa. Estructura 1-b3-5. Sonoridad distinta, no siempre tristeza. <div class='teoria-ejemplo'>💡 Ejemplo: Do menor = Do, Mib, Sol.</div>"},
+{modulo:"M9",tema:"Módulo 9 - Tipos de acordes básicos",titulo:"42. ¿Qué es un acorde disminuido?",respuesta:"Fundamental + tercera menor + quinta disminuida. 1-b3-b5. Sonoridad tensa, conecta acordes. <div class='teoria-ejemplo'>💡 Ejemplo: Do disminuido = Do, Mib, Solb.</div>"},
+{modulo:"M9",tema:"Módulo 9 - Tipos de acordes básicos",titulo:"43. ¿Qué es un acorde aumentado?",respuesta:"Fundamental + tercera mayor + quinta aumentada. 1-3-#5. Tensión y movimiento. <div class='teoria-ejemplo'>💡 Ejemplo: Do aumentado = Do, Mi, Sol#.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"44. ¿Qué es el cifrado americano?",respuesta:"Sistema con letras para notas y acordes. Muy usado en pop, jazz, rock, música cristiana. <div class='teoria-ejemplo'>💡 Ejemplo: C=Do, D=Re, E=Mi, F=Fa, G=Sol, A=La, B=Si.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"45. ¿Qué significa una letra sola en el nombre de un acorde?",respuesta:"Normalmente es mayor. La letra es la fundamental. <div class='teoria-ejemplo'>💡 Ejemplo: C = Do mayor = Do, Mi, Sol.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"46. ¿Qué significa la letra m en un acorde?",respuesta:"Que es menor. Va después de la fundamental. <div class='teoria-ejemplo'>💡 Ejemplo: Cm = Do menor = Do, Mib, Sol.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"47. ¿Qué significan los símbolos sostenido y bemol en un cifrado?",respuesta:"# sube la fundamental un semitono, b la baja. Pueden aparecer en otros grados, mira su posición. <div class='teoria-ejemplo'>💡 Ejemplo: F# = Fa#, Bb = Sib.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"48. ¿Qué significa el número 7 en un acorde?",respuesta:"Se añade una séptima. Solo 7 = séptima dominante, maj7 = séptima mayor. <div class='teoria-ejemplo'>💡 Ejemplo: C7 = Do, Mi, Sol, Sib. Cmaj7 = Do, Mi, Sol, Si.</div>"},
+{modulo:"M10",tema:"Módulo 10 - Cifrado americano",titulo:"49. ¿Qué significa una barra diagonal en el cifrado de acordes?",respuesta:"El acorde con una nota en el bajo. Primera parte acorde, segunda nota más grave. <div class='teoria-ejemplo'>💡 Ejemplo: C/E = Do mayor con Mi en el bajo.</div>"},
+{modulo:"M11",tema:"Módulo 11 - Posiciones e inversiones",titulo:"50. ¿Qué es la posición fundamental de un acorde?",respuesta:"Cuando la fundamental está en el bajo. Las demás por encima, en distintas octavas. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Mi-Sol con Do abajo = posición fundamental.</div>"},
+{modulo:"M11",tema:"Módulo 11 - Posiciones e inversiones",titulo:"51. ¿Qué son las inversiones de un acorde?",respuesta:"Cambiar qué nota está en el bajo. Mismo acorde, diferente distribución y sensación. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Mi-Sol-Do = 1ra inversión, Sol-Do-Mi = 2da.</div>"},
+{modulo:"M11",tema:"Módulo 11 - Posiciones e inversiones",titulo:"52. ¿Cómo se forman la primera y segunda inversión de una tríada?",respuesta:"1ra = tercera en el bajo. 2da = quinta en el bajo. Mueves notas entre octavas. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor: Do-Mi-Sol, Mi-Sol-Do, Sol-Do-Mi.</div>"},
+{modulo:"M11",tema:"Módulo 11 - Posiciones e inversiones",titulo:"53. ¿Qué significa tocar un acorde en distintas octavas?",respuesta:"Distribuir sus notas en diferentes zonas, manteniendo su identidad. Adapta el sonido y evita que queden juntas. <div class='teoria-ejemplo'>💡 Ejemplo: Do en izquierda y Mi-Sol en derecha, más agudo.</div>"},
+{modulo:"M12",tema:"Módulo 12 - Comprender la tonalidad",titulo:"54. ¿Qué es una tonalidad musical?",respuesta:"Organización alrededor de una nota y acorde centro de estabilidad. De ahí se relacionan las demás notas y acordes. <div class='teoria-ejemplo'>💡 Ejemplo: Canción en Do mayor usa acordes de Do mayor y Do como reposo.</div>"},
+{modulo:"M12",tema:"Módulo 12 - Comprender la tonalidad",titulo:"55. ¿Qué significa armonizar una escala?",respuesta:"Construir un acorde sobre cada grado, usando solo notas de esa escala. Obtienes acordes relacionados. <div class='teoria-ejemplo'>💡 Ejemplo: Armonizar Do mayor = C, Dm, Em, F, G, Am, Bdim.</div>"},
+{modulo:"M12",tema:"Módulo 12 - Comprender la tonalidad",titulo:"56. ¿Qué acordes se forman naturalmente en una escala mayor?",respuesta:"Tres mayores, tres menores y uno disminuido: I, ii, iii, IV, V, vi, vii°. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor: C, Dm, Em, F, G, Am, Bdim.</div>"},
+{modulo:"M12",tema:"Módulo 12 - Comprender la tonalidad",titulo:"57. ¿```js
+{modulo:"M12",tema:"Módulo 12 - Comprender la tonalidad",titulo:"57. ¿Qué significan los números romanos en la armonía?",respuesta:"Representan los grados de una tonalidad. Mayúsculas = mayores, minúsculas = menores, ° = disminuido. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, I = C, ii = Dm, V = G.</div>"},
+{modulo:"M13",tema:"Módulo 13 - Funciones armónicas",titulo:"58. ¿Qué son las funciones armónicas?",respuesta:"El papel que cumple un acorde en la tonalidad: tónica, predominante o subdominante, y dominante. Ayudan a entender estabilidad, preparación o tensión. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, C = tónica, G = dominante.</div>"},
+{modulo:"M13",tema:"Módulo 13 - Funciones armónicas",titulo:"59. ¿Qué es la función de tónica?",respuesta:"Estabilidad y reposo. Suele sentirse como punto de llegada. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, C es el acorde principal de tónica.</div>"},
+{modulo:"M13",tema:"Módulo 13 - Funciones armónicas",titulo:"60. ¿Qué es la función predominante o subdominante?",respuesta:"Prepara el movimiento hacia la dominante. Genera transición y dirección. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Dm y F pueden ser predominante.</div>"},
+{modulo:"M13",tema:"Módulo 13 - Funciones armónicas",titulo:"61. ¿Qué es la función dominante?",respuesta:"Genera tensión y empuja hacia la tónica. Crea expectativa de resolución. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, G7 suele resolver hacia C.</div>"},
+{modulo:"M14",tema:"Módulo 14 - Progresiones y cadencias",titulo:"62. ¿Qué es una progresión de acordes?",respuesta:"Secuencia organizada de acordes que forma la base armónica de una canción. El orden influye en dirección y carácter. <div class='teoria-ejemplo'>💡 Ejemplo: C-G-Am-F es una progresión muy usada.</div>"},
+{modulo:"M14",tema:"Módulo 14 - Progresiones y cadencias",titulo:"63. ¿Qué significa una progresión I-V-vi-IV?",respuesta:"Usa 1er, 5to, 6to y 4to grado de una tonalidad mayor. Combina estabilidad, tensión y movimiento. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor = C-G-Am-F.</div>"},
+{modulo:"M14",tema:"Módulo 14 - Progresiones y cadencias",titulo:"64. ¿Qué es una cadencia?",respuesta:"Combinación de acordes que da sensación de cierre, pausa o continuidad. No todas dan final definitivo. <div class='teoria-ejemplo'>💡 Ejemplo: G7-C da sensación clara de resolución en Do mayor.</div>"},
+{modulo:"M14",tema:"Módulo 14 - Progresiones y cadencias",titulo:"65. ¿Qué significa resolver un acorde?",respuesta:"Pasar de un acorde con tensión hacia otro con mayor estabilidad. Importante para el movimiento de la armonía. <div class='teoria-ejemplo'>💡 Ejemplo: G7 resuelve a C porque sus notas conducen hacia Do.</div>"},
+{modulo:"M15",tema:"Módulo 15 - Círculo de quintas",titulo:"66. ¿Qué es el círculo de quintas?",respuesta:"Organiza tonalidades por distancia de quinta justa. Muestra relaciones, alteraciones y relativas menores. <div class='teoria-ejemplo'>💡 Ejemplo: Do, Sol, Re, La, Mi, Si avanzan por quintas.</div>"},
+{modulo:"M15",tema:"Módulo 15 - Círculo de quintas",titulo:"67. ¿Cómo se utiliza el círculo de quintas para identificar sostenidos y bemoles?",respuesta:"En sentido horario aparecen tonalidades con sostenidos, antihorario con bemoles. Ayuda a recordar el orden de alteraciones. <div class='teoria-ejemplo'>💡 Ejemplo: Sol mayor tiene 1 sostenido, Re mayor 2, Fa mayor 1 bemol.</div>"},
+{modulo:"M15",tema:"Módulo 15 - Círculo de quintas",titulo:"68. ¿Cómo podemos encontrar la tonalidad menor relativa en el círculo de quintas?",respuesta:"Cada mayor tiene una menor relativa con misma armadura. Bajas una tercera menor desde la tónica mayor. <div class='teoria-ejemplo'>💡 Ejemplo: Do mayor tiene como relativa menor a La menor.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"69. ¿Qué es el pulso musical?",respuesta:"Sensación regular de movimiento que seguimos al escuchar una canción. Referencia para mantenerte sincronizado. <div class='teoria-ejemplo'>💡 Ejemplo: Marcar el pulso con palmadas constantes.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"70. ¿Qué es el tempo?",respuesta:"La velocidad del pulso. Se mide en BPM, pulsaciones por minuto. <div class='teoria-ejemplo'>💡 Ejemplo: 60 BPM = 60 pulsaciones por minuto aprox.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"71. ¿Qué es el compás?",respuesta:"Organiza los pulsos en grupos que se repiten. Ayuda a entender ritmo y acentos. <div class='teoria-ejemplo'>💡 Ejemplo: En 4/4 agrupamos 4 pulsos.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"72. ¿Qué es la subdivisión rítmica?",respuesta:"Dividir cada pulso en partes más pequeñas. Permite tocar con más precisión corcheas y semicorcheas. <div class='teoria-ejemplo'>💡 Ejemplo: Un pulso dividido en 2 = 2 corcheas.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"73. ¿Qué es la síncopa?",respuesta:"Cuando se destaca una parte que normalmente no lleva acento, o un sonido se prolonga sobre un pulso fuerte. Da movimiento y sorpresa. <div class='teoria-ejemplo'>💡 Ejemplo: Acentuar una nota entre 2 pulsos principales.</div>"},
+{modulo:"M16",tema:"Módulo 16 - Fundamentos del ritmo",titulo:"74. ¿Qué son los silencios musicales?",respuesta:"Espacios donde dejamos de producir sonido de forma intencional. Son parte del ritmo, crean pausas y variedad. <div class='teoria-ejemplo'>💡 Ejemplo: Tocar un acorde, dejar un pulso sin sonido y seguir.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"75. ¿Qué es el acompañamiento en el piano?",respuesta:"La parte que sostiene o complementa una melodía. Puede incluir acordes, bajos y patrones rítmicos. <div class='teoria-ejemplo'>💡 Ejemplo: Mientras cantan, el piano toca acordes para sostener.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"76. ¿Qué función puede cumplir la mano izquierda en un acompañamiento?",respuesta:"Sonidos graves y base armónica o rítmica. Puede tocar fundamentales, quintas, octavas o patrones. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, izquierda toca Do-Sol-Do como base.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"77. ¿Qué función puede cumplir la mano derecha en un acompañamiento?",respuesta:"Acordes, melodías, notas de relleno o combinación. Depende de la canción y distribución. <div class='teoria-ejemplo'>💡 Ejemplo: Derecha toca Mi-Sol-Do mientras izquierda mantiene Do grave.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"78. ¿Qué es tocar acordes en bloque?",respuesta:"Tocar las notas del acorde al mismo tiempo. Forma sencilla de acompañar. <div class='teoria-ejemplo'>💡 Ejemplo: Tocar Do, Mi y Sol simultáneamente.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"79. ¿Qué es un arpegio?",respuesta:"Tocar las notas de un acorde separadas y consecutivas, no juntas. Sirve como acompañamiento o melodía. <div class='teoria-ejemplo'>💡 Ejemplo: En vez de Do-Mi-Sol juntos, Do, luego Mi, luego Sol.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"80. ¿Qué son los patrones de acompañamiento?",respuesta:"Formas rítmicas y repetitivas de distribuir notas de acordes y bajos. Crean diferentes estilos con la misma progresión. <div class='teoria-ejemplo'>💡 Ejemplo: Nota grave con izquierda y acorde con derecha, repitiendo.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"81. ¿Cómo se puede acompañar una balada en el piano?",respuesta:"Con acordes sostenidos, arpegios suaves o patrones de bajo y acordes. Depende del carácter y tempo. <div class='teoria-ejemplo'>💡 Ejemplo: Izquierda fundamental y quinta, derecha arpegio suave.</div>"},
+{modulo:"M17",tema:"Módulo 17 - Técnicas de acompañamiento",titulo:"82. ¿Cómo se puede acompañar música pop o contemporánea?",respuesta:"Con progresiones claras, patrones repetitivos, acordes en bloque, bajos y arpegios. Adaptado al ritmo y energía. <div class='teoria-ejemplo'>💡 Ejemplo: C-G-Am-F con acordes marcados en cada pulso o arpegio.</div>"},
+{modulo:"M18",tema:"Módulo 18 - Acordes de séptima",titulo:"83. ¿Qué es un acorde de séptima?",respuesta:"Añade una cuarta nota a una tríada, a una séptima de la fundamental. Hay diferentes tipos. <div class='teoria-ejemplo'>💡 Ejemplo: Cmaj7 = Do, Mi, Sol, Si.</div>"},
+{modulo:"M18",tema:"Módulo 18 - Acordes de séptima",titulo:"84. ¿Qué es un acorde maj7?",respuesta:"Tríada mayor + séptima mayor. Suena suave, amplio o elegante. Pop, jazz, baladas. <div class='teoria-ejemplo'>💡 Ejemplo: Cmaj7 = Do, Mi, Sol, Si.</div>"},
+{modulo:"M18",tema:"Módulo 18 - Acordes de séptima",titulo:"85. ¿Qué es un acorde m7?",respuesta:"Tríada menor + séptima menor. Muy usado en progresiones modernas. <div class='teoria-ejemplo'>💡 Ejemplo: Cm7 = Do, Mib, Sol, Sib.</div>"},
+{modulo:"M18",tema:"Módulo 18 - Acordes de séptima",titulo:"86. ¿Qué es un acorde dominante 7?",respuesta:"Tríada mayor + séptima menor. Genera tensión que busca resolver. <div class='teoria-ejemplo'>💡 Ejemplo: C7 = Do, Mi, Sol, Sib.</div>"},
+{modulo:"M18",tema:"Módulo 18 - Acordes de séptima",titulo:"87. ¿Cuál es la diferencia entre C7 y Cmaj7?",respuesta:"C7 tiene séptima menor, Cmaj7 séptima mayor. Misma tríada, diferente nota final, diferente sonoridad y función. <div class='teoria-ejemplo'>💡 Ejemplo: C7 usa Sib, Cmaj7 usa Si natural.</div>"},
+{modulo:"M19",tema:"Módulo 19 - Acordes suspendidos y añadidos",titulo:"88. ¿Qué es un acorde suspendido?",respuesta:"Sustituye la tercera por segunda o cuarta. Sin tercera, no es mayor ni menor. Da apertura o expectativa. <div class='teoria-ejemplo'>💡 Ejemplo: Csus4 = Do, Fa, Sol.</div>"},
+{modulo:"M19",tema:"Módulo 19 - Acordes suspendidos y añadidos",titulo:"89. ¿Qué diferencia existe entre sus2 y sus4?",respuesta:"La nota que sustituye a la tercera. Sus2 usa segunda, sus4 usa cuarta. Ambos mantienen fundamental y quinta. <div class='teoria-ejemplo'>💡 Ejemplo: Csus2 = Do, Re, Sol. Csus4 = Do, Fa, Sol.</div>"},
+{modulo:"M19",tema:"Módulo 19 - Acordes suspendidos y añadidos",titulo:"90. ¿Qué es un acorde add9?",respuesta:"Añade la novena a una tríada sin séptima. Distinto de un acorde 9. <div class='teoria-ejemplo'>💡 Ejemplo: Cadd9 = Do, Mi, Sol, Re.</div>"},
+{modulo:"M19",tema:"Módulo 19 - Acordes suspendidos y añadidos",titulo:"91. ¿Qué es un acorde de sexta?",respuesta:"Añade la sexta a una tríada. Sonoridad más amplia. <div class='teoria-ejemplo'>💡 Ejemplo: C6 = Do, Mi, Sol, La.</div>"},
+{modulo:"M19",tema:"Módulo 19 - Acordes suspendidos y añadidos",titulo:"92. ¿Qué diferencia existe entre add9 y 9?",respuesta:"Add9 añade novena sin séptima. Un acorde 9 normalmente incluye séptima dominante y novena. <div class='teoria-ejemplo'>💡 Ejemplo: Cadd9 = Do, Mi, Sol, Re. C9 = Do, Mi, Sol, Sib, Re.</div>"},
+{modulo:"M20",tema:"Módulo 20 - Extensiones de acordes",titulo:"93. ¿Qué son las extensiones de un acorde?",respuesta:"Notas que amplían más allá de tríada o séptima: novena, undécima, decimotercera. Sonoridades más ricas. <div class='teoria-ejemplo'>💡 Ejemplo: Cmaj9 añade Re a Cmaj7.</div>"},
+{modulo:"M20",tema:"Módulo 20 - Extensiones de acordes",titulo:"94. ¿Qué es un acorde de novena?",respuesta:"Incorpora una nota a una novena de la fundamental. En forma dominante, incluye séptima menor y novena. <div class='teoria-ejemplo'>💡 Ejemplo: C9 = Do, Mi, Sol, Sib, Re.</div>"},
+{modulo:"M20",tema:"Módulo 20 - Extensiones de acordes",titulo:"95. ¿Qué es un acorde de undécima?",respuesta:"Amplía con una nota equivalente a la cuarta una octava arriba. Depende del contexto para evitar choques. <div class='teoria-ejemplo'>💡 Ejemplo: C11 puede incluir Do, Mi, Sol, Sib, Re, Fa, aunque algunas notas se omiten.</div>"},
+{modulo:"M20",tema:"Módulo 20 - Extensiones de acordes",titulo:"96. ¿Qué es un acorde de decimotercera?",respuesta:"Incorpora extensión equivalente a la sexta una octava arriba. Estructura amplia, jazz y armonía moderna. <div class='teoria-ejemplo'>💡 Ejemplo: C13 puede incluir Do, Mi, Sol, Sib, Re, Fa, La, con selección de notas.</div>"},
+{modulo:"M20",tema:"Módulo 20 - Extensiones de acordes",titulo:"97. ¿Qué significa alterar una extensión?",respuesta:"Modificar su altura con # o b. Cambia sonoridad y puede aumentar tensión o dirección. <div class='teoria-ejemplo'>💡 Ejemplo: C7#5 tiene quinta aumentada en vez de justa.</div>"},
+{modulo:"M21",tema:"Módulo 21 - Voicings y conducción de voces",titulo:"98. ¿Qué es un voicing?",respuesta:"La manera de distribuir las notas de un acorde en el teclado. Cambias orden, distancia y octavas para diferentes colores sin cambiar identidad. <div class='teoria-ejemplo'>💡 Ejemplo: Cmaj7 con Do-Mi-Sol-Si juntos o Do en izquierda y Mi-Sol-Si en derecha.</div>"},
+{modulo:"M21",tema:"Módulo 21 - Voicings y conducción de voces",titulo:"99. ¿Qué es un voicing abierto y uno cerrado?",respuesta:"Cerrado = notas juntas. Abierto = notas separadas, en diferentes registros u octavas. <div class='teoria-ejemplo'>💡 Ejemplo: Do-Mi-Sol-Si compacto = cerrado. Separar Do en bajo = más abierto.</div>"},
+{modulo:"M21",tema:"Módulo 21 - Voicings y conducción de voces",titulo:"100. ¿Cómo se distribuyen los acordes entre las dos manos?",respuesta:"Repartir notas para sonido equilibrado y cómodo. Izquierda fundamental o bajo, derecha calidad y extensiones. <div class='teoria-ejemplo'>💡 Ejemplo: Para Cmaj7, izquierda Do y derecha Mi-Sol-Si.</div>"},
+{modulo:"M21",tema:"Módulo 21 - Voicings y conducción de voces",titulo:"101. ¿Qué es la conducción de voces?",respuesta:"Mover notas de un acorde al siguiente con desplazamientos ordenados y pequeños. Transiciones más suaves. <div class='teoria-ejemplo'>💡 Ejemplo: Al pasar de C a Am, mantener Do y Mi porque aparecen en ambos.</div>"},
+{modulo:"M22",tema:"Módulo 22 - Acordes de paso y dominantes secundarios",titulo:"102. ¿Qué es un acorde de paso?",respuesta:"Acorde para conectar otros acordes y crear movimiento. Se introduce entre 2 principales para transición más interesante. <div class='teoria-ejemplo'>💡 Ejemplo: Entre C y Dm usar un acorde que conecte ambas armonías.</div>"},
+{modulo:"M22",tema:"Módulo 22 - Acordes de paso y dominantes secundarios",titulo:"103. ¿Qué es un dominante secundario?",respuesta:"Acorde dominante que crea tensión hacia un acorde distinto de la tónica principal. Prepara otro grado. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, A7 prepara Dm, porque A7 es dominante de Re menor.</div>"},
+{modulo:"M22",tema:"Módulo 22 - Acordes de paso y dominantes secundarios",titulo:"104. ¿Cómo se identifica un dominante secundario?",respuesta:"Identificas el acorde que quieres preparar, luego buscas el dominante que resolvería hacia él, con alteraciones necesarias. <div class='teoria-ejemplo'>💡 Ejemplo: Para preparar Dm, usar A7 antes de Dm.</div>"},
+{modulo:"M23",tema:"Módulo 23 - Intercambio modal y modos",titulo:"105. ¿Qué es el intercambio modal?",respuesta:"Tomar acordes prestados de una tonalidad o modo paralelo para usarlos en la principal. Colores diferentes sin abandonar centro tonal. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor usar Fm prestado de Do menor.</div>"},
+{modulo:"M23",tema:"Módulo 23 - Intercambio modal y modos",titulo:"106. ¿Qué son los modos musicales?",respuesta:"Diferentes organizaciones de una escala que dan distintos colores. Se relacionan con nota central y patrón de intervalos. <div class='teoria-ejemplo'>💡 Ejemplo: Jónico, dórico, frigio, lidio, mixolidio, eólico y locrio.</div>"},
+{modulo:"M23",tema:"Módulo 23 - Intercambio modal y modos",titulo:"107. ¿Cómo se construyen los modos a partir de una escala mayor?",respuesta:"Usar notas de una escala mayor pero con cada grado como centro tonal. Esa nota debe sentirse como reposo. <div class='teoria-ejemplo'>💡 Ejemplo: Con teclas blancas, Do centro = Do jónico, Re centro = Re dórico.</div>"},
+{modulo:"M23",tema:"Módulo 23 - Intercambio modal y modos",titulo:"108. ¿Qué diferencia existe entre una escala mayor y sus modos?",respuesta:"Algunos comparten notas, pero su organización de intervalos respecto a la central es diferente. Cambia color y comportamiento. <div class='teoria-ejemplo'>💡 Ejemplo: Do jónico tiene Mi natural, Do lidio tiene Fa#, cambia sonoridad.</div>"},
+{modulo:"M24",tema:"Módulo 24 - Modulación y sustituciones",titulo:"109. ¿Qué es una modulación?",respuesta:"Pasar de una tonalidad a otra dentro de una composición. Puede ser gradual o directa, cambia centro tonal. <div class='teoria-ejemplo'>💡 Ejemplo: Canción empieza en Do mayor y pasa a Re mayor.</div>"},
+{modulo:"M24",tema:"Módulo 24 - Modulación y sustituciones",titulo:"110. ¿Qué es una sustitución de acordes?",respuesta:"Reemplazar un acorde por otro que cumpla función parecida o efecto compatible. Enriquece progresiones sin perder dirección. <div class='teoria-ejemplo'>💡 Ejemplo: Dm7 puede sustituir a F porque comparten notas y funciones.</div>"},
+{modulo:"M24",tema:"Módulo 24 - Modulación y sustituciones",titulo:"111. ¿Qué es la reharmonización?",respuesta:"Cambiar o ampliar los acordes que acompañan una melodía. Creas versión armónica diferente manteniendo melodía reconocible. <div class='teoria-ejemplo'>💡 Ejemplo: C-F-G-C reharmonizado con séptimas, inversiones o sustituciones.</div>"},
+{modulo:"M25",tema:"Módulo 25 - Armonía jazz y II-V-I",titulo:"112. ¿Qué es la progresión II-V-I?",respuesta:"Segundo, quinto y primer grado. Una de las secuencias más importantes del jazz, también en otros estilos. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor, Dm7-G7-Cmaj7.</div>"},
+{modulo:"M25",tema:"Módulo 25 - Armonía jazz y II-V-I",titulo:"113. ¿Qué es la armonía jazz?",respuesta:"Usa acordes extendidos, sustituciones, dominantes secundarios, progresiones y disposiciones de voces. No es solo tocar acordes más grandes, sino entender cómo se relacionan. <div class='teoria-ejemplo'>💡 Ejemplo: Progresión sencilla transformada en Dm9-G13-Cmaj9.</div>"},
+{modulo:"M25",tema:"Módulo 25 - Armonía jazz y II-V-I",titulo:"114. ¿Qué es un acorde disminuido de séptima?",respuesta:"Tríada disminuida + séptima disminuida. Estructura simétrica, tensión, conecta acordes o movimientos cromáticos. <div class='teoria-ejemplo'>💡 Ejemplo: Cdim7 = Do, Mib, Solb, Si doble bemol, que suena como La natural.</div>"},
+{modulo:"M25",tema:"Módulo 25 - Armonía jazz y II-V-I",titulo:"115. ¿Qué es un acorde menor con séptima mayor?",respuesta:"Combina tríada menor con séptima mayor. Sonoridad particular, en armonía moderna y jazz. <div class='teoria-ejemplo'>💡 Ejemplo: CmMaj7 = Do, Mib, Sol, Si natural.</div>"},
+{modulo:"M26",tema:"Módulo 26 - Entrenamiento auditivo",titulo:"116. ¿Qué es el entrenamiento auditivo?",respuesta:"Desarrollar capacidad de reconocer elementos musicales por escucha: notas, intervalos, acordes, ritmos y progresiones. <div class='teoria-ejemplo'>💡 Ejemplo: Escuchar 2 notas y reconocer si es tercera mayor o menor.</div>"},
+{modulo:"M26",tema:"Módulo 26 - Entrenamiento auditivo",titulo:"117. ¿Cómo podemos reconocer si un acorde es mayor o menor escuchándolo?",respuesta:"Comparar sonoridad de ambos y relacionarla con su estructura. No depender solo de impresión emocional, sino de intervalos. <div class='teoria-ejemplo'>💡 Ejemplo: Comparar C = Do-Mi-Sol con Cm = Do-Mib-Sol.</div>"},
+{modulo:"M26",tema:"Módulo 26 - Entrenamiento auditivo",titulo:"118. ¿Cómo podemos reconocer la tonalidad de una canción?",respuesta:"Analizar qué nota y acorde son centro de reposo, observar acordes usados y comportamiento de la melodía. No basta mirar último acorde. <div class='teoria-ejemplo'>💡 Ejemplo: Si usa C, F, G y C es reposo, puede estar en Do mayor.</div>"},
+{modulo:"M26",tema:"Módulo 26 - Entrenamiento auditivo",titulo:"119. ¿Cómo podemos identificar acordes de oído?",respuesta:"Reconocer fundamental, luego si tríada es mayor o menor, luego séptimas o extensiones. Entrenamiento constante mejora. <div class='teoria-ejemplo'>💡 Ejemplo: Escuchar acorde, cantar nota más grave y comprobar si es mayor o menor.</div>"},
+{modulo:"M27",tema:"Módulo 27 - Improvisación y creación",titulo:"120. ¿Qué es la improvisación musical?",respuesta:"Crear música en el momento, usando ritmo, melodía, escalas y armonía. No es tocar al azar, es decidir dentro de un contexto. <div class='teoria-ejemplo'>💡 Ejemplo: Sobre Am-F-C-G crear melodía con notas de esos acordes.</div>"},
+{modulo:"M27",tema:"Módulo 27 - Improvisación y creación",titulo:"121. ¿Qué es una escala pentatónica?",respuesta:"Escala de 5 notas. Hay mayores y menores, muy usada en improvisación y melodías. <div class='teoria-ejemplo'>💡 Ejemplo: Pentatónica menor de La = La, Do, Re, Mi, Sol.</div>"},
+{modulo:"M27",tema:"Módulo 27 - Improvisación y creación",titulo:"122. ¿Qué es la escala de blues?",respuesta:"Escala que incorpora notas características que dan sonoridad de blues. Para melodías e improvisaciones con carácter particular. <div class='teoria-ejemplo'>💡 Ejemplo: Blues menor de La = La, Do, Re, Mib, Mi, Sol.</div>"},
+{modulo:"M27",tema:"Módulo 27 - Improvisación y creación",titulo:"123. ¿Cómo podemos crear una melodía sobre una progresión de acordes?",respuesta:"Usar notas de los acordes y conectarlas con otras notas de la escala. Cuidar ritmo, repeticiones y reposos. <div class='teoria-ejemplo'>💡 Ejemplo: Sobre C-Am-F-G crear frase con notas de cada acorde cuando cambia.</div>"},
+{modulo:"M27",tema:"Módulo 27 - Improvisación y creación",titulo:"124. ¿Qué es un motivo musical?",respuesta:"Idea musical corta que se reconoce y desarrolla. Puede modificarse con cambios de ritmo, altura o dirección. <div class='teoria-ejemplo'>💡 Ejemplo: Crear frase de 3 notas y repetirla desde otra altura.</div>"},
+{modulo:"M28",tema:"Módulo 28 - Arreglos e interpretación",titulo:"125. ¿Qué es un arreglo musical para piano?",respuesta:"Adaptación de una canción para un instrumento. En piano, decidir cómo distribuir melodía, acordes, bajo y acompañamiento. <div class='teoria-ejemplo'>💡 Ejemplo: Canción con guitarra y voz adaptada a piano con acordes, bajo y melodía.</div>"},
+{modulo:"M28",tema:"Módulo 28 - Arreglos e interpretación",titulo:"126. ¿Cómo se puede crear una introducción para una canción?",respuesta:"Sección inicial que prepara al oyente. Puede usar parte de la progresión, melodía breve, arpegio o combinación. <div class='teoria-ejemplo'>💡 Ejemplo: Antes de C-G-Am-F, tocar esa progresión en arpegios suaves.</div>"},
+{modulo:"M28",tema:"Módulo 28 - Arreglos e interpretación",titulo:"127. ¿Cómo se puede crear un final para una canción?",respuesta:"Sección para cerrar. Puede usar cadencia, repetición del último acorde, desaceleración o frase melódica final. <div class='teoria-ejemplo'>💡 Ejemplo: En Do mayor terminar con G7-C y dejar C mantenido.</div>"},
+{modulo:"M28",tema:"Módulo 28 - Arreglos e interpretación",titulo:"128. ¿Qué son la dinámica y la expresión musical?",respuesta:"Dinámica = intensidad del sonido. Expresión = manera de interpretar una frase para comunicar carácter. Dan movimiento, no suena mecánico. <div class='teoria-ejemplo'>💡 Ejemplo: Empezar suave y aumentar gradualmente la intensidad.</div>"},
+{modulo:"M28",tema:"Módulo 28 - Arreglos e interpretación",titulo:"129. ¿Qué es el rubato?",respuesta:"Flexibilidad expresiva del tiempo. Modificar ligeramente duración de momentos para dar naturalidad, sin perder sentido del pulso. <div class='teoria-ejemplo'>💡 Ejemplo: Alargar ligeramente una nota importante antes de seguir.</div>"},
+{modulo:"M29",tema:"Módulo 29 - Sonido y tecnología",titulo:"130. ¿Qué es el diseño de sonido en el piano digital?",respuesta:"Modificar o combinar características del sonido para un resultado. Incluye voces, efectos, capas y parámetros. <div class='teoria-ejemplo'>💡 Ejemplo: Piano + pad suave para textura ambiental.</div>"},
+{modulo:"M29",tema:"Módulo 29 - Sonido y tecnología",titulo:"131. ¿Qué es la reverberación?",respuesta:"Efecto que simula persistencia del sonido en un espacio. Da amplitud y profundidad, pero demasiada mezcla notas. <div class='teoria-ejemplo'>💡 Ejemplo: Piano con poca reverb suena como en sala amplia.</div>"},
+{modulo:"M29",tema:"Módulo 29 - Sonido y tecnología",titulo:"132. ¿Qué es el efecto chorus?",respuesta:"Combina pequeñas variaciones del sonido para amplitud y movimiento. Especial en pianos eléctricos y sintetizadores. <div class='teoria-ejemplo'>💡 Ejemplo: Chorus en piano eléctrico da textura más amplia.</div>"},
+{modulo:"M29",tema:"Módulo 29 - Sonido y tecnología",titulo:"133. ¿Qué es el delay?",respuesta:"Efecto que repite el sonido después de un pequeño tiempo. Crea ecos rítmicos o acompaña melodía con repeticiones. <div class='teoria-ejemplo'>💡 Ejemplo: Una nota se repite suavemente después de unos instantes.</div>"},
+{modulo:"M29",tema:"Módulo 29 - Sonido y tecnología",titulo:"134. ¿Qué es la mezcla de sonidos en un teclado?",respuesta:"Equilibrar diferentes sonidos para que ninguno domine. Ajustar volúmenes, capas y efectos. <div class='teoria-ejemplo'>💡 Ejemplo: Piano principal y pad a menor volumen.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"135. ¿Cómo podemos analizar una canción desde el punto de vista armónico?",respuesta:"Identificar tonalidad, acordes, progresión y funciones. También introducciones, transiciones, secciones y forma. <div class='teoria-ejemplo'>💡 Ejemplo: En C-Am-F-G identificar acordes y relación con Do mayor.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"136. ¿Qué es la estructura de una canción?",respuesta:"Organización de sus secciones. Permite entender desarrollo y cómo se repiten o contrastan partes. <div class='teoria-ejemplo'>💡 Ejemplo: Introducción, verso, coro, segundo verso, coro y final.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"137. ¿Qué es la transposición?",respuesta:"Trasladar melodía, acorde o composición a otra tonalidad, conservando relaciones entre notas. Adapta a registros. <div class='teoria-ejemplo'>💡 Ejemplo: C-G-Am-F en Sol mayor = G-D-Em-C.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"138. ¿Cómo podemos transportar una progresión sin memorizar cada acorde por separado?",respuesta:"Identificar grados de la progresión y aplicarlos en nueva tonalidad. Mantienes misma relación, cambian nombres. <div class='teoria-ejemplo'>💡 Ejemplo: I-V-vi-IV en Do = C-G-Am-F, en Sol = G-D-Em-C.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"139. ¿Cómo podemos desarrollar una rutina de práctica musical?",respuesta:"Combinar repaso de conceptos, técnica, ritmo, acordes y aplicación en canciones. Objetivos concretos y revisar progreso, no repetir sin saber qué mejorar. <div class='teoria-ejemplo'>💡 Ejemplo: Sesión con escalas, cambios de acordes, patrón de acompañamiento y canción por secciones.</div>"},
+{modulo:"M30",tema:"Módulo 30 - Análisis y desarrollo musical",titulo:"140. ¿Cómo podemos integrar la teoría musical en la interpretación real?",respuesta:"Usar teoría para entender lo que tocas y tomar mejores decisiones. Identificar tonalidad, acordes, progresión y aplicar a acompañamiento o improvisación. <div class='teoria-ejemplo'>💡 Ejemplo: Al aprender canción en Sol mayor, identificar grados, construir acordes y crear introducción con misma armonía.</div>"}
+];

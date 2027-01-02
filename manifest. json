@@ -2,12 +2,31 @@
   "name": "Biblioteca de Acordes",
   "short_name": "Acordes",
   "description": "Biblioteca de Acordes y Piano para practicar teoria musical",
-  "start_url": "./index.html",
+  "start_url": "https://rosalesallan2009-byte.github.io/app-teoria-piano/",
+  "scope": "/app-teoria-piano/",
   "display": "standalone",
-  "background_color": "#121212",
+  "orientation": "any",
+  "background_color": "#ffffff",
   "theme_color": "#121212",
+  "dir": "ltr",
   "icons": [
-    { "src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
